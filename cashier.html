@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.59</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.61</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.59';
+const VER='5.61';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -708,16 +708,17 @@ function callQ(o){const lm=o.ch==='lineman';beep('call');setTimeout(()=>say(lm?`
 /* ===== พร้อมเพย์ QR (ใส่ยอดเงิน) ===== */
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function ppPayload(id,amt){
-  const f=(t,v)=>t+String(v.length).padStart(2,'0')+v;let d=id.replace(/\D/g,''),tag;
-  if(d.length>=15)tag='03';else if(d.length===13)tag='02';else{tag='01';d=('0000000000000'+d.replace(/^0/,'66')).slice(-13)}
+  const f=(t,v)=>t+String(v.length).padStart(2,'0')+v;let d,tag;
+  /* v5.61 เลขบัญชีธนาคาร = แท็ก 04 (รหัสธนาคาร 3 หลัก + เลขบัญชี) */if(id&&typeof id==='object'&&id.acc){tag='04';d=id.code+id.acc}else{d=String(id&&typeof id==='object'?id.pp:id).replace(/\D/g,'');
+  if(d.length>=15)tag='03';else if(d.length===13)tag='02';else{tag='01';d=('0000000000000'+d.replace(/^0/,'66')).slice(-13)}}
   const p=f('00','01')+f('01','12')+f('29',f('00','A000000677010111')+f(tag,d))+f('58','TH')+f('53','764')+f('54',amt.toFixed(2))+'6304';
   return p+crc16(p);
 }
-const maskPP=s=>s.length===10?s.slice(0,3)+'-xxx-'+s.slice(6):'xxxx'+s.slice(-4);
+const maskAcc=s=>'xxx-x-x'+s.slice(-4);const maskPP=s=>s.length===10?s.slice(0,3)+'-xxx-'+s.slice(6):'xxxx'+s.slice(-4);
 /* ===== บัญชีรับโอนจาก Google Sheet =====
    ชีต: ใช้งาน | ชื่อบัญชี | พร้อมเพย์ | ธนาคาร | หมายเหตุ  (แถวที่ ใช้งาน = ใช่ จะขึ้นให้เลือกตอนรับโอน)
    ชีตต้องแชร์แบบ "ทุกคนที่มีลิงก์ ดูได้" แอปถึงจะอ่านได้ */
-const normPP=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length===9||d.length===12)d='0'+d;return(d.length===10||d.length===13||d.length===15)?d:''};
+const normPP=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length===9||d.length===12)d='0'+d;/* v5.60 เบอร์ 10 หลักต้องขึ้นต้น 0 (กันใส่เลขบัญชีธนาคาร) */if(d.length===10&&d[0]!=='0')return'';return(d.length===10||d.length===13||d.length===15)?d:''};
 function sheetId(u){const m=String(u||'').match(/\/d\/([a-zA-Z0-9_-]{20,})/);return m?m[1]:(/^[a-zA-Z0-9_-]{20,}$/.test(u||'')?u:'')}
 function parseCSV(s){const rows=[];let row=[],f='',q=false;for(let i=0;i<s.length;i++){const c=s[i];
   if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
@@ -725,8 +726,10 @@ function parseCSV(s){const rows=[];let row=[],f='',q=false;for(let i=0;i<s.lengt
   if(f||row.length){row.push(f);rows.push(row)}return rows}
 const toR=x=>(Array.isArray(x)?x.map(r=>r.map(v=>v==null?'':String(v))):parseCSV(x)).filter(r=>r.some(v=>String(v).trim()));
 function acctsFromCSV(csv){const R=toR(csv);if(!R.length)return[];const H=R[0].map(h=>h.trim());
-  const ix=k=>H.findIndex(h=>h.includes(k));const iA=ix('ใช้งาน'),iN=ix('ชื่อ'),iP=ix('พร้อมเพย์'),iB=ix('ธนาคาร');
-  return R.slice(1).filter(r=>iA<0||/^(ใช่|ใช้|yes|y|1|true|✓|✔)$/i.test((r[iA]||'').trim())).map(r=>({name:(r[iN]||'').trim(),pp:normPP(r[iP]),bank:(r[iB]||'').trim()})).filter(a=>a.pp)}
+  const ix=k=>H.findIndex(h=>h.includes(k));const iA=ix('ใช้งาน'),iN=ix('ชื่อ'),iP=ix('พร้อมเพย์'),iB=ix('ธนาคาร'),iK=ix('เลขบัญชี');
+  return R.slice(1).filter(r=>iA<0||/^(ใช่|ใช้|yes|y|1|true|✓|✔)$/i.test((r[iA]||'').trim())).map(r=>{const bank=(r[iB]||'').trim(),acc=iK<0?'':String(r[iK]||'').replace(/\D/g,''),code=bankCode(bank);/* v5.61 มีเลขบัญชี = ใช้เลขบัญชี ไม่ใช้พร้อมเพย์ */return acc&&code?{name:(r[iN]||'').trim(),bank,acc,code,pp:''}:{name:(r[iN]||'').trim(),pp:normPP(r[iP]),bank}}).filter(a=>a.pp||a.acc)}
+/* v5.61 รหัสธนาคาร (มาตรฐาน Thai QR) จากชื่อธนาคารในชีท */
+function bankCode(b){b=String(b||'').toLowerCase().replace(/\s/g,'');const L=[['002',/กรุงเทพ|bbl|bangkok/],['004',/กสิกร|kbank|kasikorn/],['006',/กรุงไทย|ktb|krungthai/],['011',/ทหารไทย|ธนชาต|ttb|tmb/],['014',/ไทยพาณิชย์|scb/],['025',/กรุงศรี|bay|krungsri/],['069',/เกียรตินาคิน|kkp/],['022',/ซีไอเอ็มบี|cimb/],['024',/ยูโอบี|uob/],['030',/ออมสิน|gsb/],['033',/อาคารสงเคราะห์|ธอส|ghb/],['034',/ธกส|ธ\.ก\.ส|baac/],['073',/แลนด์|lhbank|lh/],['067',/ทิสโก้|tisco/]];for(const [c,r] of L)if(r.test(b))return c;return /^\d{3}$/.test(b)?b:''}
 /* ===== Google Sheet รวม: แท็บ บัญชีรับโอน / เมนู / ตั้งค่า ===== */
 const YES=v=>/^(ใช่|ใช้|yes|y|1|true|✓|✔)$/i.test(String(v||'').trim());
 function menuFromCSV(csv){const R=toR(csv);if(R.length<2)return[];const H=R[0].map(h=>h.trim());const ix=k=>H.findIndex(h=>h.includes(k));
@@ -831,10 +834,10 @@ async function syncSheet0(quiet){
     DB.sheetAt=Date.now();DB.sheetErr='';applySheet();saveDB();
     if(!quiet)toast(`ดึงจากชีตแล้ว · บัญชี ${a.length} · เมนู ${DB.menuRows.length}`);render();
   }catch(e){DB.sheetErr=/fetch/i.test(String(e.message))?'อ่านชีตไม่ได้ (เช็กการแชร์/อินเทอร์เน็ต)':String(e.message||e);saveDB();if(!quiet)toast(DB.sheetErr);render()}
-}const curAcct=()=>{const a=(DB.accts||[])[DB.acctIdx||0];return a&&a.pp?a:{name:'',bank:'',pp:normPP(DB.pp)}};
+}const curAcct=()=>{const a=(DB.accts||[])[DB.acctIdx||0];return a&&(a.pp||a.acc)?a:{name:'',bank:'',pp:normPP(DB.pp)}};const hasQR=()=>{const a=curAcct();return !!(a.pp||a.acc)};
 function drawQR(){
-  const el=$('#qr');if(!el||!curAcct().pp)return;
-  if(window.qrcode){const q=qrcode(0,'M');q.addData(ppPayload(curAcct().pp,payT(V.modal)));q.make();el.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+  const el=$('#qr');if(!el||!hasQR())return;
+  if(window.qrcode){const q=qrcode(0,'M');q.addData(ppPayload(curAcct(),payT(V.modal)));q.make();el.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
   else el.innerHTML='<div class="muted" style="padding:80px 10px">โหลด QR ไม่ได้ (ไม่มีอินเทอร์เน็ต)</div>';
 }
 
@@ -1090,7 +1093,7 @@ function vPay(){
      <div class="pad">${['1','2','3','4','5','6','7','8','9','00','0','bk'].map(k=>`<button data-act="key" data-v="${k}">${k==='bk'?'⌫':k}</button>`).join('')}</div>
      ${M.recv?(recv>=T?`<div class="chg"><span>เงินทอน</span><b class="num">${baht(recv-T)}</b></div>`:`<div class="chg no"><span>ยังขาด</span><b class="num">${baht(T-recv)}</b></div>`):'<div class="muted" style="text-align:center">ไม่กดยอด = รับพอดี</div>'}`;
   }else if(M.m==='pp'){
-    const ac=curAcct(),AL=DB.accts||[];right=ac.pp?`${AL.length>1?`<div class="seg" style="flex-wrap:wrap;justify-content:center">${AL.map((a,i)=>`<button class="${(DB.acctIdx||0)===i?'on':''}" data-act="acct" data-v="${i}">${esc(a.name||a.bank||('บัญชี '+(i+1)))}</button>`).join('')}</div>`:''}<div class="qrbox"><div id="qr"></div><div><b>${baht(T)}</b> · ลูกค้าสแกนแล้วยอดขึ้นเอง</div>${ac.name?`<div style="font-weight:600">${esc(ac.name)}${ac.bank?` · ${esc(ac.bank)}`:''}</div>`:''}<div class="muted">พร้อมเพย์ ${esc(maskPP(ac.pp))}${AL.length?' · จาก Google Sheet':''} · <button class="link" data-act="view" data-v="set">ตั้งค่า</button></div></div>`
+    const ac=curAcct(),AL=DB.accts||[];right=(ac.pp||ac.acc)?`${AL.length>1?`<div class="seg" style="flex-wrap:wrap;justify-content:center">${AL.map((a,i)=>`<button class="${(DB.acctIdx||0)===i?'on':''}" data-act="acct" data-v="${i}">${esc(a.name||a.bank||('บัญชี '+(i+1)))}</button>`).join('')}</div>`:''}<div class="qrbox"><div id="qr"></div><div><b>${baht(T)}</b> · ลูกค้าสแกนแล้วยอดขึ้นเอง</div>${ac.name?`<div style="font-weight:600">${esc(ac.name)}${ac.bank?` · ${esc(ac.bank)}`:''}</div>`:''}<div class="muted">${ac.acc?'บัญชี '+esc(maskAcc(ac.acc)):'พร้อมเพย์ '+esc(maskPP(ac.pp))}${AL.length?' · จาก Google Sheet':''} · <button class="link" data-act="view" data-v="set">ตั้งค่า</button></div></div>`
      :`<div class="qrbox"><div class="muted">ยังไม่ได้ตั้งเลขพร้อมเพย์ของร้าน</div><div class="muted">🔒 ตั้งเลขได้ใน Google Sheet เท่านั้น</div></div>`;
   }else if(M.m==='card')right=`<div class="edc"><small>💳 กดยอดนี้ที่เครื่อง EDC แล้วรูด / เสียบ / แตะบัตร</small><b>${baht(T)}</b></div><div class="muted" style="text-align:center">เครื่องผ่านแล้ว กด รับเงิน ด้านล่าง</div>`;
   else right=`<div class="edc"><small>📱 กดยอดนี้ที่เครื่อง EDC แล้วเลือก QR</small><b>${baht(T)}</b></div><div class="muted" style="text-align:center">เครื่อง EDC ขึ้น QR ราคานี้ ให้ลูกค้าสแกนจากเครื่อง · เครื่องผ่านแล้ว กด รับเงิน ด้านล่าง</div>`;
@@ -1106,7 +1109,7 @@ function vPay(){
     ${odisc?`<div class="li fr"><span>${esc(os.find(o=>o.disc).promo||'ส่วนลด')}</span><span class="num">−${baht(odisc)}</span></div>`:''}
     ${M.rd?`<div class="li fr"><span>ใช้แต้ม ${M.rd*DB.pt.rp} แต้ม</span><span class="num">−${baht(M.rd*DB.pt.rb)}</span></div>`:''}
     <div class="li t"><span>รวม</span><span class="num">${baht(T)}</span></div></div>${memBox(M,T)}</div>
-   <div class="mdr"><div class="mdh"><div class="seg">${['cash','card','edc'].map(k=>`<button class="${M.m===k?'on':''}" data-act="pm" data-v="${k}">${METHODS[k]}</button>`).join('')}</div><button class="x" data-act="mclose" aria-label="ปิด">${IC.x}</button></div>
+   <div class="mdr"><div class="mdh"><div class="seg">${/* v5.60 มีพร้อมเพย์ในชีท = ปุ่ม QR โอน (ล็อกยอดตามบิล) */(hasQR()?['cash','pp','card','edc']:['cash','card','edc']).map(k=>`<button class="${M.m===k?'on':''}" data-act="pm" data-v="${k}">${k==='pp'?'QR โอน':METHODS[k]}</button>`).join('')}</div><button class="x" data-act="mclose" aria-label="ปิด">${IC.x}</button></div>
     ${right}<div class="btns" style="margin-top:auto">${btn}</div></div></div></div>${fxNeed(M,os)?fxHTML(M,os):''}`;
 }
 
