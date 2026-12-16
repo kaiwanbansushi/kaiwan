@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.56</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.58</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.56';
+const VER='5.58';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -575,7 +575,7 @@ const hmin=s=>{const[a,b]=String(s||'0:0').split(':');return(+a||0)*60+(+b||0)};
 function isOpenNow(){if(DB.shut)return false;const d=new Date(),n=d.getHours()*60+d.getMinutes(),o=hmin(DB.hours.open),c=hmin(DB.hours.close);return o===c?true:o<c?(n>=o&&n<c):(n>=o||n<c)}
 window.setHours=function(){const o=document.getElementById('hopen').value,c=document.getElementById('hclose').value;if(!o||!c)return;DB.hours={open:o,close:c};cfgW('open',o,'เวลาเปิด',o);cfgW('close',c,'เวลาปิด',c);saveDB();render();toast('ตั้งเวลา '+o.replace(':','.')+' – '+c.replace(':','.')+' น.')};
 /* v5.42 หน้าตั้งค่า: แก้แล้วยังไม่มีผล จนกว่าจะกด "บันทึก" · กด "ยกเลิก" = กลับค่าเดิม · ออเดอร์ที่เข้ามาระหว่างนั้นบันทึกตามปกติ */
-var SVOL=['orders','q','outbox','auth'];var SET={snap:null,ops:[]};
+var SVOL=['orders','q','outbox','auth',/* v5.57 สถานะการเชื่อมต่อ + ค่าเฉพาะเครื่อง บันทึกทันที ไม่นับเป็น ยังไม่บันทึก */'gas','gkey','sheet','sheetErr','syncErr','sheetAt','pushAt','pullAt','menuRows','accts','acctIdx','prn','sound','stockLog','demo','v525','gcid'];var SET={snap:null,ops:[]};
 function setPick(){const o={};for(const k in DB)if(!SVOL.includes(k))o[k]=DB[k];return JSON.stringify(o)}
 function setDirty(){return !!SET&&SET.snap!=null&&setPick()!==SET.snap}
 function setBar(){const b=document.querySelector('.savebar');if(!b)return;const d=setDirty();b.classList.toggle('dirty',d);b.querySelector('.sbt').textContent=d?'มีการแก้ไขที่ยังไม่บันทึก':'ยังไม่มีการแก้ไข';b.querySelectorAll('button').forEach(x=>x.disabled=!d)}
@@ -767,7 +767,12 @@ const PTLBL={per:'แต้ม: ซื้อกี่บาทได้ 1 แต
 function wSale(o){const mem=o.mem&&findMem(o.mem);qOp({type:'append',tab:'ยอดขาย',row:{'เลขบิล':o.id,'วันเวลา':fmtD(o.pay.at),'ช่องทาง':CHN[o.ch],'แบบ':o.mode==='dine'?'ทานที่ร้าน':'กลับบ้าน','คิว/โต๊ะ':label(o),
   'รายการ':o.items.map(i=>i.n+' x'+i.q).concat(o.free.map(i=>'แถม'+(i.s?'(เซ็ต'+i.s+')':'')+' '+i.n+' x'+i.q)).join(', '),'ส่วนลด':(o.disc||0)+(o.redeem?o.redeem.baht:0),'ยอด':o.total,'วิธีจ่าย':METHODS[o.pay.m],'สมาชิก':mem?"'"+mem.phone:''}})}
 let flushing=false;
-async function flushOut(){if(flushing||!DB.gas||!DB.outbox.length)return;flushing=true;const batch=DB.outbox.slice(0,40);let again=false;
+/* v5.57 ข้อมูลที่ดึงจากชีทเบื้องหลัง ไม่ทำให้หน้าตั้งค่าค้าง (ไม่นับเป็นการแก้ไข) */
+async function _clean(f,a){const w=setDirty();try{return await f.apply(null,a)}finally{if(SET.snap!=null&&!w){SET.snap=setPick();setBar()}}}
+async function flushOut(){return _clean(flushOut0,arguments)}
+async function pullOrders(){return _clean(pullOrders0,arguments)}
+async function syncSheet(){return _clean(syncSheet0,arguments)}
+async function flushOut0(){if(flushing||!DB.gas||!DB.outbox.length)return;flushing=true;const batch=DB.outbox.slice(0,40);let again=false;
   try{const r=await fetch(DB.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:DB.gkey,action:'ops',ops:batch})});const j=await r.json();
     if(!j.ok)throw new Error(j.err||'บันทึกลงชีตไม่สำเร็จ');DB.outbox.splice(0,batch.length);DB.syncErr='';DB.pushAt=Date.now();again=DB.outbox.length>0}
   catch(e){DB.syncErr=/fetch|JSON/i.test(String(e.message))?'ส่งข้อมูลไม่ได้ (เช็ก URL/อินเทอร์เน็ต) · จะลองใหม่เอง':String(e.message||e)}
@@ -785,7 +790,7 @@ async function syncGas(){
 setInterval(()=>{if(DB.outbox&&DB.outbox.length)flushOut()},30000);
 /* v4.8 ออเดอร์จากมือถือลูกค้า: ดึงจาก Google Sheet (Apps Script) ทุก 8 วินาที แล้วเด้งเหมือนออเดอร์ QR */
 let PULLING=false;
-async function pullOrders(){
+async function pullOrders0(){
   if(!DB.gas||!DB.auth||PULLING)return;PULLING=true;
   try{const r=await fetch(`${DB.gas}?action=orders&key=${encodeURIComponent(DB.gkey||'')}&since=${DB.pullAt||0}&_=${Date.now()}`);const j=await r.json();
     if(!j||!j.ok)return;const nw=[];
@@ -813,7 +818,7 @@ function applySheet(){
 async function fetchTab(id,name){const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}&_=${Date.now()}`);const txt=await r.text();
   if(!r.ok||/^\s*</.test(txt))throw new Error('ชีตยังไม่ได้แชร์แบบ "ทุกคนที่มีลิงก์"');
   const H=(parseCSV(txt)[0]||[]).join('|');return{txt,H}}
-async function syncSheet(quiet){
+async function syncSheet0(quiet){
   if(DB.gas){try{await syncGas();DB.sheetAt=Date.now();DB.sheetErr='';applySheet();if((DB.acctIdx||0)>=(DB.accts||[]).length)DB.acctIdx=0;saveDB();
       if(!quiet)toast(`ซิงก์กับชีตแล้ว · เมนู ${DB.menuRows.length} · สมาชิก ${DB.members.length}`);render()}
     catch(e){DB.sheetErr=/fetch|JSON/i.test(String(e.message))?'ต่อ Apps Script ไม่ได้ (เช็ก URL/อินเทอร์เน็ต)':String(e.message||e);saveDB();if(!quiet)toast(DB.sheetErr);render()}return}
@@ -1061,7 +1066,8 @@ function memBox(M,T){
   return `<div class="memb"><div class="ppid"><input id="memq" placeholder="เบอร์สมาชิก (ไม่บังคับ)" inputmode="tel" value="${esc(M.memNew||'')}"><button class="bt" data-act="memfind">ค้นหา</button></div>
    ${M.memNew?`<div class="ppid" style="margin-top:6px"><input id="memn" placeholder="ชื่อ (ไม่บังคับ)"><button class="bt pri" data-act="memadd">สมัครสมาชิก</button></div><div class="muted">ไม่พบเบอร์ ${esc(M.memNew)} · สมัครใหม่ได้เลย</div>`:`<div class="muted">สะสม ${baht(DB.pt.per)} = 1 แต้ม · บิลนี้ได้ ${earn} แต้ม</div>`}</div>`}
 /* v5.49 ได้ซูชิฟรีตอนชำระ → เด้งให้เลือก: ฟรีชิ้นในบิล / เลือกชิ้นใหม่ฟรี (ไม่เกินราคาชิ้นถูกสุดในบิล) / ไม่รับ */
-function fxNeed(M,os){return !!M&&cheapOn()&&!M.fx&&!os.some(o=>o.nofree)&&cheapFree(os.flatMap(oPrices)).n>0}
+/* v5.58 เด้งเลือกของแถมเฉพาะตอนรวมบิล แล้วได้ชิ้นฟรีเพิ่มจากที่แต่ละบิลได้อยู่แล้ว · บิลเดียวครบแล้ว ไม่ต้องเด้ง */
+function fxNeed(M,os){if(!M||!cheapOn()||M.fx||os.length<2||os.some(o=>o.nofree))return false;const all=cheapFree(os.flatMap(oPrices)).n,own=os.reduce((a,o)=>a+cheapFree(oPrices(o)).n,0);return all>own}
 function fxHTML(M,os){const ps=os.flatMap(oPrices),raw=cheapFree(ps),N=raw.n,P=Math.min(...ps);const tiers=[...new Set(MENU.filter(m=>m.sushi&&!m.off&&m.price!=null&&+m.price<=P).map(m=>+m.price))].sort((a,b)=>a-b);const tp=tiers.includes(M.fxp)?M.fxp:tiers[tiers.length-1];const sel=M.fxsel||[];
   return `<div class="mb fxm"><div class="fxc"><h3>🎁 ได้ซูชิฟรี ${N} ชิ้น</h3><p class="muted">ซูชิรวม ${ps.length} ชิ้น${os.length>1?` · รวม ${os.length} บิล`:''} · ถามลูกค้าว่าจะรับแบบไหน</p>
    <button class="fxb" data-act="fxauto"><b>ฟรีชิ้นในบิล</b><span>${freeNames(os.flatMap(o=>o.items),raw.ps).map(i=>esc(i.n)+' ×'+i.q).join(', ')} · −${baht(raw.amt)}</span></button>
