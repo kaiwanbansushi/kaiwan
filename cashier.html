@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.61</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.62</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -147,6 +147,8 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .mb{position:fixed;inset:0;background:rgba(20,20,20,.5);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
 .md{background:var(--w);border-radius:18px;width:100%;max-width:780px;max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:1fr 1.15fr}
 @media(max-width:700px){.md{grid-template-columns:1fr}}
+/* v5.62 หน้าจ่ายเงินพอดีจอ ไม่เลื่อนซ้ายขวา */.md{max-width:860px;overflow-x:hidden;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.mdr,.mdl{min-width:0}.mdh .seg{min-width:0;flex:1;flex-wrap:wrap}.mdh .seg button{white-space:nowrap;padding-left:10px;padding-right:10px}
+@media(max-width:700px){.md{grid-template-columns:minmax(0,1fr)}}
 .mdl{background:var(--bg);padding:18px;border-radius:18px 0 0 18px}
 @media(max-width:700px){.mdl{border-radius:18px 18px 0 0}}
 .mdr{padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -453,7 +455,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.61';
+const VER='5.62';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
