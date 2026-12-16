@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><meta name="color-scheme" content="light only"><style>:root{color-scheme:light only}html,body{forced-color-adjust:none}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFE27A">
+<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.45</title>
+<link rel="icon" id="fav">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --y:#FFD43B;--y2:#FFF6D1;--menu:#EFD84B;
+  --k:#141414;--k2:#3A3A3A;--g:#77736A;--g2:#A9A59B;--line:#ECE8DE;--bg:#F8F7F3;--w:#fff;--ok:#16884A;
+  --r:16px;--sh:0 1px 2px rgba(20,20,20,.04),0 4px 14px rgba(20,20,20,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--k);font:16px/1.5 'Prompt',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.narrow{max-width:640px;margin:0 auto;padding:0 16px}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- logo ---------- */
+.mark{display:block;flex:none}
+.lockup{display:flex;align-items:center;gap:12px}
+.lockup .wm{line-height:1.15}
+.lockup .wm b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.lockup .wm span{font-size:13px;color:var(--k2);font-weight:500}
+
+/* ---------- start ---------- */
+.start{min-height:100vh;display:flex;flex-direction:column}
+.hero{background:var(--y);padding:56px 24px 72px;text-align:center}
+.hero .mark{width:96px;height:96px;margin:0 auto 18px}
+.hero h1{font-size:32px;font-weight:700;line-height:1.15}
+.hero p{margin:6px 0 0;font-size:15px;font-weight:500;color:var(--k2)}
+.hero .en{display:block;margin-top:2px;font-size:12px;letter-spacing:.18em;font-weight:500;color:rgba(20,20,20,.55)}
+.sheet{flex:1;background:var(--bg);border-radius:24px 24px 0 0;margin-top:-28px;padding:28px 20px 32px}
+.sheet .inner{max-width:420px;margin:0 auto}
+.sheet h2{font-size:17px;font-weight:600;margin-bottom:12px;color:var(--k2)}
+.modes{display:grid;gap:10px}
+.mode{background:var(--w);border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:14px;text-align:left;box-shadow:var(--sh);border:1.5px solid transparent;transition:border-color .12s,transform .08s}
+.mode:hover{border-color:var(--k)}
+.mode:active{transform:scale(.99)}
+.mode .ic{width:48px;height:48px;border-radius:12px;background:var(--y);display:grid;place-items:center}
+.mode .ic svg{width:24px;height:24px}
+.mode .tx{flex:1}
+.mode b{display:block;font-size:18px;font-weight:600}
+.mode small{color:var(--g);font-size:14px}
+.mode .arr{color:var(--g2)}
+.promo{margin-top:16px;background:var(--k);color:var(--w);border-radius:var(--r);padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+.promo .tag{color:var(--y);font-weight:700;font-size:21px;line-height:1.1;white-space:nowrap}
+.promo .tag small{display:block;font-size:13px;font-weight:600;color:var(--w)}
+.promo .tx{font-size:14px;line-height:1.4;color:#D8D5CC}
+.promo .tx b{color:var(--w);font-weight:600}
+.linkbtn{display:block;margin:16px auto 0;font-size:14px;font-weight:500;text-decoration:underline;color:var(--k2)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--w);border-bottom:1px solid var(--line)}
+.top .row1{display:flex;align-items:center;gap:12px;padding:10px 0}
+.top .mark{width:38px;height:38px}
+.top .lockup{flex:1;min-width:0;gap:10px}
+.top .lockup .wm b{font-size:16px}.top .lockup .wm span{font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip svg{width:16px;height:16px}
+.search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--g)}
+.search svg{width:18px;height:18px}
+.search input{flex:1;border:0;outline:0;padding:10px 0;font:inherit;background:transparent;min-width:0;color:var(--k)}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:8px 0 0}
+.tab{padding:8px 2px 10px;font-size:15px;font-weight:500;color:var(--g);border-bottom:2.5px solid transparent;white-space:nowrap}
+.tab:hover{color:var(--k)}
+.tab.on{color:var(--k);font-weight:600;border-bottom-color:var(--k)}
+
+/* ---------- menu ---------- */
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.sech h3{font-size:20px}
+.sech small{color:var(--g);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+@media(min-width:1060px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{background:var(--w);border-radius:var(--r);box-shadow:var(--sh);display:flex;flex-direction:column;position:relative;overflow:hidden;outline:1.5px solid transparent;transition:outline-color .12s}
+.card.has{outline-color:var(--k)}
+.pic{aspect-ratio:16/10;background:var(--y2);display:grid;place-items:center;font-size:40px;overflow:hidden}
+.pic.ph{background:var(--menu)}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .nm{font-weight:500;font-size:15px;line-height:1.35;flex:1}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px}
+.card .pr{font-size:17px;font-weight:600}
+.card .pr small{font-size:12px;color:var(--g);font-weight:400}
+.np{font-size:11px;font-weight:500;color:var(--g);border:1px solid var(--line);border-radius:6px;padding:0 6px;align-self:flex-start}
+.plus{width:36px;height:36px;border-radius:10px;background:var(--y);display:grid;place-items:center;flex:none;transition:background .12s}
+.plus:hover{background:var(--k);color:var(--y)}
+.plus svg{width:18px;height:18px;stroke-width:2.4}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--w);overflow:hidden}
+.step button{width:34px;height:34px;display:grid;place-items:center;color:var(--k)}
+.step button:hover{background:var(--bg)}
+.step button svg{width:16px;height:16px;stroke-width:2.4}
+.step span{min-width:28px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.card .step{width:100%;justify-content:space-between;background:var(--k);border-color:var(--k);color:var(--w)}
+.card .step button{color:var(--y)}.card .step button:hover{background:#2a2a2a}
+.badge{position:absolute;top:8px;left:8px;background:var(--k);color:var(--y);border-radius:8px;min-width:28px;height:24px;display:grid;place-items:center;font-size:13px;font-weight:600;padding:0 7px;z-index:2}
+.cakebtn{width:100%;border-radius:10px;padding:8px;background:var(--y);font-size:14px;font-weight:600}
+.card.has .cakebtn{background:var(--k);color:var(--y)}
+
+/* ---------- bottom bar ---------- */
+.spacer{height:150px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
+.bar .in{pointer-events:auto;max-width:560px;margin:0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+.pbox{background:var(--w);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:8px 14px;font-size:13px;display:flex;align-items:center;gap:10px;color:var(--k2)}
+.pbox .txt{flex:1}
+.pbox b{color:var(--k);font-weight:600}
+.pmeter{width:110px;height:6px;border-radius:9px;background:var(--line);overflow:hidden;flex:none}
+.pmeter i{display:block;height:100%;background:var(--y);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:width .25s}
+.go{width:100%;background:var(--k);color:var(--w);border-radius:0 0 14px 14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.go.solo{border-radius:14px}
+.go .sum{flex:1;text-align:left;line-height:1.2;font-size:17px;font-weight:600}
+.go .sum small{display:block;font-size:12px;font-weight:400;color:#B9B5AB}
+.go .cta{background:var(--y);color:var(--k);border-radius:10px;padding:9px 16px;font-size:15px;font-weight:600;white-space:nowrap}
+.go:disabled{background:#8C887E;box-shadow:none;cursor:not-allowed}
+.go:disabled .cta{background:#CFCBC0;color:#5F5B52}
+
+/* ---------- review ---------- */
+.rtop{position:sticky;top:0;z-index:20;background:var(--w);border-bottom:1px solid var(--line)}
+.rtop .narrow{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.rtop h2{flex:1;text-align:center;font-size:17px}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:500;padding:6px 8px 6px 4px;border-radius:10px}
+.back:hover{background:var(--bg)}
+.back svg{width:18px;height:18px}
+.box{background:var(--w);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.box h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.box h3 .cnt{font-weight:400;color:var(--g);font-size:14px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .n{flex:1;min-width:0}.row .n b{display:block;font-weight:500;line-height:1.3}.row .n small{color:var(--g);font-size:13px}
+.row .amt{width:56px;text-align:right;flex:none;font-weight:500;font-variant-numeric:tabular-nums}
+.rthumb{width:52px;height:38px;border-radius:8px;background:var(--menu);object-fit:contain;flex:none}
+.addmore{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;margin-top:6px;color:var(--k2)}
+.addmore svg{width:16px;height:16px}
+.gift{background:var(--y2);box-shadow:none;border:1.5px solid var(--y)}
+.gift .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.gift .head p{margin:2px 0 0;font-size:13px;color:var(--k2)}
+.gift .count{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--w);border:1px solid var(--line);white-space:nowrap}
+.gift .count.full{background:var(--ok);border-color:var(--ok);color:#fff}
+.gift .row{border-color:rgba(0,0,0,.06)}
+.warn{font-size:13px;color:#8A5A00;margin-top:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border-radius:12px;padding:10px;background:var(--w);border:1.5px solid var(--line);font-size:15px;font-weight:500;text-align:center;line-height:1.3}
+.opt.on{border-color:var(--k);background:var(--y2)}
+.opt small{display:block;font-size:12px;font-weight:400;color:var(--g)}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:var(--bg);resize:none;outline:0}
+textarea:focus{border-color:var(--k)}
+.sum .row{border:0;padding:3px 0;color:var(--k2)}
+.sum .tot{font-size:20px;font-weight:600;color:var(--k);border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.muted{color:var(--g);font-size:13px}
+
+/* ---------- done ---------- */
+.done{min-height:100vh;background:linear-gradient(var(--y) 0 260px,var(--bg) 260px);padding:32px 16px 40px;display:flex;flex-direction:column;align-items:center}
+.done .mark{width:56px;height:56px}
+.done h2{margin-top:10px;font-size:18px;text-align:center}
+.ticket{width:100%;max-width:380px;background:var(--w);border-radius:20px;padding:22px 20px 20px;margin-top:18px;box-shadow:0 12px 32px rgba(20,20,20,.12)}
+.tpage{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:16px}
+.tpage .box{width:100%;max-width:400px;text-align:center;padding:24px 20px;margin:0}
+.tpage .box h3{justify-content:center;font-size:19px}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tbtn{aspect-ratio:1;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);font-size:26px;font-weight:600}
+.tbtn:hover{border-color:var(--k)}
+.tbtn.on{background:var(--y);border-color:var(--k)}
+.qlabel{text-align:center;color:var(--g);font-size:14px;font-weight:500}
+.qno{text-align:center;font-size:64px;font-weight:700;line-height:1.05;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.wait{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--bg);border-radius:10px;padding:8px;font-size:14px;font-weight:500;margin-top:10px}
+.wait svg{width:16px;height:16px}
+.cut{position:relative;border-top:1.5px dashed var(--line);margin:22px -20px 14px}
+.cut:before,.cut:after{content:'';position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.cut:before{left:-11px}.cut:after{right:-11px}
+.li{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:3px 0;color:var(--k2)}
+.li span:last-child{font-variant-numeric:tabular-nums}
+.li.free{color:var(--ok);font-weight:500}
+.li.tot{font-size:19px;font-weight:600;color:var(--k);border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.paynote{margin-top:14px;background:var(--k);color:#D8D5CC;border-radius:12px;padding:12px;font-size:13px;text-align:center;line-height:1.5}
+.paynote b{display:block;color:var(--y);font-size:17px;font-weight:600}
+.btn{width:100%;max-width:380px;margin-top:16px;border-radius:12px;padding:13px;font-size:16px;font-weight:600;background:var(--k);color:var(--w)}
+.hintline{margin-top:14px;text-align:center;font-size:13px;color:var(--g)}
+.ver{text-align:center;color:var(--g2);font-size:12px;padding:16px 0 4px}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--k);color:var(--w);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap}
+.empty{text-align:center;padding:48px 20px;color:var(--g)}
+
+/* ================= ธีมพาสเทล (v3.0) ================= */
+:root{
+  --y:#FFD84D;--y2:#FFF3C4;--k:#2E2A25;--k2:#5A5249;--g:#8C8378;--g2:#B9B0A4;--line:#F1E9DD;--bg:#FFFAF2;--ok:#1E8A5A;
+  --pink:#FFD6E0;--pink2:#FFF0F4;--peach:#FFDCC8;--mint:#C9EEDC;--mint2:#EBF8F1;--sky:#CFE6FF;--sky2:#EEF6FF;--lav:#E2D9FF;--lav2:#F5F1FF;
+  --coral:#FF7F7A;--grad:linear-gradient(120deg,#FF8A86,#FFA87E);
+  --aurora:radial-gradient(circle at 8% 12%,rgba(255,200,215,.95),transparent 38%),radial-gradient(circle at 95% 18%,rgba(200,226,255,.95),transparent 40%),radial-gradient(circle at 78% 105%,rgba(196,236,214,.95),transparent 42%),radial-gradient(circle at 15% 100%,rgba(226,217,255,.9),transparent 38%),#FFE27A;
+  --sh:0 2px 4px rgba(120,90,60,.04),0 8px 22px rgba(120,90,60,.08);
+}
+.c-p10{--tc:#C9EEDC;--td:#1E7A55}.c-p15{--tc:#CFE6FF;--td:#2D64A8}.c-p25{--tc:#FFDCC8;--td:#B0522A}
+.c-p35{--tc:#E2D9FF;--td:#5B43B5}.c-p40{--tc:#FFD6E0;--td:#B23A63}.c-sp{--tc:#FFE58A;--td:#8A6400}
+button:focus-visible{outline-color:var(--coral)}
+/* start */
+.hero{background:var(--aurora)}
+.hero .mark{filter:drop-shadow(0 10px 22px rgba(170,110,60,.28))}
+.hero p{color:var(--k2)}
+.mode{border:1.5px solid transparent}
+.mode:hover{border-color:var(--coral)}
+.mode .ic{background:var(--pink);color:#B23A63}
+.mode+.mode .ic{background:var(--sky);color:#2D64A8}
+.promo{background:linear-gradient(120deg,var(--lav),var(--pink) 60%,var(--peach));color:var(--k);box-shadow:var(--sh)}
+.promo .tag{color:var(--k);display:flex;align-items:center;gap:8px}
+.promo .tag:before{content:'';width:10px;height:10px;border-radius:3px;background:var(--coral);transform:rotate(45deg)}
+/* top bar */
+.top,.rtop{background:rgba(255,250,242,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chip{background:var(--y2);border-color:transparent;color:var(--k)}
+.search{background:#fff}
+.tabs{gap:6px;padding:8px 0 10px}
+.tab{border:0;border-radius:12px;padding:8px 2px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--k2)}
+.tab:hover{background:var(--tc)}
+.tab.on{background:var(--tc);color:var(--td);box-shadow:none}
+/* menu */
+.sech h3{display:flex;align-items:center;gap:10px}
+.sech h3:before{content:'';width:12px;height:12px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 4px color-mix(in srgb,var(--tc) 45%,transparent)}
+.card{outline:2px solid transparent}
+.card.has{outline-color:var(--coral)}
+.card .pr{color:var(--k)}
+.np{background:var(--bg);border-color:transparent}
+.plus{background:var(--tc);color:var(--td);border-radius:12px}
+.plus:hover{background:var(--td);color:#fff}
+.card .step{background:var(--tc);border-color:transparent;color:var(--td)}
+.card .step button{color:var(--td)}.card .step button:hover{background:rgba(255,255,255,.45)}
+.badge{background:var(--coral);color:#fff}
+.cakebtn{background:var(--tc);color:var(--td)}
+.card.has .cakebtn{background:var(--coral);color:#fff}
+/* bottom bar */
+.pbox{background:#fff}
+.pmeter{background:var(--pink2)}
+.pmeter i{background:linear-gradient(90deg,#9FDDBF,#FFD84D,#FF8A86);box-shadow:none}
+.go{background:var(--grad);color:#fff;box-shadow:0 10px 26px rgba(255,120,110,.35)}
+.go .sum small{color:rgba(255,255,255,.88)}
+.go .cta{background:#fff;color:var(--k)}
+.go:disabled{background:#DDD3C7;box-shadow:none}
+.go:disabled .cta{background:#F1EBE3;color:#8C8378}
+/* review */
+.gift{background:var(--mint2);border-color:var(--mint)}
+.warn{color:#B0522A}
+.opt.on{border-color:var(--coral);background:var(--pink2)}
+textarea:focus{border-color:var(--coral)}
+.addmore{color:#B0522A}
+/* table / done */
+.tbtn{background:#fff}
+.tbtn:hover{border-color:var(--coral)}
+.tbtn:nth-child(4n+1){background:var(--mint2)}.tbtn:nth-child(4n+2){background:var(--sky2)}.tbtn:nth-child(4n+3){background:var(--lav2)}.tbtn:nth-child(4n+4){background:var(--pink2)}
+.tbtn.on{background:var(--y);border-color:var(--coral)}
+.done{background:var(--aurora);background-size:100% 300px;background-repeat:no-repeat;background-color:var(--bg)}
+.qno{background:linear-gradient(120deg,#FF7F7A,#FF9F6E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wait{background:var(--sky2);color:#2D64A8}
+.li.free{color:var(--ok)}
+.paynote{background:var(--lav2);color:var(--k2)}
+.paynote b{color:#5B43B5}
+.btn{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(255,120,110,.3)}
+/* ===== v3.1 ขอบดำ + เหลือง ===== */
+:root{--ink:#2E2A25;--ys:#FFD84D}
+.mode,.card,.box,.ticket,.promo,.opt,.tbtn{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.mode:hover{border-color:var(--ink);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.mode .ic{border:2px solid var(--ink)}
+.promo{background:var(--ys)}.promo .tag:before{background:var(--ink)}
+.top,.rtop{border-bottom:2px solid var(--ink)}
+.tab{box-shadow:none;border:2px solid var(--ink)}.tab.on{box-shadow:2px 2px 0 var(--ink)}
+.card{outline:0}.card.has{background:#FFF6CF;box-shadow:4px 4px 0 var(--ink)}
+.card .step{border:2px solid var(--ink)}
+.go{background:var(--ys);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.go .sum small{color:var(--k2)}.go .cta{background:var(--ink);color:var(--ys)}
+.go:disabled{border-color:#B8B0A4;box-shadow:none}
+.btn{background:var(--ys);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.gift{border:2px solid var(--ink)}
+.opt.on{border-color:var(--ink);background:var(--ys)}
+.tbtn:hover{border-color:var(--ink)}.tbtn.on{background:var(--ys);border-color:var(--ink)}
+.qno{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);-webkit-text-fill-color:var(--ink);text-shadow:4px 4px 0 var(--ys)}
+.hero .mark{filter:drop-shadow(4px 4px 0 var(--ys))}
+.chip{border:1.5px solid var(--ink)}/* โปรเป็นเซ็ต */
+.pop{position:fixed;inset:0;z-index:80;background:rgba(46,42,37,.45);display:grid;place-items:center;padding:16px}
+.pop .pc{background:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:18px;width:100%;max-width:420px;padding:18px;max-height:calc(100vh - 32px);overflow:auto}
+.pt1{font-size:22px;font-weight:700;text-align:center}.pt2{text-align:center;color:var(--k2);margin:2px 0 12px}
+.fopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.fo{border:2px solid var(--line);border-radius:12px;padding:6px;background:#fff;font-size:13px;font-weight:500;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.fo img{width:100%;height:56px;object-fit:contain}
+.fo.on{border-color:var(--ink);background:var(--ys);box-shadow:2px 2px 0 var(--ink)}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.pbn{border:2px solid var(--ink);border-radius:12px;padding:12px;font-weight:600;background:#fff}
+.pbn.pri{background:var(--ys);box-shadow:3px 3px 0 var(--ink)}.pbn:disabled{opacity:.45;box-shadow:none}
+.fset{padding:8px 0;border-top:1px solid rgba(0,0,0,.08)}.fset:first-of-type{border-top:0}
+.fsh{font-size:13px;font-weight:600;color:var(--k2);margin-bottom:6px}/* v3.3 ป้ายโปรเล็กลง อยู่ตรงกลาง */
+.promo{width:fit-content;margin:18px auto 0;padding:7px 16px;align-items:center;border-radius:99px;box-shadow:2px 2px 0 var(--ink)}
+.promo .tag{font-size:16px;gap:6px}.promo .tag:before{width:7px;height:7px}
+.enjoy{text-align:center;margin-top:10px;font-size:14px;color:var(--k2)}/* v3.8 พาสเทล แต่เหลืองเด่นขึ้น */
+:root{--bg:#FFF8DE;--line:#F3E6BF;
+  --aurora:radial-gradient(circle at 6% 10%,rgba(255,200,215,.75),transparent 24%),radial-gradient(circle at 96% 14%,rgba(200,226,255,.75),transparent 24%),radial-gradient(circle at 85% 104%,rgba(196,236,214,.7),transparent 26%),radial-gradient(circle at 50% 40%,#FFE680,transparent 70%),#FFD84D}/* v3.9 ป้ายโปร + คำคม ใหญ่ขึ้นนิด */
+.promo{padding:10px 22px;box-shadow:3px 3px 0 var(--ink)}
+.promo .tag{font-size:20px;gap:8px}.promo .tag:before{width:9px;height:9px}
+.enjoy{font-size:17px;font-weight:500;margin-top:12px;color:var(--k)}/* v4.0 แบนเนอร์ร้าน */
+.hero.hb{background:#F3DE2B;padding:0 0 64px}
+.hero .banner{display:block;width:100%;max-width:760px;margin:0 auto 10px}
+.mbanner{display:block;width:100%;max-height:150px;object-fit:contain;background:#F3DE2B;border-bottom:2px solid var(--ink)}/* v4.1 โลโก้ร้านจริง */
+img.mark{border-radius:50%;object-fit:cover;border:2px solid var(--ink);background:#F3DE2B}
+.top img.mark{width:42px;height:42px}
+.done img.mark{width:84px;height:84px;box-shadow:3px 3px 0 var(--ink)}/* v4.2 หน้าแรกใหม่ คมชัด (โลโก้จริง + ตัวอักษรจริง ไม่ใช้รูปแบนเนอร์) */
+.hero.hb{background:#FFCF03;padding:36px 20px 64px}
+.hlogo{display:block;width:150px;height:150px;margin:0 auto;border-radius:50%;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);object-fit:cover}
+.brush{position:relative;width:min(300px,86vw);height:64px;margin:-14px auto 14px;transform:rotate(-2deg)}
+.brush svg{position:absolute;inset:0;width:100%;height:100%}
+.brush span{position:relative;display:flex;height:100%;align-items:center;justify-content:center;font-family:'Permanent Marker',cursive;font-size:30px;color:#fff;letter-spacing:.06em}
+.hero.hb h1{font-size:34px;font-weight:700;color:var(--ink);margin-top:4px}
+.hero.hb p{font-size:17px;font-weight:600;color:var(--ink)}
+.hero.hb .en{font-size:13px;font-weight:600;letter-spacing:.2em;color:rgba(46,42,37,.75)}.mode small{color:var(--k2);font-size:14px}.sheet h2{color:var(--ink)}
+/* v4.3 แถบพู่กัน = ชื่อร้านภาษาไทย · อังกฤษ · สาขา · เวลาเปิด */
+.brush{width:min(330px,90vw);height:70px}
+.brush span{font-family:'Prompt',sans-serif;font-weight:700;font-size:30px;letter-spacing:0}
+.hen{font-family:'Permanent Marker',cursive;font-size:24px;color:var(--ink);letter-spacing:.04em;margin-top:2px}
+.hero.hb p.hbr{margin:2px 0 0;font-size:18px;font-weight:700}
+.hours{display:inline-block;margin-top:10px;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:5px 14px;font-size:15px;font-weight:600;color:var(--ink);box-shadow:2px 2px 0 var(--ink)}/* v4.4 โลโก้ + ชื่อไทยใหญ่ขึ้น */
+.hlogo{width:200px;height:200px}
+.brush{width:min(380px,94vw);height:86px;margin:-18px auto 14px}
+.brush span{font-size:40px}
+.hero.hb p.hbr{font-size:21px}/* v4.5 หัวหน้าเมนู = แบบหน้าแรก สลับสี (พื้นดำ · แถบพู่กันเหลือง) */
+.mhead{background:#1A1714;display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 16px 16px;border-bottom:3px solid #FFCF03}
+.mlogo{width:84px;height:84px;border-radius:50%;border:3px solid #FFCF03;object-fit:cover;flex:none}
+.mtx{min-width:0}
+.mbrush{display:inline-block;background:#FFCF03;color:#1A1714;font-weight:700;font-size:26px;line-height:1.2;padding:6px 18px 8px;transform:rotate(-2deg);clip-path:polygon(2% 8%,40% 0,98% 4%,100% 50%,97% 96%,55% 100%,3% 94%,0 55%)}
+.msub{color:#fff;font-size:13px;font-weight:600;margin-top:8px;letter-spacing:.02em}/* v4.9 ชื่อเมนู ตัวใหญ่ อ่านง่าย น่ารัก (ฟอนต์ Mitr ทรงกลมมน) */
+.card .nm{font-family:'Prompt',sans-serif;font-weight:500;font-size:19px;line-height:1.3;color:var(--ink);letter-spacing:.01em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pr{font-family:'Prompt',sans-serif;font-weight:600;font-size:19px}
+.card .pr small{font-family:'Prompt',sans-serif}
+.row .n b{font-family:'Prompt',sans-serif;font-weight:500;font-size:17px}/* v5.1 รายการแยกเป็นเซ็ต + ของแถมในเซ็ต · ตัวหนังสือพอดี */
+.gnote{font-size:13px;color:var(--k2);margin:-2px 0 8px}
+.setb{border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;margin:10px 0;background:#fff}
+.setb.need{border-color:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.12)}
+.setb.rest{background:#FAFAF7}
+.seth{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:4px;border-bottom:1px dashed var(--line)}
+.seth b{font-family:'Prompt',sans-serif;font-weight:500;font-size:15px}.seth span{font-size:12px;color:var(--g)}
+.setb .row{padding:7px 0}.setb .row:last-of-type{border-bottom:0}
+.setb .row .n b{font-size:14px;font-family:'Prompt',sans-serif;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setb .row .n small{font-size:12px}
+.setf{margin-top:6px;padding:8px;border-radius:10px;background:var(--mint2,#EAF7F0)}
+.setfh{font-size:12.5px;font-weight:600;color:var(--k2);margin-bottom:6px}.setfh em{color:#E5484D;font-style:normal}
+.fopts{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.fo{font-size:11.5px;padding:5px;gap:3px}
+.fo span{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo img{width:100%;height:46px;object-fit:contain}/* v-font: ทั้งแอปใช้ Prompt ฟอนต์เดียว */
+body,button,input,textarea,select{font-family:'Prompt',sans-serif}
+/* ชื่อยาวนิดหน่อย บีบให้อยู่บรรทัดเดียว ยาวมากค่อยขึ้น 2 บรรทัด */
+.fo span,.setb .row .n b{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}/* v5.3 แถบตะกร้า/ส่งออเดอร์ ดำ + ปุ่มเหลือง */
+.go{background:#1A1714;color:#fff;border:2px solid #1A1714;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.go .sum{color:#fff}.go .sum small{color:rgba(255,255,255,.72)}
+.go .cta{background:#FFCF03;color:#1A1714}
+.go:disabled{background:#4A4640;border-color:#4A4640;box-shadow:none}
+.go:disabled .sum small{color:#FFCF03}
+.go:disabled .cta{background:#7A756C;color:#D8D3CA}/* v5.4 คำแนะนำให้คุ้มขึ้น */
+.tip{margin-top:6px;padding:8px 10px;border-radius:10px;background:#FFF4C2;border:1px dashed #E0B400;font-size:12.5px;line-height:1.45;color:var(--k2)}
+.tip b{color:var(--ink)}.pop .tip{margin:10px 0 0;text-align:left}/* v5.7 ป้ายโปรเล็กลง */.promo{padding:6px 16px;box-shadow:2px 2px 0 var(--ink)}.promo .tag{font-size:15px;gap:6px}.promo .tag:before{width:6px;height:6px}.tipb{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.tipb button{border:1.5px solid var(--ink);background:#FFCF03;color:var(--ink);border-radius:99px;padding:5px 12px;font:600 12.5px 'Prompt',sans-serif}.tipb button.oth{background:#fff}/* v6.0 แก้รายการในหน้าต่างครบเซ็ต */.pedit{display:block;margin:6px auto 8px;background:none;border:0;color:var(--k2);font:500 13px 'Prompt',sans-serif;text-decoration:underline;cursor:pointer}.plist{border:1.5px solid var(--line);border-radius:12px;padding:4px 10px;margin-bottom:10px;max-height:34vh;overflow:auto;text-align:left}.prow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}.prow:last-of-type{border-bottom:0}.prow span{font-size:13.5px;font-weight:500;line-height:1.3}.prow small{display:block;font-size:11.5px;color:var(--g);font-weight:400}.prow .step{transform:scale(.85);transform-origin:right center}.pnote{font-size:11.5px;color:var(--g);padding:4px 0 2px}.tipS{display:flex;align-items:center;gap:8px;justify-content:space-between}.tipS span{flex:1}.tipS button{flex:none;border:1.5px solid var(--ink);background:#FFCF03;color:var(--ink);border-radius:99px;padding:5px 12px;font:600 12.5px 'Prompt',sans-serif;white-space:nowrap}.carry{font-size:12.5px;color:var(--k2);padding:6px 2px 2px}.carry small{color:var(--g)}.fpicked{display:flex;align-items:center;gap:10px}.fpicked .fo{width:96px}.fchg{background:none;border:0;color:var(--k2);font:500 13px 'Prompt',sans-serif;text-decoration:underline;cursor:pointer}.grow{padding:8px 0;border-top:1px solid rgba(0,0,0,.08)}.grow:first-of-type{border-top:0}.grow.need .setfh{color:#C0362C}/* v6.6 ปุ่มแก้ไขรายเซ็ต */.seth{align-items:center}.seth span{flex:1;text-align:right}.sedit{flex:none;border:1.2px solid var(--line);background:#fff;border-radius:99px;padding:2px 9px;font:500 11.5px 'Prompt',sans-serif;color:var(--k2);cursor:pointer}.sedit.on{background:var(--ink);color:#FFCF03;border-color:var(--ink)}.qx{font-size:14px;font-weight:600;color:var(--k2);min-width:34px;text-align:center}/* v6.9 ของแถมแบบบรรทัด */.grow.inl{display:flex;align-items:center;gap:8px}.grow.inl .setfh{margin:0;flex:none;min-width:58px}.gline{flex:1;display:flex;align-items:center;gap:8px;font-size:14px}.gline span:first-child{flex:1}.gline b{font-weight:500}.gfree{color:var(--ok);font-weight:600;font-size:13px}/* v7.0 ของแถมแบบแถวรายการ */.gift .grow2{padding:8px 0}.gift .grow2 .n b{font-size:14px;font-weight:600}.gift .grow2 .fchg{font-size:12px;padding:0}.gift .grow.need .setfh{color:#C0362C}.cont{font-style:normal;color:var(--k2)}/* v7.2 ของรองเล็ก/แคบลง ในหน้าสรุปออเดอร์ */
+.gnote{font-size:11.5px;margin:-4px 0 6px}
+.setb{padding:6px 10px;margin:8px 0}
+.seth{padding-bottom:3px}.seth b{font-size:14px}.seth span{font-size:11px}
+.sedit{font-size:10.5px;padding:1px 8px}
+.setb .row,.gift .grow2{padding:5px 0;gap:10px}
+.setb .rthumb,.gift .rthumb{width:40px;height:30px;border-radius:6px}
+.setb .row .n b{font-size:14px}
+.setb .row .n small,.gift .row .n small{font-size:11px;line-height:1.3}
+.qx{font-size:12.5px;min-width:28px}
+.setb .row .amt{font-size:14px}
+.tip,.tipS{font-size:11.5px;padding:6px 9px}.tipS button{font-size:11.5px;padding:3px 10px}
+.gift .head{margin-bottom:2px}.gift .count{font-size:11.5px;padding:2px 8px}
+.gift .grow2 .n b{font-size:13.5px}/* v7.3 หน้าสรุปออเดอร์สั้นลง */
+.box.cmp{padding:10px 12px;margin:8px 0}.box.cmp h3{font-size:14px;margin-bottom:6px}
+.adds{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.adds h3{grid-column:1/-1}
+.adds .row{padding:2px 0;border:0;gap:4px}.adds .amt{display:none}.adds .row .n b{font-size:14px}.adds .row .n small{font-size:10.5px}
+.adds .step{transform:scale(.82);transform-origin:right center}
+.cmp .opt{padding:6px;font-size:13.5px}.cmp .opt small{font-size:10.5px}.cmp .muted{font-size:11px;margin-top:5px!important}
+.cmp textarea{padding:7px 10px;font-size:13px}
+.box.sum{padding:10px 12px;margin:8px 0}.sum .row{padding:2px 0;font-size:13px}.sum .row.tot{font-size:16px;padding-top:6px}/* v7.4 ซอส/วาซาบิ มีกรอบแบ่ง */.adds{column-gap:8px}.adds .row{border:1.5px solid var(--line)!important;border-radius:12px;padding:6px 8px!important;background:#FFFCF2}.paynote2{font-size:11.5px;color:var(--k2);text-align:center;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}/* v7.6 QR พร้อมเพย์ */.ppq{margin:12px auto 0;max-width:260px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px;text-align:center}.ppq svg{width:190px;height:190px;display:block;margin:4px auto}.pph{font-weight:600;font-size:14px;color:#0B3B6F}.ppa{font-size:22px;font-weight:700}.pps{font-size:11px;color:var(--g)}.ppq.none{font-size:12px;color:var(--g);border-style:dashed;border-width:1.5px}/* v7.7 QR บนบิล + หัวใบเสร็จ */.rmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:12px;text-align:center;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--line)}.rmeta span{display:block;color:var(--g);font-size:10.5px}.rmeta b{font-weight:600}.ppm{font-size:12px;font-weight:600;color:var(--k2);margin-top:2px}.ticket .ppq{margin-top:10px}/* v7.8 QR เล็กลง + ตัวอย่าง */.ppq{max-width:200px;padding:8px 10px;border-radius:12px}.ppq svg{width:130px;height:130px}.pph{font-size:12.5px}.ppa{font-size:18px}.ppm{font-size:11px}.pps{font-size:10px}.ppdemo{background:#E5484D;color:#fff;font-size:9.5px;padding:1px 6px;border-radius:6px;vertical-align:middle}.ppq.demo svg{opacity:.55}/* v7.9 ใบเสร็จแบบสลิป */
+.rcpt{border-radius:4px;padding:18px 18px 16px;font-size:13.5px;color:#222;position:relative;-webkit-mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 50% 100%/14px 100% repeat-x}
+.rq{text-align:center;font-size:30px;font-weight:700;letter-spacing:.02em}
+.rhd{text-align:center;line-height:1.45;margin:4px 0 10px;color:#444}.rhd b{font-size:15.5px;color:#111}
+.rln{display:flex;justify-content:space-between;gap:8px;padding:1px 0}
+.rhr{border-top:1.5px solid #333;margin:7px 0}
+.rit{display:grid;grid-template-columns:1fr 28px 64px;gap:4px;padding:1px 0;white-space:pre-wrap}.rit span:nth-child(2){text-align:center}.rit span:last-child{text-align:right}
+.rnet{font-weight:700;font-size:16px}
+.rpay{text-align:center;font-size:12px;color:#555;line-height:1.4}.rpay b{display:block;font-size:14px;color:#111}
+.rft{text-align:center;font-size:12px;color:#444;line-height:1.5}
+.rcpt .ppq{margin:8px auto 2px;border:1.5px solid #333}/* v8.0 เมนูตาม FoodStory */.pic.full{padding:0;background:#111}.pic.full img{object-fit:cover}.card.off{opacity:.55;filter:grayscale(.6)}.offt{font-size:11px;font-weight:600;color:#C0362C;border:1px solid #F1B5AE;border-radius:6px;padding:1px 6px;background:#FFF1EF}.tabs{overflow-x:auto;scrollbar-width:none}.tabs .tab{white-space:nowrap;flex:none}/* v8.1 รูป FoodStory: พื้นเหลืองเหมือนกัน เห็นเต็มรูป */.pic.full{background:var(--y2);padding:0;display:grid;place-items:center}.pic.full img{width:80%;height:80%;object-fit:cover;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.18)}.rthumb[src*="/fs/"],.fo img[src*="/fs/"]{object-fit:contain;background:var(--y2)}/* v9.2 โต๊ะว่างเขียว · มีลูกค้าแดง */
+.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tbtn small{font-size:12px;font-weight:600;margin-top:2px}
+.tbtn.free{background:#DDF3E4!important;color:#14663A}.tbtn.busy{background:#FBD9D9!important;color:#A12626}
+.tbtn.free.on{background:#2E9E5B!important;color:#fff}.tbtn.busy.on{background:#D64545!important;color:#fff}
+.tleg{display:flex;gap:16px;justify-content:center;margin-top:14px;font-size:13px;color:var(--k2)}.tleg span{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%}.dot.g{background:#2E9E5B}.dot.r{background:#D64545}.stg{margin-top:-4px;padding:14px;border:2px dashed var(--ink);border-radius:var(--r);background:#fff}.sth{font-weight:700;font-size:16px;margin-bottom:10px}.sth span{font-weight:400;font-size:13px;color:var(--k2);margin-left:6px}.stg .tgrid{grid-template-columns:repeat(5,1fr);gap:8px}.stg .tbtn{font-size:20px;box-shadow:2px 2px 0 var(--ink)}.stg .tbtn small{font-size:10px}.stg .tleg{margin-top:10px}/* ทดลองรูปร้าน: รูปถ่ายเต็มการ์ด พื้นดำเหมือนกันทุกใบ */
+.pic,.pic.ph,.pic.full{aspect-ratio:1/1!important;background:#141414!important;padding:0!important;display:block!important;position:relative}
+.pic.photo img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;box-shadow:none!important;image-rendering:auto}
+.pic.cut{display:grid!important;place-items:center}.pic.cut img{width:82%!important;height:82%!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important}
+.pic.nophoto{display:grid!important;place-items:center;background:#1E1C1A!important}.pic.nophoto .nplogo{width:38%!important;height:auto!important;border-radius:50%;opacity:.35;filter:grayscale(.3)}.pic.nophoto span{color:#FFD84D;font-weight:700;font-size:18px;text-align:center;padding:12px;line-height:1.3}/* ทดลอง v1.3 แท็บที่เลือกเป็นเหลือง ปุ่มสรุปออเดอร์เป็นเขียว */.tabs .tab.on{background:#FFCF03!important;color:#1a1a1a!important}.go .cta{background:#1A1714!important;color:#fff!important}.go:disabled .cta{background:#CFCBC0!important;color:#5F5B52!important}.pbn.pri{background:#1A1714!important;color:#fff!important}/* ทดลอง v1.4 แถบตะกร้าเหลือง */.go{background:#FFCF03!important;color:#1A1714!important;border-color:#1A1714!important}.go .sum{color:#1A1714!important}.go .sum small{color:#5a4a00!important}/* v9.8 มือถือแถวละ 2 การ์ดใหญ่ขึ้น */.grid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)!important}}
+@media(min-width:800px){.grid{grid-template-columns:repeat(4,1fr)!important;gap:12px!important}}
+@media(min-width:1060px){.grid{grid-template-columns:repeat(5,1fr)!important}}
+@media(max-width:559px){body .grid .card .nm{font-size:16px!important;line-height:1.3!important}}.card{border-radius:12px!important;border-width:1.5px!important;box-shadow:2px 2px 0 var(--ink)!important}.card .body{padding:6px 7px 7px!important;gap:3px!important}.card .nm{font-size:12.5px!important;line-height:1.25!important;min-height:2.5em}.card .pr{font-size:14px!important}.card .pr small{font-size:10px!important}.plus{width:26px!important;height:26px!important;border-radius:8px!important;font-size:15px!important}.plus svg{width:14px;height:14px}.card .badge{font-size:11px!important;padding:2px 6px!important;top:5px!important;right:5px!important}.pic.nophoto .nplogo{width:30%!important}/* v9.5 ชื่อเมนูแสดงครบ ไม่ตัด */.card .nm{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;font-size:12px!important;line-height:1.3!important;white-space:normal!important}/* v9.5 แถบหมวดไม่เบียดบนมือถือ */.tabs{display:flex!important;flex-wrap:wrap!important;gap:6px!important}.tabs .tab{flex:1 0 auto!important;padding:6px 10px!important;font-size:13.5px!important;min-width:56px}/* v10.4 มือถือ: หน้าแรก เหลือง ~65% ปุ่มชิดขึ้น เห็นครบในจอแรก */
+@media(max-width:559px){
+body .start .hero.hb{padding:12px 16px 32px!important;min-height:0!important}
+body .start .hlogo{width:128px!important;height:128px!important;margin:0 auto 6px!important}
+body .start .brush{transform:scale(.72)!important;margin:-10px auto -10px!important}
+body .start .hen{font-size:16px!important;margin-top:2px!important}
+body .start .hbr{font-size:15px!important;margin:0 0 2px!important}
+body .start .hours{font-size:13px!important;padding:6px 16px!important;margin-top:4px!important}
+body .start .sheet{padding-top:14px!important}
+body .start .sheet .inner{padding-top:0!important}
+body .start .sheet h2{font-size:17px!important;margin:0 0 8px!important;line-height:1.2!important}
+body .start .modes{gap:8px!important}
+body .start .mode{padding:8px 12px!important}
+body .start .mode small{line-height:1.25!important}
+body .start .mode b{line-height:1.2!important}
+body .start .promo{margin-top:10px!important}
+body .start .enjoy{margin-top:6px!important}
+}/* v10.2 */.nsent{margin:-4px auto 12px;max-width:340px;background:#FFE8E3;color:#B4231A;border-radius:10px;padding:8px 12px;font-size:13.5px;text-align:center}/* v10.5 หัวสีเหลือง (ข้างล่างพื้นดำ) · แท็บหมวด 2 แถวเท่ากัน */
+body .mhead{background:#FFCF03!important;border-bottom:3px solid #1A1714!important}
+body .mlogo{border-color:#1A1714!important}
+body .mbrush{background:#1A1714!important;color:#fff!important}
+body .msub{color:#1A1714!important}
+body .tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
+body .tabs .tab{min-width:0!important;padding:6px 2px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+@media(max-width:400px){body .tabs .tab{font-size:12.5px!important}}
+/* v10.6 ชื่อเมนูตัวใหญ่ทุกขนาดจอ */body .grid .card .nm{font-size:16px!important;line-height:1.3!important}@media(min-width:800px){body .grid .card .nm{font-size:17px!important}}/* ทดลองแนะนำของแถม */.ghint{font-size:13.5px;line-height:1.35}.ghint b{font-weight:700}.ghint .gn{color:#E5484D;font-size:15px}.ghint .g3{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.ghint .g3 button{background:#1A1714;color:#FFCF03;border:0;border-radius:99px;padding:3px 10px;font-size:12.5px;cursor:pointer}.ghint .g3 button b{color:#fff}.ghint.inrev{background:#FFF7D6;border-radius:10px;padding:8px 10px;margin:6px 0}.ghint.inrev .g1{display:none}.seth .gfree{color:#1E9E5A}.trialtag{position:fixed;top:4px;right:4px;z-index:99;background:#E5484D;color:#fff;font-size:11px;padding:3px 8px;border-radius:99px;pointer-events:none}.tab small.tcnt{display:block;font-size:10.5px;font-weight:700;color:#E5484D;line-height:1.1}.tab.on small.tcnt{color:#1A1714}.ghint .gn2{color:#fff;font-size:14px}/* v2.8 แถบแนะนำของแถมเตี้ยลง ไม่บังเมนู */.pbox .ghint .g2{display:none}.pbox .ghint .g1{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pbox .ghint .g3{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:3px;gap:5px;padding-bottom:1px}.pbox .ghint .g3::-webkit-scrollbar{display:none}.pbox .ghint .g3 button{flex:none;font-size:12px;padding:2px 9px;white-space:nowrap}.pbox:has(.ghint) .pmeter{display:none}.spacer{height:200px!important}.gpk{margin-top:10px}.gph{font-size:14px;margin:0 0 6px}.gph b{color:#1E9E5A}.pop .pc{max-height:86vh;overflow-y:auto}.pbox .gnr{color:#E5484D}.tab small.tcnt{color:#1A1714;font-weight:600}.tab small.tcnt em{font-style:normal;color:#E5484D}.tabs .tab small.tcnt{white-space:normal;font-size:10px}.tabs .tab small.tcnt em{white-space:nowrap;font-size:9.5px;letter-spacing:-.2px}.tabs .tab:has(.tcnt){padding-left:0!important;padding-right:0!important;overflow:visible!important;text-overflow:clip!important}.tabs .tab small.tcnt em{font-size:9px;letter-spacing:-.3px}.tabs .tab small.tcnt em{font-size:10px;letter-spacing:0;display:inline-block;line-height:1.15}.pbox .cdn{font-size:15px;font-weight:600;margin-bottom:2px}.pbox .cdn .gnr{font-size:18px}.tabs .tab small.tcnt em{font-size:10px;white-space:nowrap;letter-spacing:-.2px;color:#E5484D}.tabs .tab small.tcnt em.ok{color:#1E9E5A}.tabs .tab.on small.tcnt em{color:#1A1714}.tabs .tab{position:relative}.tabs .tab:has(.tbadge){overflow:visible!important}.tabs .tab .tbadge{position:absolute;top:-7px;right:-5px;background:#E5484D;color:#fff;font:700 10px/1 'Prompt',sans-serif;font-style:normal;padding:3px 5px;border-radius:99px;border:1.5px solid #fff;z-index:2}.fo{position:relative}.fo .fcnt{position:absolute;top:4px;right:4px;background:#E5484D;color:#fff;font:700 12px/1 'Prompt',sans-serif;font-style:normal;padding:3px 6px;border-radius:99px}.gph .gpc{margin-left:6px;font-size:12px;color:#E5484D;font-weight:700}.gph .gpc.ok{color:#1E9E5A}.gph .fclr{margin-left:8px;border:0;background:none;color:#8a7f72;text-decoration:underline;font:inherit;font-size:12px;cursor:pointer}.rpay.rpay2{font-size:12px!important;line-height:1.4;margin:6px 0 2px;color:#6b6157;font-weight:400}.rpay.rpay2 b{font-size:inherit;display:inline}/* v11.3 ซอสโชยุ/วาซาบิ เป็นแถวเหมือนแคชเชียร์ */.box.adds{display:block}.box.adds .row{display:flex!important;align-items:center;gap:10px;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;padding:10px 2px!important}.box.adds h3+.row{border-top:0!important}.box.adds .row .n{flex:1;min-width:0}.box.adds .row .n b{font-size:16px;display:block}.box.adds .row .n small{font-size:12.5px}.box.adds .step{transform:none}.box.adds .amt{display:block!important;min-width:44px;text-align:right;font-weight:600}
+/* v12.5 รับอะไรเพิ่มไหม: หัวข้อมีกรอบ · ชื่อซอสกับราคาขนาดเท่ากัน */
+.adds h3{display:inline-flex!important;width:auto;border:1.5px solid #1E1A14;border-radius:999px;padding:4px 14px;background:#FFF1C2;font-size:14px;margin-bottom:8px}
+.adds .row .n b{font-size:15px!important}
+.adds .row .n small{font-size:15px!important}
+.cnm h3 .req{color:#E5484D;font-weight:700}
+.cnin{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:11px 12px;border:2px solid #1E1A14;border-radius:12px;background:#fff;color:#1E1A14}
+.cnin:focus{outline:3px solid #FFC83D;outline-offset:1px}
+.cnerr{color:#E5484D;font-size:13px;font-weight:600;margin-top:6px}
+.rcn{text-align:center;font-size:18px;margin:2px 0 6px}
+/* v12.9 แถบโปรเหนือปุ่มสรุป: พื้นฟ้า ตัวหนังสือดำ (ร้านเลือก) · ขาว/ดำเดิมกลืนกับรูปอาหาร */
+.pbox{background:#AEE2FF!important;color:#1E1A14!important;border-color:#1E1A14!important}
+.pbox b{color:#1E1A14!important}
+.pbox .gnr,.pbox .cdn .gnr{color:#C8102E!important}
+.pbox .cdn{color:#1E1A14}
+/* v12.10 ตัวหนา กรอบหนา */
+.pbox{border-width:3px 3px 1.5px!important;border-style:solid!important;border-color:#1E1A14!important;font-weight:700}.pbox+.go{border-width:3px!important;border-color:#1E1A14!important;border-top-width:0!important}.pbox .l1,.pbox>div:first-child{font-size:1.08em}
+.pbox,.pbox .txt{font-weight:400!important}.pbox .cdn,.pbox .cdn *{font-weight:800!important}.pbox .txt>b{font-weight:700!important}
+/* v12.16 หน้าสรุป ส่วนล่าง: กล่องพื้นครีม แถวพื้นขาว · ฟรีพื้นฟ้า · รวมทั้งหมดแถบเหลือง */
+.box.adds,.box.cmp,.box.sum{background:#fff!important}
+.box.adds h3{background:#C8F0D2!important}
+.bxbox .row{padding:5px 0!important;gap:8px}.bxbox .row .n b{font-size:13.5px!important;font-weight:600}.bxbox .row .n small{font-size:11px!important}.bxbox .step{transform:scale(.8);transform-origin:right center}.bxbox .bxh{font-size:11.5px}
+/* v12.30 ใส่กล่องกลับบ้าน รวมในรายการที่สั่ง */
+.lsth{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bxtg{margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;border:1.5px solid #1E1A14;background:#fff;color:#1E1A14;cursor:pointer}
+.bxtg.on{background:#C8F0D2}
+.bxh2{font-size:11.5px;color:var(--g);margin:-4px 0 4px}
+.setb .row:has(.bxl){flex-wrap:wrap;row-gap:2px}.bxl{flex-basis:100%;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:12px;font-weight:600;color:#7A5A12;white-space:nowrap;padding-top:4px;border-top:1px dashed #F0D98A}
+.bxs{display:inline-flex;align-items:center;gap:2px;border:1px solid #E8CF7A;background:#FFF1C2;border-radius:999px;padding:1px 3px}
+.bxs button{width:22px;height:22px;display:grid;place-items:center;border:0;background:transparent;padding:0;cursor:pointer;color:#1E1A14}
+.bxs button svg{width:13px;height:13px}
+.bxs b{min-width:14px;text-align:center;font-size:12.5px}
+/* v12.32 หน้าสรุป: ขนาด/ความหนาตัวอักษรเท่ากันทั้งหน้า */
+.box h3,.cmp h3{font-size:15px!important;font-weight:700!important}
+.box.adds h3{font-size:13.5px!important}
+.seth b{font-weight:700!important}
+.setb .row .n b,.box.adds .row .n b{font-size:14px!important;font-weight:600!important}
+.setb .row .n small,.box.adds .row .n small{font-size:11.5px!important}
+.setb .row .amt,.box.adds .row .amt{font-size:14px!important;font-weight:700!important}
+.addg{background:#FFF1C2;border:1.5px solid #F0D98A;border-radius:14px;padding:4px 8px;margin-top:4px}
+.cmp textarea{background:#FFF1C2!important;border:1.5px solid #F0D98A!important}
+.box.adds .row.row{background:#fff!important;border:1px solid #F0D98A!important;border-radius:12px!important;padding:8px 10px!important;margin:6px 0}
+.cmp textarea,.cnin{background:#fff!important;border:1.5px solid #F0D98A!important}
+.cnin{border:2px solid #1E1A14!important}
+.sum>.row:first-child{background:#FFE7A3;border:1px solid #E8CF7A;border-radius:10px;padding:6px 10px!important;font-weight:600}
+.sum .frbox{background:#E3F4FF;border:1.5px solid #7FD0FF;border-radius:12px;padding:6px 10px;margin:6px 0}
+.sum .frbox .row{color:#05713A!important}
+.sum .row.tot{background:#FFD000;border:0!important;border-radius:12px;padding:8px 12px!important;margin-top:8px}
+.paynote2{border-top:0!important;font-size:13px!important;font-weight:600}
+/* v12.14 หน้าสรุป: กลุ่มซูชิพื้นครีม แถวเมนูพื้นขาว · แถบฟรีพื้นฟ้า */
+.setb:not(.rest){background:#FFF1C2!important;border-color:#F0D98A!important}
+.setb:not(.rest) .seth{border-bottom-color:#E8CF7A}
+.setb:not(.rest) .row{background:#fff;border-radius:10px;padding:6px 8px!important;margin:5px 0;border-bottom:0!important}
+.ghint.inrev{background:#E3F4FF!important;border:1.5px solid #7FD0FF!important}
+.ghint.inrev span[style*="--ok"]{color:#05713A!important}/* v11.4 ปุ่มภาษา */#app{position:relative}.langsw{display:inline-flex;border:1.5px solid #1A1714;border-radius:99px;background:#fff;padding:2px;gap:2px;font:600 12px/1 'Prompt',sans-serif;cursor:pointer;flex:none;margin-left:auto}.langsw span{padding:5px 8px;border-radius:99px;color:#1A1714}.langsw span.on{background:#1A1714;color:#FFD84D}.langsw.st{position:absolute;top:12px;right:12px;z-index:5;box-shadow:2px 2px 0 #1A1714}.mhead .langsw{align-self:center}/* v11.8 หน้าแรก responsive: สีเหลืองยืดเต็มพื้นที่ที่เหลือ ตามความสูงจอ */.start{min-height:100vh;min-height:100svh}.start .hero.hb{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;padding:clamp(14px,4svh,48px) 16px clamp(28px,5svh,56px)!important}.start .sheet{flex:0 0 auto!important}.start .hlogo{width:clamp(120px,19svh,210px)!important;height:clamp(120px,19svh,210px)!important;margin-bottom:clamp(6px,1.5svh,16px)!important}.start .brush{transform:scale(clamp(.72,0.0011*100svh,.95))!important}@media(min-height:760px){.start .brush{transform:scale(.86)!important}.start .hen{font-size:18px!important}.start .hbr{font-size:17px!important}.start .hours{font-size:15px!important;padding:8px 20px!important;margin-top:10px!important}}@media(min-height:880px){.start .brush{transform:scale(.95)!important}}@media(min-width:700px){.start .hlogo{width:clamp(100px,22svh,230px)!important;height:clamp(100px,22svh,230px)!important;object-fit:cover}}@media(min-width:700px) and (max-height:700px){.start .hero.hb{padding-top:10px!important;padding-bottom:26px!important}.start .brush{transform:scale(.7)!important;margin:-14px auto -14px!important}.start .hours{margin-top:4px!important}}/* v11.8 คอม/แท็บเล็ตแนวนอน: สีเหลือง ~65% ปุ่มเลือก 2 ช่องข้างกัน */@media(min-width:700px){.start .hero.hb{min-height:min(65svh,calc(100svh - 290px))!important}.start .sheet .inner{max-width:760px!important;margin:0 auto!important}.start .modes{display:grid!important;grid-template-columns:1fr 1fr;width:100%}.start .mode{white-space:nowrap}.start .sheet h2{text-align:center}}/* v11.9 คำแนะนำเปลี่ยนราคา */.swtip{margin:6px 0 4px;padding:7px 10px;border-radius:10px;background:#FFF3C4;border:1.5px dashed #E0A800;color:#5A4300;font-size:13px;line-height:1.35;text-align:left}.swtip b{color:#C62828}.pop .swtip{margin:8px 0}.swtip .swgo{display:block;margin:6px 0 0 auto;padding:5px 12px;border-radius:99px;border:1.5px solid #1A1714;background:#1A1714;color:#FFD84D;font:600 12.5px/1 'Prompt',sans-serif;cursor:pointer}/* v11.11 ระหว่างรอรูป ขึ้นพื้นอ่อนแทนช่องว่าง */.card img{background:#F3E9CC}/* v11.12 กรอบแนะนำเล็กลง บรรทัดเดียว */.swtip{display:flex!important;align-items:center;gap:6px;margin:3px 0!important;padding:3px 4px 3px 8px!important;font-size:12px!important;line-height:1.25!important;border-width:1px!important}.swtip>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.swtip .swgo{display:inline-block!important;margin:0!important;padding:4px 10px!important;font-size:11.5px!important;flex:none}/* v11.20 แถบนับคำด้านล่าง: ไม่ล้นจอ เตี้ยลง · แถบความคืบหน้าอยู่ล่างเต็มกว้าง */.pbox{flex-wrap:wrap;row-gap:6px}.pbox .txt{flex:1 1 0;min-width:0}.pbox .cdn{font-size:15px;line-height:1.3}.pbox .swtip{margin:4px 0!important}@media(max-width:600px){.pbox{padding:7px 12px}.pbox .pmeter{order:9;flex:1 1 100%;width:auto}.pbox .txt{flex:1 1 100%;font-size:12.5px;line-height:1.35}.pbox .cdn{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}/* v11.20 จอกว้าง: ปุ่มหมวดแถวเดียว 9 ปุ่ม */@media(min-width:1000px){.tabs{grid-template-columns:repeat(8,minmax(0,1fr))!important}}/* v11.20 หน้าสรุปออเดอร์ในโทรศัพท์: ชื่อเมนูมีที่พอ ไม่ตัดคำแปลก ๆ */@media(max-width:420px){.box .row{gap:6px}.box .row .rthumb{width:34px;height:34px;flex:none}.box .row .n{flex:1 1 0;min-width:0}.box .row .n b{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;font-size:14px}.box .row .step{flex:none}.box .row .step button{width:28px;height:28px;min-width:28px}.box .row .step span{min-width:18px;text-align:center}.box .row .amt{min-width:40px;flex:none;text-align:right}.box .box,.box .grp{padding-left:8px;padding-right:8px}}/* v11.21 ร้านปิด */.shutbn{margin:10px auto 0;max-width:320px;background:#C0392B;color:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px;box-shadow:2px 2px 0 var(--ink);text-align:center}.shutbn small{display:block;font-weight:500;font-size:12.5px;opacity:.92}/* v11.21 ดูรูปใหญ่ + บัตรคิวเป็นรูป */.zpic{position:relative;cursor:zoom-in}.zpic .zi{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;pointer-events:none}.zoomv{position:fixed;inset:0;z-index:999;background:rgba(20,16,10,.72);display:flex;align-items:center;justify-content:center;padding:16px;animation:zin .15s}@keyframes zin{from{opacity:0}}.zbox{position:relative;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink)}.zbox>img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#111;border-radius:18px 18px 0 0}.zbox.tk>img{aspect-ratio:auto;object-fit:contain;background:#FFF8E7}.zx{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:99px;border:2px solid var(--ink);background:#fff;font-size:18px;font-weight:700;z-index:2}.zb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}.zb>div{display:flex;flex-direction:column;min-width:0}.zb b{font-size:19px;line-height:1.25}.zb .num{font-size:18px;font-weight:700}.zb .zq{color:var(--k2,#6B6257)}.zadd{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:14px;background:var(--y,#FFC83D);font:inherit;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 var(--ink)}.zbox.tk .zadd{margin:0 16px 16px;display:flex}.zhint{text-align:center;padding:12px 16px 8px;font-weight:600}.btn.savet{background:#fff;margin-bottom:8px}.go.shut{background:#EFE7DA!important;color:#8A7F70!important;box-shadow:none!important}.go.shut .cta{background:#fff!important;color:#8A7F70!important}.zhint small{display:block;font-weight:500;font-size:12.5px;color:#6B6257;margin-top:4px}.zbox.tk .zhint{padding-bottom:16px}/* v12.0 LINE · สั่งเหมือนเดิม · เวลารับ · จ่ายพร้อมเพย์ */.lhi{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #06C755;border-radius:16px;padding:10px 14px;margin:0 0 14px}.lhi img,.lhi .lav{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#E8F8EE;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}.lhi div{flex:1;min-width:0;line-height:1.25}.lhi small{display:block;color:#6B6257;font-size:13px}.lhi b{font-size:17px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbd{background:#06C755;color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px;flex:none}.rep{background:#FFF6D6;border:2px solid #1E1A14;border-radius:16px;padding:12px;margin:0 0 16px}.rep h3{margin:0 0 8px;font-size:17px}.rep h3 small{font-weight:400;font-size:12.5px;color:#6B6257;margin-left:4px}.rpi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid #E8DCC0;border-radius:12px;padding:10px 12px;margin-top:8px;font:inherit;cursor:pointer;color:inherit}.rpt{flex:1;min-width:0}.rpt b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpt small{color:#6B6257;font-size:12.5px}.rpg{flex:none;background:#FFC83D;border:2px solid #1E1A14;border-radius:10px;padding:7px 12px;font-weight:700;font-size:14px}.pick .pkr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pk{display:block;text-align:left;background:#fff;border:2px solid #E8DCC0;border-radius:12px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-width:0}.pk.on{border-color:#1E1A14;background:#FFF6D6;box-shadow:inset 0 0 0 1px #1E1A14}.pk b{display:block;font-size:15px}.pk small{display:block;color:#6B6257;font-size:12.5px;line-height:1.35}.pk select{width:100%;margin-top:6px;font:inherit;font-size:15px;padding:6px 8px;border:1.5px solid #E8DCC0;border-radius:8px;background:#fff}.paybox{text-align:center}.psteps{text-align:left;margin:12px 0;padding-left:22px;line-height:1.7;font-size:14.5px}.slipb{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed #C9B98F;border-radius:14px;padding:16px;cursor:pointer;background:#FFFCF3;font-weight:600}.slipb.has{border-style:solid;border-color:#06C755;background:#F1FBF4}.slipb .si{font-size:32px}.slipb img{max-width:140px;max-height:150px;object-fit:contain;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}.linkb{background:none;border:0;color:#6B6257;text-decoration:underline;font:inherit;font-size:14px;margin-top:10px;cursor:pointer}.pkbig{background:#1E1A14;color:#FFC83D;border-radius:14px;padding:12px 16px;margin:6px auto 12px;max-width:420px;font-size:17px;text-align:center}.pkbig b{font-size:26px;color:#fff;margin-left:4px}.pkbig small{display:block;color:#E8DCC0;font-size:13px}.lmsg{max-width:420px;margin:12px auto;background:#E8F8EE;border:1.5px solid #06C755;border-radius:14px;padding:10px 12px;text-align:left}.lmsg.ok{text-align:center;font-weight:700;color:#05883F}.lmh{font-size:13px;color:#05883F;font-weight:700;margin-bottom:6px}.lmh span{background:#fff;border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:600}.lmsg pre{margin:0;white-space:pre-wrap;font:inherit;font-size:13.5px;background:#fff;border-radius:10px 10px 10px 2px;padding:10px;line-height:1.5}.btn.lgo{background:#06C755;color:#fff;border-color:#06C755}@media(max-width:380px){.pick .pkr{grid-template-columns:1fr}}/* v12.1 ใส่กล่อง */.bxh{font-size:13px;color:#6B6257;margin:-2px 0 6px}.btn.more{background:#1A1714!important;border:2px solid #1A1714!important;color:#fff!important;font-weight:700!important}.rqm{font-size:.42em;font-weight:700;display:block;letter-spacing:0;-webkit-text-fill-color:#1E1A14;text-shadow:none}/* v12.40 คิวของฉัน */.myq{background:#FFF8E1;border:1.5px solid #E8CF7A;border-radius:14px;padding:12px 14px;margin:12px 0;text-align:left;font-size:14px;line-height:1.5}.myqh{font-weight:700;font-size:15px;margin-bottom:2px}.myqn b,.myqn2 b{font-size:17px}.myqn2{color:#1F7A3A;font-weight:700}.myqt{margin-top:2px}.myqt b{font-size:16px}.myqt small{color:#6B6257;margin-left:6px;font-size:12px}.myqv{display:block;margin-top:6px;background:none;border:0;color:#1E1A14;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 0;font-size:14px;font-family:inherit}.myqr{border-top:1px dashed #E0C980;margin-top:8px;padding-top:6px}.myqr h4{margin:0 0 2px;font-size:13px;color:#6B6257;font-weight:600}.myqi{display:flex;justify-content:space-between;gap:8px}.myqi.ok{color:#1F7A3A}.myqi.tt{font-weight:700}.myqbar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1A1714;color:#fff;border-radius:10px;padding:6px 6px 6px 12px;margin-top:8px;font-size:13px}.myqbar button{background:#FFD200;color:#1A1714;border:0;border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px;white-space:nowrap;cursor:pointer;font-family:inherit}.myqov{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-end;justify-content:center}.myqbg{position:absolute;inset:0;background:rgba(0,0,0,.45)}.myqsh{position:relative;background:#fff;width:100%;max-width:520px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}.myqsh .myq{margin:0 0 12px}.myqs{background:#fff;border:2px solid #1A1714;border-radius:14px;padding:12px 14px;margin:0 0 16px;box-shadow:3px 3px 0 #1A1714;text-align:left}.myqs>b{font-size:16px}.myqs>small{display:block;color:#6B6257;font-size:13px;margin-top:2px}.myqsb{display:flex;gap:8px;margin-top:10px}.myqsb .btn{flex:1;margin:0!important;min-width:0}.myqx{background:none;border:0;color:#8A7F72;font-size:12px;text-decoration:underline;margin-top:8px;cursor:pointer;padding:2px 0;font-family:inherit}.morei{background:#FFF1C2;border:1.5px solid #E8CF7A;border-radius:10px;padding:6px 10px;margin:0 0 8px;font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>/* v9.6 ที่เก็บข้อมูลปลอดภัย: ถ้าเบราว์เซอร์บล็อก storage ให้ใช้หน่วยความจำแทน */window.KWStore=function(n){const C=window.__kwS||(window.__kwS={});if(C[n])return C[n];return C[n]=(function(){try{const s=window[n];s.setItem('__kw','1');s.removeItem('__kw');return s}catch(e){const m={};return{getItem:k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})()};</script><script>
+const VER='12.45';
+/* v11.21 เวลาเปิด–ปิดร้าน: ค่าเริ่มต้น · ร้านตั้งเองได้ที่แคชเชียร์ > ตั้งค่า > ร้าน */
+const HOURS={open:'09:00',close:'20:00',shut:false};
+const hmm=s=>{const[a,b]=String(s||'0:0').split(':');return(+a||0)*60+(+b||0)};
+const hdot=s=>String(s).replace(':','.');
+function shopOpen(){if(HOURS.shut)return false;const d=new Date(),n=d.getHours()*60+d.getMinutes(),o=hmm(HOURS.open),c=hmm(HOURS.close);return o===c?true:o<c?(n>=o&&n<c):(n>=o||n<c)}
+const closedMsg=()=>HOURS.shut?'ร้านปิดชั่วคราว ยังรับออเดอร์ไม่ได้':`ร้านปิดแล้ว · เปิดอีกครั้ง ${hdot(HOURS.open)} น.`;
+const SHOP={pp:'' /* เลขพร้อมเพย์ร้าน (เบอร์โทร 10 หลัก หรือเลขผู้เสียภาษี 13 หลัก) ใส่แล้ว QR จะขึ้นพร้อมยอดเงิน */,th:'ไข่หวานบ้านซูชิ',wm:'ไข่หวานบ้านซูชิ',en:'KAIWANBANSUSHI',branchTh:'สาขาแปดริ้ว',branchEn:'Padriew'};
+/* v12.0 LINE OA (LIFF) · สั่งเหมือนเดิม · เลือกเวลารับ · โอนพร้อมเพย์+สลิป
+   liff = LIFF ID จาก LINE Developers (ตั้งที่แคชเชียร์ ตั้งค่า → LINE OA) · prep = นาทีที่ทำเสร็จโดยประมาณ · online = เปิดให้โอนในแอป
+   ทดลองโดยไม่มี LINE: เปิดลิงก์ต่อท้าย ?line=demo */
+const LCFG={liff:'',prep:30,online:true};
+const LINE={on:false,demo:false,id:'',name:'',pic:''};
+const ADDONS=[{id:'sauce',name:'ซอสโชยุ'},{id:'wasabi',name:'วาซาบิ'}];
+const ADDON_PRICE=5;            // ซอส / วาซาบิ แยกกัน อย่างละ 2 ซอง 5 บาท
+const PROMO={buy:10,free:1,mode:'cheap'};/* v12.1 ร้านตกลง: ครบ 11 ชิ้น (ซื้อ 10 ฟรี 1) ฟรีชิ้นถูกสุด ไม่ต้องเลือกของแถม *//* v11.5 ค่าเริ่มต้น = จัดเซ็ต (ให้ร้านทดลอง) · เปลี่ยนได้ที่แคชเชียร์ ตั้งค่า → โปรโมชัน */
+/* v11.0 วิธีคิดของแถม ตั้งในแอปแคชเชียร์ (ตั้งค่า → โปรโมชัน) · price = ราคาไหนครบ 10 แถมราคานั้น ที่เหลือรวมกันแถมราคาต่ำสุด · set = จัดเซ็ตแบบเดิม */
+function loadPromo(){try{const D=JSON.parse(KWStore('localStorage').getItem('kw_pos_v1')||'{}');const c=D.cfg||{},p=D.promoMain||{};PROMO.buy=p.buy>0?p.buy:(c.buy>0?c.buy:10);PROMO.free=p.free>0?p.free:(c.free>0?c.free:1);{const md=p.mode||c.mode;PROMO.mode=md==='price'?'price':md==='set'?'set':'cheap'}{const L=D.line||{};if(L.liff)LCFG.liff=L.liff;if(L.pp)SHOP.pp=L.pp;if(+L.prep>0)LCFG.prep=+L.prep;LCFG.online=L.online!==false}if(D.hours&&D.hours.open&&D.hours.close){HOURS.open=D.hours.open;HOURS.close=D.hours.close}HOURS.shut=!!D.shut}catch(e){}}    // ซื้อ 10 ฟรี 1 (เฉพาะซูชิ คละราคาได้)
+
+/* ===== โลโก้: ซูชิไข่หวาน แบบมินิมอล ===== */
+const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="${SHOP.th}">`;
+document.getElementById('fav').href='kaiwan-img/logo.jpg';
+const lockup=()=>`<div class="lockup">${MARK}<div class="wm"><b>${SHOP.wm}</b><span>${SHOP.branchTh}</span></div></div>`;
+
+/* ===== ไอคอนเส้น ===== */
+const IC={
+ bag:'<svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+ dine:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 0-3 2-3 5v5h3v8"/></svg>',
+ search:'<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>',
+ plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+ minus:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+ back:'<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+ arr:'<svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+ clock:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+ down:'<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
+};
+
+/* ===== เมนู (ตามไฟล์ FoodStory POS 13 ธ.ค. 2569) =====
+   [id, ชื่อ, ราคา, หมวด, รูปจาก FoodStory (เลข), งดขายชั่วคราว 1/0, ร่วมโปรซูชิ 1/0]
+   id เดิมคงไว้ (รูปที่มีอยู่แล้วผูกกับ id) · เมนูใหม่ได้ id ใหม่ */
+const MENU_DEF=[
+ ['p10_0','ซูชิบอล',10,'p10',23,0,1],['p10_1','สลัดปูอัด',10,'p10',34,0,1],['p10_2','สลัดทูน่า',10,'p10',33,0,1],['p10_3','ชีสสาหร่าย',10,'p10',29,0,1],
+ ['p10_4','ยำสาหร่าย',10,'p10',31,0,1],['p10_5','สาหร่ายทูน่า',10,'p10',22,0,1],['p10_6','ปูอัด',10,'p10',25,0,1],['p10_7','ปูอัดราดสลัด',10,'p10',32,0,1],
+ ['p10_8','สลัดแฮมไก่',10,'p10',28,0,1],['p10_9','เบคอนไก่เบิร์นชีส',10,'p10',27,0,1],['p10_10','เบคอนไก่เบิร์นสไปซี่',10,'p10',21,0,1],['p10_16','เบคอนไก่เบิร์นราดซอสชีส',10,'p10',128,1,1],
+ ['p10_11','แฮมไก่ราดสไปซี่',10,'p10',30,0,1],['p10_12','แฮมไก่ราดสลัด',10,'p10',26,0,1],['p10_13','ฟูโตมากิ',10,'p10',24,0,1],['p10_14','ข้าวห่อปูอัด',10,'p10',20,0,1],
+ ['p10_15','ฟูโตมากิงา',10,'p10',19,0,1],
+ ['p15_0','ไข่กุ้งส้ม',15,'p15',51,0,1],['p15_1','สาหร่ายไข่กุ้ง',15,'p15',45,0,1],['p15_2','ชีสไข่กุ้ง',15,'p15',40,0,1],['p15_3','ไข่กุ้งทูโทน',15,'p15',43,0,1],
+ ['p15_4','ไข่กุ้งดำ',15,'p15',55,0,1],['p15_5','ไข่ปูส้ม',15,'p15',129,1,1],['p15_6','สลัดเป่าฮื้อ',15,'p15',39,0,1],['p15_7','แมงกะพรุนกิมจิ',15,'p15',56,0,1],
+ ['p15_8','แมงกะพรุนน้ำมันงา',15,'p15',50,0,1],['p15_9','เอ็นหอยเชลล์กิมจิ',15,'p15',54,0,1],['p15_10','หอยลายกิมจิ',15,'p15',59,0,1],['p15_11','กุ้ง',15,'p15',60,0,1],
+ ['p15_12','กุ้งสไปซี่',15,'p15',46,0,1],['p15_13','กุ้งสลัด',15,'p15',37,0,1],['p15_14','กุ้งแก้ว',15,'p15',48,0,1],['p15_15','กุ้งกิมจิ',15,'p15',49,0,1],
+ ['p15_16','กุ้งซอสหวาน',15,'p15',58,0,1],['p15_17','ปลาหมึกลนไฟ',15,'p15',42,0,1],['p15_18','หมึกสลัดไข่กุ้ง',15,'p15',57,0,1],['p15_19','ปลาหมึกสไปซี่',15,'p15',41,0,1],
+ ['p15_20','หมึกสไลด์ซอสหมาล่า',15,'p15',44,0,1],['p15_21','หมึกสไลด์ราดซีฟู้ด',15,'p15',53,0,1],['p15_22','ไข่หวาน',15,'p15',38,0,1],['p15_23','ไข่หวานสลัด',15,'p15',35,0,1],
+ ['p15_24','ไข่หวานแซนวิส',15,'p15',36,0,1],['p15_25','ไข่หวานปูอัด',15,'p15',52,0,1],['p15_26','แคลิฟอเนียมากิ',15,'p15',47,0,1],
+ ['p25_0','ทูน่า',25,'p25',84,0,1],['p25_1','ทูน่าเบิร์น',25,'p25',72,0,1],['p25_2','แซลมอนสด',25,'p25',74,0,1],['p25_3','แซลมอนสลัด',25,'p25',89,0,1],
+ ['p25_5','แซลมอนเบิร์นชีสมาโย',25,'p25',81,0,1],['p25_6','แซลมอนเบิร์นซอสสไปซี่',25,'p25',91,0,1],['p25_7','แซลมอนเบิร์นเท็มปุระ',25,'p25',64,0,1],['p25_29','แซลมอนเบิร์นซอสมิโสะ',25,'p25',83,0,1],
+ ['p25_8','แซลมอนเบิร์นซอสมิโซะ โรยปลาอบแห้ง',25,'p25',86,0,1],['p25_30','แซลมอนเบิร์นซอสพริกหม่าล่า',25,'p25',67,0,1],['p25_9','แซลมอนโรล',25,'p25',88,0,1],['p25_10','แซลมอนโรลซอสมิโซะ',25,'p25',73,0,1],
+ ['p25_11','มากิแซลมอน',25,'p25',62,0,1],['p25_12','ข้าวห่อแซลมอนไข่กุ้ง',25,'p25',77,0,1],['p25_13','แซลมอนสับราดซีฟู้ด',25,'p25',61,0,1],['p25_16','ท้องแซลมอนย่าง',25,'p25',66,0,1],
+ ['p25_33','ท้องปลาแซลมอนเบิร์น ซอสเทอริยากิ',25,'p25',0,1,1],['p25_15','ปลาไหลญี่ปุ่นย่างซีอิ๊ว',25,'p25',63,0,1],['p25_17','ซาบะดองสด',25,'p25',76,0,1],['p25_18','ซาบะดองเบิร์น',25,'p25',85,0,1],
+ ['p25_14','ปลาหมึกวาซาบิ',25,'p25',79,0,1],['p25_20','ปลาหมึก 3 รส',25,'p25',80,0,1],['p25_21','หมึกซอสหวาน',25,'p25',82,0,1],['p25_19','หอยปีกนก',25,'p25',70,0,1],
+ ['p25_22','อินาริยำสาหร่าย',25,'p25',87,0,1],['p25_23','อินาริสลัดทูน่า',25,'p25',90,0,1],['p25_31','อินาริฟองเต้าหู้ไส้สลัดปูอัด',25,'p25',71,0,1],
+ ['p25_25','หอยเชลล์ฝาเบิร์นชีส',25,'p25',69,0,1],['p25_24','หอยเชลล์ฝาเบิร์นชีส ซอสสไปซี่',25,'p25',78,0,1],['p25_27','หอยแมลงภู่นิวซีแลนด์ ซีฟู้ด',25,'p25',65,0,1],['p25_28','แก้มปลาย่างซีอิ๊ว',25,'p25',75,0,1],
+ ['p25_32','หัวปลาแซลมอนย่างซีอิ้ว',25,'p25',68,1,1],
+ ['p35_0','แซลมอนเบิร์นชีส',35,'p35',98,0,1],['p35_1','กุ้งหวานสลัด',35,'p35',99,0,1],['p35_2','กุ้งหวานซีฟู้ด',35,'p35',97,0,1],['p35_3','เนื้อสไลด์เบิร์น',35,'p35',93,0,1],
+ ['p35_4','เนื้อเบิร์นซอสพริกหมาล่า',35,'p35',95,0,1],['p35_5','เบคอนเนื้อซอสพริกหมาล่า',35,'p35',130,1,1],['p35_6','หอยเชลล์โอตาเตะ',35,'p35',94,0,1],
+ ['p35_7','หอยแมลงภู่นิวซีแลนด์เบิร์นชีส',35,'p35',92,0,1],['p35_8','ครีบปลาแซลมอนย่าง',35,'p35',96,0,1],['p35_9','หัวปลาแซลมอนย่าง',35,'p35',68,1,1],
+ ['p40_0','แซลมอนฟลาวเวอร์',40,'p40',101,1,1],['p40_1','แซลมอนไข่แซลมอน',40,'p40',100,1,1],/* v12.1 ปิดหมวด ฿40 */
+ ['d_0','ข้าวหน้ากุ้งเทมปุระ+ซุปมิโสะ',99,'don',3,0,0],['d_1','ข้าวหน้าเนื้อเบิร์นซอสเทอริยากิ ซุปมิโสะ',149,'don',4,0,0],['d_2','ข้าวหน้าปลาไหล ซุปมิโซะ',169,'don',5,0,0],
+ ['d_3','ข้าวหน้าปลาซาบะเบิร์นเทอริยากิ ซุปมิโสะ',149,'don',6,0,0],['d_4','ข้าวหน้าแซลมอนเบิร์นสไปซี่ไข่กุ้งพร้อมซุปมิโสะ',149,'don',7,0,0],['d_5','ข้าวหน้าปลาแซลมอนไข่กุ้ง ซุปมิโซะ',149,'don',10,0,0],
+ ['d_6','ข้าวหน้าเนื้อไข่ข้น+ซุปมิโสะ',149,'don',0,0,0],['d_7','ข้าวหน้าโอโทโร่สับ',149,'don',0,0,0],['d_8','ข้าวหน้าแซลมอนเบิร์นซอสเทริยากิ',149,'don',0,0,0],
+ ['d_9','ข้าวไข่ข้นเบคอนไก่+ซุปมิโสะ',89,'don',0,0,0],['d_10','ข้าวไข่ข้นกุ้งสาหร่าย+ซุปมิโสะ',89,'don',0,0,0],['d_11','ข้าวไข่ข้นแชลม่อนสับ+ซุปมิโสะ',89,'don',0,0,0],
+ ['d_12','ข้าวไข่ข้นปูอัดไข่กุ้ง+ซุปมิโสะ',89,'don',0,0,0],['d_13','ข้าวผัดแชลม่อน+ซุปมิโสะ',89,'don',0,0,0],
+ ['d_14','ข้าวปั้นโอนิกิริ หน้าปลาไหล',35,'don',8,0,0],['d_15','ข้าวปั้นโอนิกิริ หน้าแซลมอนเบิร์น',35,'don',9,0,0],['d_16','ข้าวปั้นโอนิกิริ หน้าสลัดทูน่า',35,'don',0,0,0],
+ ['d_17','ข้าวปั้นโอนิกิริ หน้าสลัดปูอัด',35,'don',0,0,0],['d_18','ข้าวปั้นโอนิกิริ หน้ากุ้งซอสหม่าล่า',35,'don',0,1,0],
+ ['sp_9','ซาชิมิ 10 ชิ้น',160,'sp',114,0,0],['sp_10','ซาชิมิ 15 ชิ้น',220,'sp',108,0,0],['sp_8','ยำแซลมอนแซ่บ',160,'sp',109,0,0],
+ ['s_0','แซลมอนดองซีอิ๊ว รวมน้ำจิ้มซีฟู้ด',220,'sp',107,0,0],['s_1','แซลมอนดอง ทั้งSet',259,'sp',2,0,0],['s_2','กุ้งดองซีอิ้วรวมน้ำจิ้มซีฟู้ด',220,'sp',0,0,0],
+ ['s_3','กุ้งดองซีอิ๊ว ทั้งSet',260,'sp',0,0,0],['sp_7','ไข่กุ้งส้ม (ถ้วย)',80,'sp',112,0,0],['sp_6','ยำสาหร่าย (ถ้วย)',60,'sp',120,0,0],['s_4','ยำสาหร่ายไข่กุ้ง ถ้วย',65,'sp',0,0,0],
+ ['s_5','หมึกทาโก๊ะ วาซาบิ (ถ้วย)',80,'sp',0,0,0],['sp_5','ปูอัดซาชิมิ 5 ชิ้น',50,'sp',117,0,0],['sp_1','หัวปลาแซลมอนต้มซีอิ๊ว',80,'sp',122,0,0],['s_6','หัวปลาต้มซีอิ๊ว 2 หัว',100,'sp',122,1,0],
+ ['s_7','หัวปลาสด',60,'sp',127,0,0],['sp_4','หนังปลาแซลมอนทอดกรอบ',30,'sp',123,0,0],['sp_2','สลัดไข่หวาน',30,'sp',110,0,0],['sp_3','กิมจิ',30,'sp',119,0,0],
+ ['sp_0','ซุปมิโซะ',25,'sp',115,0,0],['s_11','ข้าวเปล่าญี่ปุ่นถ้วย',15,'sp',116,0,0],['s_12','น้ำจิ้มซีฟู้ด',20,'sp',113,0,0],['s_15','สาหร่ายแผ่น',20,'sp',121,0,0],
+ ['s_13','ขิงดอง',10,'sp',118,0,0],['s_14','ไชเท้าซอย',10,'sp',111,0,0],
+ ['s_8','ยำแซลมอนฟู',80,'sp',0,1,0],['s_9','ไข่ดองซีอิ้ว',69,'sp',125,1,0],['s_10','ครีบปลาแซลมอนย่างซีอิ้ว',35,'sp',126,1,0],
+ ['k_0','แซลมอนจิ๋ว',89,'cake',0,0,0],
+ ['k_1','ครึ่งปอนด์…ซาซิมิ',455,'cake',11,1,0],['k_2','1 ปอนด์…ซาซิมิ',695,'cake',11,1,0],['k_3','2ปอนด์…ซาซิมิ',935,'cake',11,1,0],
+ ['k_4','ครึ่งปอนด์…มีข้าว',599,'cake',12,1,0],['k_5','1 ปอนด์…มีข้าว',839,'cake',13,1,0],['k_6','2 ปอนด์…มีข้าว',1079,'cake',11,1,0],
+ ['k_7','เทียน',15,'cake',0,0,0],['k_8','กล่องเค๊กกลม',25,'cake',0,0,0],
+ ['n_0','น้ำเปล่า',10,'drink',15,0,0],['n_1','น้ำโค๊กกะป๋อง',18,'drink',16,0,0],['n_2','น้ำสกัดเย็น',59,'drink',0,0,0],['n_3','น้ำแข็งแก้ว',3,'drink',0,0,0],
+ ['n_4','ไอศครีม hello',49,'drink',17,0,0],['n_5','น้ำมะตูม',20,'drink',14,1,0],['n_6','น้ำกระเจี๊ยบ',20,'drink',18,1,0],['n_7','น้ำเก็กฮวย',20,'drink',0,1,0],
+ ['n_8','น้ำชาอู่หลงต้นตำหรับ',20,'drink',0,1,0],['n_9','น้ำชากัญญ์',30,'drink',0,1,0],
+ ['w_0','เยลลี่ซูชิ',10,'sweet',106,0,0],['w_5','บ๊วยแผ่น',55,'sweet',0,0,0],['w_1','ไดฟุกุ 2 ชิ้น',40,'sweet',104,1,0],['w_2','ไดฟุกุ 4 ชิ้น',70,'sweet',102,1,0],
+ ['w_3','ไดฟุกุ 6 ชิ้น',100,'sweet',105,1,0],['w_4','ไดฟุกุ ซอสนมฮอกไกโด',65,'sweet',103,1,0],['w_6','มะม่วงกวน-เล็ก',100,'sweet',1,1,0],['w_7','มะม่วงกวน-ใหญ่',180,'sweet',0,1,0]
+];
+const TIERS=[10,15,25,35].map(p=>({k:'p'+p,price:p}));
+const CATS=[...TIERS.map(t=>({k:t.k,cls:t.k,label:'฿'+t.price,title:'ซูชิ '+t.price+' บาท',sub:'ร่วมโปร ซื้อ 10 ชิ้น ฟรี 1'})),
+ {k:'don',cls:'sp',label:'เมนูข้าว',title:'ข้าวหน้า · ข้าวไข่ข้น · โอนิกิริ',sub:'ไม่ร่วมโปร'},
+ {k:'sp',cls:'sp',label:'เมนูอื่น',title:'ซาชิมิ · ยำ · ของทานเล่น · เค้กแซลมอน',sub:'ไม่ร่วมโปร'},
+ {k:'drink',cls:'sp',label:'เครื่องดื่ม',title:'เครื่องดื่ม · ไอศกรีม',sub:'ไม่ร่วมโปร'},
+ {k:'sweet',cls:'sp',label:'ของหวาน',title:'ของหวาน · ของฝาก',sub:'ไม่ร่วมโปร'}];
+const CLS=Object.fromEntries(CATS.map(c=>[c.k,c.cls]));
+/* ===== ตั้งค่าเมนู =====
+   เมนูที่ไฟล์ FoodStory เป็น "งดขายชั่วคราว" (ช่องที่ 6 = 1) จะไม่ขึ้นในแอป
+   อยากเปิดขายเมนูไหน: ใส่รหัสเมนูใน SHOW_IDS เช่น ['w_1','n_5']  · อยากปิดเมนูที่ขายอยู่: ใส่ใน HIDE_IDS */
+const SHOW_IDS=new Set([]);
+const HIDE_IDS=new Set([]);const MENU=MENU_DEF.filter(r=>SHOW_IDS.has(r[0])||(!r[5]&&!HIDE_IDS.has(r[0]))).map(([id,name,price,cat,fs,off,su])=>(cat=cat==='cake'?'sp':cat,{id,name,price,cat,fs,off:!!off&&!SHOW_IDS.has(id),sushi:!!su,cls:CLS[cat]}));
+const BY=Object.fromEntries(MENU.map(m=>[m.id,m]));
+
+/* ===== state ===== */
+const SK='kw_cust_v2';
+/* v12.42 จำสิ่งที่ลูกค้าทำค้างไว้ในเครื่อง (ภายในวันเดียวกัน) · เผลอปิดแล้วเปิดใหม่ กลับมาหน้าเดิม ตะกร้าเดิม */
+function kwDay(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function kwLoad(){try{const s=KWStore("sessionStorage").getItem(SK);if(s)return JSON.parse(s)}catch(e){}try{const k=JSON.parse(KWStore("localStorage").getItem(SK+'_keep')||'null');if(k&&k.day===kwDay()&&k.s)return k.s}catch(e){}return {}}
+let S=Object.assign({screen:'start',mode:null,cart:{},seq:[],fset:[],pop:null,addon:{sauce:0,wasabi:0},free:{},note:'',pay:'later',q:'',tab:'p10',last:null,cake:false,table:null},kwLoad());S.myqSheet=false;S.busy=false;
+/* จำนวนโต๊ะ: เปิดหน้าร้าน 5 โต๊ะ (โต๊ะอื่นปิดไว้ก่อน) · QR บนโต๊ะ = ลิงก์ ?t=เลขโต๊ะ สแกนแล้วเข้าเมนูทานที่ร้านของโต๊ะนั้นเลย */
+const TABLES=5;
+/* v12.6 ปิดระบบโต๊ะ (ทานที่ร้าน) ไว้ก่อน · เปิดใหม่: เปลี่ยนเป็น true */const TABLES_ON=false;/* v12.8 ทานที่ร้านแบบใส่ชื่อ (ไม่เลือกโต๊ะ) · ลูกค้าสั่งไว้ก่อนระหว่างรอที่นั่ง ร้านเรียกตามชื่อ/คิว */const DINE_NAME=true;const nameNeed=()=>S.mode==='dine'&&!TABLES_ON;const nameOk=()=>!nameNeed()||!!(S.cname||'').trim();
+const URL_TABLE=(()=>{if(!TABLES_ON)return null;const n=parseInt(new URLSearchParams(location.search).get('t'),10);return n>=1&&n<=TABLES?n:null})();
+if(URL_TABLE){S.table=URL_TABLE;S.mode='dine';if(S.screen==='start'||S.screen==='table')S.screen='menu'}
+if(!TABLES_ON){S.table=null;if(S.mode==='dine'&&!DINE_NAME){S.mode='take';S.box={}}if(S.screen==='table')S.screen=S.mode==='dine'?'menu':'start'}
+function save(){const j=JSON.stringify(S);KWStore("sessionStorage").setItem(SK,j);try{KWStore("localStorage").setItem(SK+'_keep','{"day":'+JSON.stringify(kwDay())+',"s":'+j+'}')}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht=n=>'฿'+n.toLocaleString('th-TH');
+
+/* ===== โปรเป็นเซ็ต: ซูชิครบ 10 ชิ้น = 1 เซ็ต ได้แถม 1 ชิ้น
+   เรียงชิ้นราคาสูงไปต่ำ แล้วแบ่งทีละ 10 · ของแถมเลือกจากเมนูในเซ็ตนั้น ที่ราคาต่ำสุดของเซ็ต (แยกบิลไม่ได้แถมเพิ่ม) ===== */
+function syncSeq(c){
+  c.seq=(c.seq||[]).filter(id=>c.cart[id]);const have={};c.seq.forEach(id=>have[id]=(have[id]||0)+1);
+  for(const[id,q]of Object.entries(c.cart)){let h=have[id]||0;while(h>q){c.seq.splice(c.seq.lastIndexOf(id),1);h--}while(h<q){c.seq.push(id);h++}}
+}
+function setsOf(c){
+  syncSeq(c);if(PROMO.mode==='cheap'){c.fset=[];return []}/* v11.14 จัดเซ็ต = นับตามลำดับที่กด 10 ชิ้นแรกเป็นชุด 1 · ไม่เรียงราคาใหม่ */const pcs=c.seq.filter(id=>BY[id]&&BY[id].sushi&&BY[id].price!=null).sort((a,b)=>PROMO.mode==='set'?0:BY[b].price-BY[a].price);const out=[];
+  /* v4.2 ราคาไหนครบ 10 ชิ้นเอง แถมราคานั้น · ที่เหลือรวมกัน ครบ 10 แถมราคาต่ำสุด */
+  const grp=[];if(PROMO.mode==='set'){for(let i=0;i+PROMO.buy<=pcs.length;i+=PROMO.buy){const ids=pcs.slice(i,i+PROMO.buy);grp.push({ids,minP:Math.min(...ids.map(id=>BY[id].price))})}}else{const byP={};pcs.forEach(id=>{(byP[BY[id].price]=byP[BY[id].price]||[]).push(id)});const pool=[];
+  Object.keys(byP).map(Number).sort((a,b)=>b-a).forEach(p=>{const a=byP[p];const full=Math.floor(a.length/PROMO.buy)*PROMO.buy;for(let i=0;i<full;i+=PROMO.buy)grp.push({ids:a.slice(i,i+PROMO.buy),minP:p});pool.push(...a.slice(full))});
+  const pMin=pool.length?Math.min(...pool.map(id=>BY[id].price)):0;for(let i=0;i+PROMO.buy<=pool.length;i+=PROMO.buy)grp.push({ids:pool.slice(i,i+PROMO.buy),minP:pMin})}
+  for(const g of grp){const ids=g.ids;const minP=g.minP;
+    const mine=[...new Set(ids)].filter(id=>BY[id].price===minP);const opts=mine.concat(MENU.filter(m=>m.sushi&&!m.off&&m.price===minP&&!mine.includes(m.id)).map(m=>m.id));out.push({ids,minP,opts})}
+  /* เก็บของแถมที่เลือกไว้ ย้ายตามเซ็ตที่ราคาตรงกัน */
+  const prev=(c.fset||[]).filter(Boolean);c.fset=out.map(s=>{const k=prev.findIndex(id=>s.opts.includes(id));return k<0?null:prev.splice(k,1)[0]});
+  return out;
+}
+function autoFree(c,sets){sets.forEach((s,i)=>{if(c.fset[i])return;const cnt=id=>s.ids.filter(x=>x===id).length;c.fset[i]=s.opts.slice().sort((a,b)=>cnt(b)-cnt(a))[0]})}
+function freeList(c){const o={};(c.fset||[]).forEach(id=>{if(id)o[id]=(o[id]||0)+PROMO.free});return Object.entries(o).map(([id,q])=>({id,n:BY[id].name,q}))}
+/* ===== v12.1 โปร ครบ 11 ชิ้น ฟรีชิ้นถูกสุด ===== */
+const BLK=()=>PROMO.buy+PROMO.free;
+function cheapFree(ps){const n=Math.floor(ps.length/BLK())*PROMO.free;const a=ps.slice().sort((x,y)=>x-y).slice(0,n);return{n,amt:a.reduce((s,x)=>s+x,0),ps:a}}
+function msDiff(a,b){const r=a.slice();b.forEach(x=>{const i=r.indexOf(x);if(i>=0)r.splice(i,1)});return r}
+/* รอบก่อนของโต๊ะนี้ (ยังไม่จ่าย) จากเครื่องแคชเชียร์ในเบราว์เซอร์เดียวกัน */
+/* v12.40 คิวของฉันวันนี้ (ทานที่ร้าน) · เก็บในเครื่องลูกค้าจนหมดวัน · เผลอออกแล้วเข้าใหม่สั่งต่อคิวเดิมได้ · ใช้จริง: ดึงรายการจาก Google Sheet ตามเลขคิว */
+const MYQ='kw_myq';
+function dayK(t){const d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function myQ(){try{const m=JSON.parse(KWStore('localStorage').getItem(MYQ)||'null');return m&&m.day===dayK()&&m.q&&Array.isArray(m.rounds)?m:null}catch(e){return null}}
+function myQSave(m){try{KWStore('localStorage').setItem(MYQ,JSON.stringify(m))}catch(e){}}
+function curMyQ(){const m=myQ();return m&&S.more&&m.q===String(S.more.q)?m:null}
+function myQSum(m,x){const ps=(m.ps||[]).concat((x&&x.ps)||[]);const n=ps.length,B=BLK();return{n,fr:Math.floor(n/B)*PROMO.free,toNext:B-(n%B),tot:m.rounds.reduce((s,r)=>s+r.total,0)+((x&&x.tot)||0),rounds:m.rounds.length}}
+function myQNext(s){return s.toNext===1?'สั่งอีก <b>1</b> ชิ้น ชิ้นนั้นได้ฟรี':`สั่งอีก <b>${s.toNext-1}</b> ชิ้น ได้ฟรี 1 ชิ้น`}
+function myQRounds(m){return m.rounds.map((r,i)=>`<div class="myqr"><h4>รอบ ${i+1} · ${esc(r.time||'')} น.</h4>${r.items.map(it=>`<div class="myqi"><span>${esc(it.n)} ×${it.q}</span><span>${baht(it.p*it.q)}</span></div>`).join('')}${r.fdisc?`<div class="myqi ok"><span>ซูชิฟรี</span><span>−${baht(r.fdisc)}</span></div>`:''}<div class="myqi tt"><span>รวมรอบนี้</span><span>${baht(r.total)}</span></div></div>`).join('')}
+function myQBox(m,x,open){const s=myQSum(m,x);const op=open||S.myqOpen;return `<div class="myq"><div class="myqh">📋 คิว ${esc(m.q)}${m.cname?' · '+esc(m.cname):''} · สั่งไปแล้ว ${s.rounds} รอบ${x?' + รอบนี้':''}</div>
+  <div class="myqn">ซูชิรวม <b>${s.n}</b> ชิ้น${s.fr?` · ได้ฟรีแล้ว <b>${s.fr}</b> ชิ้น`:''}</div>
+  <div class="myqn2">🎁 ${myQNext(s)}</div>
+  <div class="myqt">ยอดรวม${x?'ทุกรอบ (รวมรอบนี้)':'ทุกรอบ'} <b>${baht(s.tot)}</b><small>จ่ายที่เคาน์เตอร์</small></div>
+  ${open?'':`<button class="myqv" data-act="myqList">${op?'ซ่อนรายการ ▴':'ดูรายการที่สั่งไปแล้ว ▾'}</button>`}${op?myQRounds(m):''}</div>`}
+function myQStart(){const m=myQ();if(!m||URL_TABLE)return '';const s=myQSum(m);return `<div class="myqs"><b>คุณมีคิว ${esc(m.q)} อยู่วันนี้</b><small>${m.cname?'ชื่อ '+esc(m.cname)+' · ':''}สั่งไปแล้ว ${s.rounds} รอบ · ซูชิ ${s.n} ชิ้น · ${baht(s.tot)}</small><div class="myqsb"><button class="btn more" data-act="resume">➕ สั่งเพิ่ม</button><button class="btn" data-act="myqSheet">📋 ดูที่สั่งไปแล้ว</button></div><button class="myqx" data-act="myqForget">ไม่ใช่คิวของฉัน</button></div>`}
+function vMyQ(){const m=myQ();if(!m){S.myqSheet=false;return ''}return `<div class="myqov"><div class="myqbg" data-act="myqClose"></div><div class="myqsh">${myQBox(m,null,true)}<button class="btn" data-act="myqClose">ปิด</button></div></div>`}
+/* v12.35 สั่งเพิ่ม (ทานที่ร้าน ไม่มีโต๊ะ): นับซูชิต่อจากรอบก่อนของคิวเดิม */function tablePrev(){if(S.mode==='dine'&&!S.table&&S.more)return (S.more.ps||[]).slice();if(S.mode!=='dine'||!S.table)return [];try{const D=JSON.parse(KWStore('localStorage').getItem('kw_pos_v1')||'{}');return (D.orders||[]).filter(o=>o.mode==='dine'&&+o.table===+S.table&&!o.paid&&!o.closed&&!o.void).flatMap(o=>(o.items||[]).flatMap(i=>BY[i.id]&&BY[i.id].sushi&&i.p!=null?Array(i.q).fill(+i.p):[]))}catch(e){return []}}
+const frTxtC=ps=>ps.map(p=>baht(p)).join(' + ');
+/* v12.2 รายการฟรี: จับคู่ราคาที่ฟรีกับเมนูในตะกร้า (ถูกสุดก่อน) · ถ้าเป็นคำจากรอบก่อนของโต๊ะ แสดงเป็น "รอบก่อน" */
+function freeItemsC(ps){const rem={};Object.entries(S.cart).forEach(([id,q])=>{if(q&&BY[id]&&BY[id].sushi)rem[id]=q});const out={};ps.slice().sort((a,b)=>a-b).forEach(p=>{const id=Object.keys(rem).find(k=>rem[k]>0&&+BY[k].price===+p);if(id)rem[id]--;const k=id||('prev'+p);if(!out[k])out[k]={n:id?BY[id].name:'ซูชิ '+baht(p)+' (รอบก่อน)',p:+p,q:0};out[k].q++});return Object.values(out)}
+/* ===== คำนวณ ===== */
+function calc(){
+  let pieces=0,sushi=0,sub=0;const items=[];
+  for(const[id,q]of Object.entries(S.cart)){if(!q||!BY[id])continue;const m=BY[id];items.push({m,q});pieces+=q;sub+=m.price*q;if(m.sushi)sushi+=q}
+  const sets=setsOf(S);const freeN=sets.length*PROMO.free;const freePicked=S.fset.filter(Boolean).length*PROMO.free;
+  if(S.mode==='dine'&&S.addon&&(S.addon.sauce||S.addon.wasabi))S.addon={...S.addon,sauce:0,wasabi:0};const sauceAmt=(S.addon.sauce+S.addon.wasabi)*ADDON_PRICE;
+  /* v12.1 ครบ 11 ชิ้น ฟรีชิ้นถูกสุด · ทานที่ร้านนับรวมรอบก่อนของโต๊ะ */const ps=[];items.forEach(({m,q})=>{if(m.sushi&&m.price!=null)for(let i=0;i<q;i++)ps.push(+m.price)});
+  let cf={n:0,amt:0,ps:[]},prevN=0;if(PROMO.mode==='cheap'){const pv=tablePrev();prevN=pv.length;const a=cheapFree(pv),b=cheapFree(pv.concat(ps));cf={n:b.n-a.n,amt:b.amt-a.amt,ps:msDiff(b.ps,a.ps)}}
+  const B=PROMO.mode==='cheap'?BLK():PROMO.buy;
+  return{items,pieces,sushi,sub,sets,freeN,freePicked,sauceAmt,total:sub+sauceAmt-cf.amt,fdisc:cf.amt,fN:cf.n,fps:cf.ps,prevN,toNext:B-((prevN+sushi)%B)};
+}
+/* เก็บของแถมให้ถูกต้องทุกครั้งที่ตะกร้าเปลี่ยน */
+function fixFree(){const sets=setsOf(S);sets.forEach((s,i)=>{if(!S.fset[i]&&s.opts.length===1)S.fset[i]=s.opts[0]})}
+/* v4.3 ของแถมราคาเดียวกัน รวมเป็นกล่องเดียว "เลือก N คำ" */
+function giftGroups(c){const g=[];c.sets.forEach((s,i)=>{let x=g.find(y=>y.p===s.minP);if(!x){x={p:s.minP,idx:[],opts:[]};g.push(x)}x.idx.push(i);s.opts.forEach(id=>{if(!x.opts.includes(id))x.opts.push(id)})});return g}
+function gpkHTML(g,cls){const picked=g.idx.map(i=>S.fset[i]).filter(Boolean);const n=g.idx.length,k=picked.length;const cnt=id=>picked.filter(x=>x===id).length;
+  return `<div class="${cls}"><div class="gph">ของแถมราคา <b>${baht(g.p)}</b> · เลือก <b>${n}</b> ชิ้น <span class="gpc${k===n?' ok':''}">${k}/${n}${k===n?' ✓':''}</span>${k?`<button class="fclr" data-act="gclr" data-v="${g.p}">ล้าง</button>`:''}</div>
+   <div class="fopts">${g.opts.map(id=>`<button class="fo${cnt(id)?' on':''}" data-act="gpick" data-v="${g.p}|${id}"><img src="${IMG(BY[id])}" alt="" decoding="async" onerror="this.style.visibility='hidden'">${cnt(id)?`<i class="fcnt">×${cnt(id)}</i>`:''}<span>${esc(BY[id].name)}</span></button>`).join('')}</div></div>`}
+const foBtn=(i,id,on)=>`<button class="fo${on?' on':''}" data-act="fpick" data-v="${i}|${id}"><img src="${IMG(BY[id])}" alt="" decoding="async" onerror="this.style.visibility='hidden'"><span>${esc(BY[id].name)}</span></button>`;
+/* เตือน: เฉพาะเซ็ตที่มีชิ้นราคาต่ำกว่าเพื่อนแค่ 1 ชิ้น ฉุดของแถมลง */
+function tipOf(s,i){const low=s.ids.filter(id=>BY[id].price===s.minP);const hi=s.ids.filter(id=>BY[id].price>s.minP);if(!hi.length||low.length!==1)return '';
+  const nm=Math.min(...hi.map(id=>BY[id].price));const add=(nm-s.minP)*low.length;const names=[...new Set(low)].map(id=>BY[id].name).join(', ');
+  return `<div class="tip tipS"><span>💡 เปลี่ยน <b>${esc(names)}</b> เป็นเมนู ${baht(nm)} <b>(+${baht(add)})</b> ได้แถม ${baht(nm)}</span><button data-act="swapOther" data-v="${i}|${nm}">เลือกเมนู ${baht(nm)}</button></div>`}
+function vGift(){const c=calc();const left=giftGroups(c).filter(g=>g.idx.some(i=>!S.fset[i])).sort((x,y)=>x.p-y.p);
+  /* v4.7 ขึ้นทีละราคา ราคาต่ำสุดก่อน · เลือกแล้วไม่ขึ้นซ้ำ */
+  if(!left.length&&S.gmid){S.gpick=false;S.gmid=false;return ''}if(!left.length){S.gpick=false;S.screen='review';setTimeout(()=>{render();scrollTo(0,0)});return ''}const g0=left[0];/* v11.15 หน้าต่างเด้ง: ไม่แสดงของแถมที่เลือกไปแล้ว นับเฉพาะที่ยังไม่เลือก */const g={...g0,idx:g0.idx.filter(i=>!S.fset[i])};
+  return `<div class="pop"><div class="pc"><div class="pt1">${S.gmid?'🎉 ซูชิครบ '+(Object.values(pcCount()).reduce((a,b)=>a+b,0)-Object.values(pcCount()).reduce((a,b)=>a+b,0)%PROMO.buy)+' ชิ้น · ':''}🎁 เลือกของแถม ${baht(g.p)}</div><div class="pt2">${left.length>1?`เหลืออีก ${left.length-1} ราคา (${left.slice(1).map(x=>baht(x.p)).join(', ')})`:'ของแถมรายการสุดท้าย'}</div>${PROMO.mode==='set'?swapTipHTML():''}${gpkHTML(g,'gpk')}
+   <div class="pbtns"><button class="pbn" data-act="gpClose">สั่งต่อ</button></div></div></div>`}
+function vPop(){S.pop=null;return '';const c=calc();const i=S.pop,s=c.sets[i];if(!s){S.pop=null;return ''}const ok=!!S.fset[i];
+  return `<div class="pop"><div class="pc"><div class="pt1">ซูชิครบ ${c.sets.length*PROMO.buy} ชิ้นแล้ว 🎉</div><div class="pt2">เลือกของแถม ${PROMO.free} ชิ้น</div>
+   <button class="pedit" data-act="popEdit">${S.popEdit?'▲ ซ่อนรายการ':'✏️ ดู / แก้รายการ'}</button>
+   ${S.popEdit?`<div class="plist">${Object.entries(s.ids.reduce((o,id)=>(o[id]=(o[id]||0)+1,o),{})).map(([id,q])=>`<div class="prow"><span>${esc(BY[id].name)} <small>${baht(BY[id].price)} · ${q} ชิ้น${S.cart[id]>q?' · สั่งทั้งหมด '+S.cart[id]:''}</small></span>${stepper('qty',id,S.cart[id])}</div>`).join('')}<div class="pnote">กด − จนเหลือไม่ถึง 10 ชิ้น ของแถมจะหายไปจนกว่าจะสั่งครบใหม่</div></div>`:''}
+   <div class="fopts">${s.opts.map(id=>foBtn(i,id,S.fset[i]===id)).join('')}</div>${tipOf(s,i)}
+   <div class="pbtns"><button class="pbn" data-act="popGo" data-v="menu" ${ok?'':'disabled'}>สั่งต่อ</button><button class="pbn pri" data-act="popGo" data-v="review" ${ok?'':'disabled'}>ไปสรุปออเดอร์</button></div>
+   ${ok?'':'<div class="muted" style="text-align:center;margin-top:8px">แตะเลือกของแถมก่อน</div>'}</div></div>`}
+
+/* v12.3 ซูชิขาดอีก 1 ชิ้นจะครบรอบ (10, 21, 32…) → ให้ลูกค้าเลือกอีก 1 ชิ้นฟรี จากเมนูราคาเท่าชิ้นที่ถูกที่สุดในตะกร้า (ไม่บอกเหตุผลกับลูกค้า) */
+function oneMore(){if(PROMO.mode!=='cheap'||PROMO.on===false)return null;const c=calc();if(!c.sushi||c.toNext!==1)return null;const ids=Object.keys(S.cart).filter(id=>S.cart[id]>0&&BY[id]&&BY[id].sushi&&BY[id].price!=null);if(!ids.length)return null;const p=Math.min(...ids.map(id=>+BY[id].price));const mine=ids.filter(id=>+BY[id].price===p&&!BY[id].off);const opts=mine.concat(MENU.filter(m=>m.sushi&&!m.off&&+m.price===p&&!mine.includes(m.id)).map(m=>m.id));return opts.length?{p,opts,at:c.prevN+c.sushi}:null}
+function vOneMore(){const w=oneMore();if(!w){S.om=false;return ''}/* v12.44 ไม่บังคับราคา · ลูกค้าไปเลือกชิ้นไหนก็ได้ */
+  return `<div class="pop"><div class="pc"><div class="pt1">🎁 กดเลือกซูชิเพิ่มอีก 1 ชิ้น</div><div class="pt2">เข้าร่วมโปร ซื้อ ${PROMO.buy} ฟรี ${PROMO.free}</div>
+   <div class="pbtns"><button class="pbn pri" data-act="omClose">สั่งเพิ่ม</button><button class="pbn" data-act="omSkip">สรุปออเดอร์</button></div></div></div>`}
+/* ===== render ===== */
+function pcCount(){const o={};Object.entries(S.cart).forEach(([id,q])=>{const m=BY[id];if(m&&m.sushi&&m.price!=null)o[m.price]=(o[m.price]||0)+q});return o}
+/* v4.6 ราคาไหนครบ 10 (20, 30…) เด้งให้เลือกของแถมราคานั้นทันที */
+function vGiftP(p){const c=calc();const g=giftGroups(c).find(x=>x.p===p);if(!g){S.gpop=null;return ''}const ok=g.idx.every(i=>S.fset[i]);
+  return `<div class="pop"><div class="pc"><div class="pt1">🎉 ${baht(p)} ครบ ${Math.floor((pcCount()[p]||0)/PROMO.buy)*PROMO.buy} ชิ้น</div><div class="pt2">เลือกของแถมราคา ${baht(p)}</div>${PROMO.mode==='set'?swapTipHTML():''}${gpkHTML(g,'gpk')}
+   <div class="pbtns"><button class="pbn pri" data-act="gpopClose" ${ok?'':'disabled'}>สั่งต่อ</button></div>${ok?'':'<div class="muted" style="text-align:center;margin-top:8px">แตะเลือกของแถม</div>'}</div></div>`}
+/* ===== v11.4 ปุ่มเปลี่ยนภาษา ไทย / English · แปลเฉพาะที่แสดงบนจอ ออเดอร์ที่ส่งแคชเชียร์ยังเป็นชื่อไทย ===== */
+let LANG=(()=>{try{return KWStore('localStorage').getItem('kw_lang')==='en'?'en':'th'}catch(e){return 'th'}})();
+const NM_EN={
+p10_0:'Sushi Ball',p10_1:'Crab Stick Salad',p10_2:'Tuna Salad',p10_3:'Cheese Seaweed',p10_4:'Spicy Seaweed Salad',p10_5:'Tuna Seaweed',p10_6:'Crab Stick',p10_7:'Crab Stick with Salad Dressing',p10_8:'Chicken Ham Salad',p10_9:'Torched Chicken Bacon with Cheese',p10_10:'Torched Chicken Bacon, Spicy',p10_16:'Torched Chicken Bacon with Cheese Sauce',p10_11:'Chicken Ham with Spicy Sauce',p10_12:'Chicken Ham with Salad Dressing',p10_13:'Futomaki',p10_14:'Crab Stick Rice Wrap',p10_15:'Sesame Futomaki',
+p15_0:'Orange Shrimp Roe',p15_1:'Seaweed with Shrimp Roe',p15_2:'Cheese with Shrimp Roe',p15_3:'Two-Tone Shrimp Roe',p15_4:'Black Shrimp Roe',p15_5:'Orange Crab Roe',p15_6:'Abalone Salad',p15_7:'Kimchi Jellyfish',p15_8:'Jellyfish in Sesame Oil',p15_9:'Kimchi Scallop Strips',p15_10:'Kimchi Baby Clam',p15_11:'Shrimp',p15_12:'Spicy Shrimp',p15_13:'Shrimp Salad',p15_14:'Raw Shrimp',p15_15:'Kimchi Shrimp',p15_16:'Shrimp with Sweet Sauce',p15_17:'Torched Squid',p15_18:'Squid Salad with Shrimp Roe',p15_19:'Spicy Squid',p15_20:'Sliced Squid with Mala Sauce',p15_21:'Sliced Squid with Seafood Sauce',p15_22:'Tamago (Sweet Egg)',p15_23:'Tamago Salad',p15_24:'Tamago Sandwich',p15_25:'Tamago with Crab Stick',p15_26:'California Maki',
+p25_0:'Tuna',p25_1:'Torched Tuna',p25_2:'Fresh Salmon',p25_3:'Salmon Salad',p25_5:'Torched Salmon with Cheese Mayo',p25_6:'Torched Salmon with Spicy Sauce',p25_7:'Torched Salmon with Tempura Flakes',p25_29:'Torched Salmon with Miso Sauce',p25_8:'Torched Salmon with Miso Sauce & Bonito Flakes',p25_30:'Torched Salmon with Mala Chili Sauce',p25_9:'Salmon Roll',p25_10:'Salmon Roll with Miso Sauce',p25_11:'Salmon Maki',p25_12:'Salmon & Shrimp Roe Rice Wrap',p25_13:'Chopped Salmon with Seafood Sauce',p25_16:'Grilled Salmon Belly',p25_33:'Torched Salmon Belly with Teriyaki Sauce',p25_15:'Grilled Japanese Eel with Soy Sauce',p25_17:'Marinated Saba',p25_18:'Torched Marinated Saba',p25_14:'Wasabi Squid',p25_20:'Three-Flavor Squid',p25_21:'Squid with Sweet Sauce',p25_19:'Pen Shell Clam',p25_22:'Inari with Spicy Seaweed',p25_23:'Inari with Tuna Salad',p25_31:'Inari Tofu Pouch with Crab Stick Salad',p25_25:'Torched Scallop on Shell with Cheese',p25_24:'Torched Scallop on Shell with Cheese & Spicy Sauce',p25_27:'NZ Mussel with Seafood Sauce',p25_28:'Grilled Fish Cheek with Soy Sauce',p25_32:'Grilled Salmon Head with Soy Sauce',
+p35_0:'Torched Salmon with Cheese',p35_1:'Sweet Shrimp Salad',p35_2:'Sweet Shrimp with Seafood Sauce',p35_3:'Torched Sliced Beef',p35_4:'Torched Beef with Mala Chili Sauce',p35_5:'Beef Bacon with Mala Chili Sauce',p35_6:'Hotate Scallop',p35_7:'Torched NZ Mussel with Cheese',p35_8:'Grilled Salmon Fin',p35_9:'Grilled Salmon Head',
+p40_0:'Salmon Flower',p40_1:'Salmon with Salmon Roe',
+d_0:'Tempura Shrimp Rice Bowl + Miso Soup',d_1:'Torched Beef Teriyaki Rice Bowl + Miso Soup',d_2:'Eel Rice Bowl + Miso Soup',d_3:'Torched Saba Teriyaki Rice Bowl + Miso Soup',d_4:'Spicy Torched Salmon & Shrimp Roe Rice Bowl + Miso Soup',d_5:'Salmon & Shrimp Roe Rice Bowl + Miso Soup',d_6:'Beef & Creamy Egg Rice Bowl + Miso Soup',d_7:'Chopped Otoro Rice Bowl',d_8:'Torched Salmon Teriyaki Rice Bowl',d_9:'Chicken Bacon Creamy Egg Rice + Miso Soup',d_10:'Shrimp & Seaweed Creamy Egg Rice + Miso Soup',d_11:'Chopped Salmon Creamy Egg Rice + Miso Soup',d_12:'Crab Stick & Shrimp Roe Creamy Egg Rice + Miso Soup',d_13:'Salmon Fried Rice + Miso Soup',d_14:'Onigiri – Eel',d_15:'Onigiri – Torched Salmon',d_16:'Onigiri – Tuna Salad',d_17:'Onigiri – Crab Stick Salad',d_18:'Onigiri – Mala Shrimp',
+sp_9:'Sashimi 10 pcs',sp_10:'Sashimi 15 pcs',sp_8:'Spicy Salmon Salad',s_0:'Soy-Marinated Salmon with Seafood Dip',s_1:'Marinated Salmon (Full Set)',s_2:'Soy-Marinated Shrimp with Seafood Dip',s_3:'Soy-Marinated Shrimp (Full Set)',sp_7:'Orange Shrimp Roe (Plate)',sp_6:'Spicy Seaweed Salad (Plate)',s_4:'Seaweed Salad with Shrimp Roe (Cup)',s_5:'Tako Wasabi (Cup)',sp_5:'Crab Stick (Plate)',sp_1:'Salmon Head Simmered in Soy Sauce',s_6:'Fish Head Simmered in Soy Sauce (2 heads)',s_7:'Fresh Fish Head',sp_4:'Crispy Fried Salmon Skin',sp_2:'Tamago Salad',sp_3:'Kimchi',sp_0:'Miso Soup',s_11:'Japanese Steamed Rice (Cup)',s_12:'Seafood Dipping Sauce',s_15:'Nori Sheets',s_13:'Pickled Ginger',s_14:'Shredded Daikon',s_8:'Salmon Floss Salad',s_9:'Soy-Marinated Egg',s_10:'Grilled Salmon Fin with Soy Sauce',
+k_0:'Mini Salmon Cake',k_1:'Salmon Cake ½ lb – Sashimi',k_2:'Salmon Cake 1 lb – Sashimi',k_3:'Salmon Cake 2 lb – Sashimi',k_4:'Salmon Cake ½ lb – with Rice',k_5:'Salmon Cake 1 lb – with Rice',k_6:'Salmon Cake 2 lb – with Rice',k_7:'Candle',k_8:'Round Cake Box',
+n_0:'Drinking Water',n_1:'Coke (Can)',n_2:'Cold-Pressed Juice',n_3:'Cup of Ice',n_4:'Ice Cream (hello)',n_5:'Bael Fruit Drink',n_6:'Roselle Drink',n_7:'Chrysanthemum Tea',n_8:'Original Oolong Tea',n_9:'Kanya Tea',
+w_0:'Sushi Jelly',w_5:'Dried Plum Sheet',w_1:'Daifuku (2 pcs)',w_2:'Daifuku (4 pcs)',w_3:'Daifuku (6 pcs)',w_4:'Daifuku with Hokkaido Milk Sauce',w_6:'Mango Leather – Small',w_7:'Mango Leather – Large'};
+let NAME_EN=null;
+const nmEn=s=>{if(!NAME_EN){NAME_EN={};MENU.forEach(m=>{if(NM_EN[m.id])NAME_EN[m.name]=NM_EN[m.id]});ADDONS.forEach(a=>{NAME_EN[a.name]=a.id==='sauce'?'Soy Sauce':'Wasabi'})}return NAME_EN[s]};
+const UI_EN={'📥 บันทึกบัตรคิวเป็นรูป':'📥 Save ticket as image','กดค้างที่รูป แล้วเลือก "บันทึกรูป"':'Press and hold the image, then choose "Save image"','คอมพิวเตอร์: คลิกขวาที่รูป แล้วเลือก "บันทึกรูปภาพ"':'Computer: right-click the image and choose "Save image"','ดูรูปใหญ่':'View larger','เพิ่ม':'Add','ยอดชำระ':'Amount due','ปิด':'Close','ดูเมนูได้ แต่ส่งออเดอร์ไม่ได้':'You can browse the menu, but ordering is closed','ร้านปิดอยู่':'Shop closed',
+'ไข่หวานบ้านซูชิ':'Kaiwan Ban Sushi','สาขาแปดริ้ว':'Padriew Branch','เปิดบริการ 09.00 น. – 20.00 น.':'Open 9:00 – 20:00','เปิดบริการ 09.00–20.00 น.':'Open 9:00–20:00',
+'เลือกรูปแบบการสั่ง':'How would you like to order?','กลับบ้าน':'Take away','สั่งแล้วรอรับที่หน้าร้าน':'Order now, pick up at the counter','ทานที่ร้าน':'Dine in','พนักงานเสิร์ฟให้ที่โต๊ะ':'We serve at your table',
+'ซูชิ ซื้อ 10 ฟรี 1':'Sushi: buy 10, get 1 free','ซูชิ ซื้อ 10 ชิ้น ฟรี 1':'Sushi: buy 10, get 1 free','ร่วมโปร ซื้อ 10 ชิ้น ฟรี 1':'In promo · buy 10, get 1 free','นั่งโต๊ะไหน':'Which table?','ดูเลขที่ป้ายบนโต๊ะ':'See the number on your table','ดูเลขโต๊ะได้ที่ป้ายบนโต๊ะ':'See the number on your table','ว่าง':'Free','มีลูกค้า':'Taken',
+'กลับ':'Back','เลือกเลขโต๊ะ':'Choose your table','เมนูข้าว':'Rice','เมนูอื่น':'Others','เครื่องดื่ม':'Drinks','ของหวาน':'Desserts',
+'/ ชิ้น':'/ pc','ค้นหาเมนู':'Search menu','ไม่ร่วมโปร':'Not in promo','ข้าวหน้า · ข้าวไข่ข้น · โอนิกิริ':'Rice bowls · Creamy egg rice · Onigiri','ซาชิมิ · ยำ · ของทานเล่น · เค้กแซลมอน':'Sashimi · Salads · Sides · Salmon cake','เครื่องดื่ม · ไอศกรีม':'Drinks · Ice cream','ของหวาน · ของฝาก':'Desserts · Gifts',
+'หยิบแล้ว':'Picked','ชิ้น · 🎁 ได้แถมแล้ว':'pcs · 🎁 Free items:','ชิ้น · 🎁 ได้แถม':'pcs · 🎁 Free:','สรุปออเดอร์':'Review order','ลด':'Less','เพิ่ม':'More','ครบ ✓':'Done ✓',
+'ของแถมราคา':'Free item at','· เลือก':'· pick','ชิ้น':'pcs','สั่งต่อ':'Continue','แตะเลือกของแถม':'Tap to pick your free item','เมนู':'Menu','รายการที่สั่ง':'Your order',
+'กดเพิ่มอีก แล้วได้แถม:':'Add more to get free items:','→ แถม':'→ free','จัดเป็นเค้กแซลมอน':'Make it a salmon cake','ราคาตามชิ้นที่เลือก':'Price by pieces chosen','ยกเลิก':'Cancel',
+'กรุณาเลือกของแถมให้ครบ ก่อนส่งออเดอร์':'Please pick all free items before sending','สั่งเพิ่ม':'Add more','🎁 ของแถม':'🎁 Free items','รับอะไรเพิ่มไหม':'Anything else?','หมายเหตุ':'Note','ไม่บังคับ':'optional',
+'ค่าอาหาร':'Food','ยังไม่เลือก':'Not picked','ฟรี':'Free','รวมทั้งหมด':'Total','ส่งออเดอร์':'Send order','เลือกของแถมให้ครบก่อน':'Pick your free items first','ตรวจรายการเรียบร้อยแล้ว':'Order checked',
+'เช่น แยกกล่อง':'e.g. separate boxes','💳 โปรดชำระเงินที่เคาน์เตอร์':'💳 Please pay at the counter','โปรดชำระเงินที่เคาน์เตอร์':'Please pay at the counter','💳 ชำระที่เคาน์เตอร์ตอนรับอาหาร · เงินสด หรือสแกน QR โอน':'💳 Pay at the counter when you pick up · cash or QR transfer','💳 ชำระที่เคาน์เตอร์ตอนทานเสร็จ · เงินสด หรือสแกน QR โอน':'💳 Pay at the counter after your meal · cash or QR transfer',
+'ส่งออเดอร์เรียบร้อย ขอบคุณค่ะ':'Order sent. Thank you!','บันทึกออเดอร์แล้ว':'Order saved','ออเดอร์นี้ยังไม่ส่งถึงเครื่องแคชเชียร์ · กรุณาแสดงหน้านี้ให้พนักงาน':'This order has not reached the cashier yet · please show this screen to our staff',
+'ใบสั่งอาหาร':'Order slip','ทานที่ร้าน ':'Dine in','สแกนจ่ายพร้อมเพย์':'Scan to pay (PromptPay)','ตัวอย่าง':'Sample','ยอดขึ้นในแอปธนาคารอัตโนมัติ · แจ้งสลิปที่เคาน์เตอร์':'Amount fills in automatically · show the slip at the counter',
+'รายการ':'Item','ราคา':'Price','จำนวน':'Qty','รวม (บาท)':'Total (THB)','ยอดชำระ':'Amount due','** ขอบคุณที่ใช้บริการ **':'** Thank you **','รออาหารที่โต๊ะได้เลย':'Your food will be served at your table','แคปหน้าจอนี้ไว้ แล้วแสดงเลขคิวตอนรับอาหาร':'Take a screenshot and show your queue number at pick-up',
+'สั่งออเดอร์ใหม่':'New order','  - จัดเป็นเค้กแซลมอน':'  - Made into a salmon cake','- จัดเป็นเค้กแซลมอน':'- Made into a salmon cake','ชำระที่เคาน์เตอร์':'Pay at the counter','ตอนรับอาหาร':'at pick-up','ตอนทานเสร็จ':'after your meal','เงินสด หรือ สแกนโอน':'cash or QR transfer','· เงินสด หรือ สแกนโอน':'· cash or QR transfer','เงินสด บัตร หรือ สแกน QR':'cash, card or QR','· เงินสด บัตร หรือ สแกน QR':'· cash, card or QR',
+'ดู / แก้รายการ':'View / edit','ซ่อนรายการ':'Hide list','เปลี่ยน':'Change','ล้าง':'Clear','ของแถม':'Free item','ของแถมรายการสุดท้าย':'Last free item','เลือกของแถม':'Pick free item','สั่งเป็นเค้ก':'Order as cake','จัดเป็นเค้กแล้ว ✓':'Cake ✓','งดขายชั่วคราว':'Sold out',
+'ต่อจากเซ็ต':'continued','อีก':'Add','ชิ้น ได้แถมเพิ่ม 1 ชิ้น':'more pcs = 1 more free','เลือก':'Pick','กรุณาเลือก':'Please choose','ไปสรุปออเดอร์':'Go to review','ซูชิ':'Sushi','บาท':'THB','นาที':'min','ซูชิครบ 10 ชิ้น ได้ฟรี 1 ชิ้น':'10 sushi = 1 free',
+'เลือกความสุข เลือกซูชิ 🍣':'Choose happiness, choose sushi 🍣','สดทุกคำ อร่อยทุกชิ้น 🍣':'Fresh in every bite 🍣','ซูชิสดใหม่ ใส่ใจทุกคน 🍣':'Fresh sushi, made with care 🍣','ไม่ได้ติดหรู แค่ติดซูชิ 🍣':'Not fancy, just hooked on sushi 🍣','เรื่องรักพักก่อน กินซูชิก่อนแล้วกัน 🍣':'Love can wait, sushi first 🍣','วัตถุดิบดี ความอร่อยก็มา 🍣':'Good ingredients, great taste 🍣','อร่อยเต็มคำ คุ้มเต็มใจ 🍣':'Tasty bites, great value 🍣','ทุกชิ้นมีคุณภาพ ทุกคำมีความสุข 🍣':'Quality in every piece 🍣','ความฟินอยู่ตรงหน้า แค่คว้าตะเกียบ 🍣':'Joy is right here, grab your chopsticks 🍣','ทุกหน้าคือความอร่อย 🍣':'Every topping is delicious 🍣','จัดเต็มทุกหน้า ราคาโดนใจ 🍣':'Generous toppings, friendly prices 🍣','ถ้าใจเราผอม ซูชิกี่กล่องก็ไหว 🍣':'There is always room for sushi 🍣','ไม่ได้เจ้าชู้ แค่ชอบหลายหน้า 🍣':'Can\'t pick just one topping 🍣','ของอร่อยไม่ต้องรอเทศกาล 🍣':'No need to wait for a holiday 🍣','แวะมาชิม แล้วจะยิ้มกลับไป 🍣':'Come taste, leave smiling 🍣'};
+const RX_EN=[[/^ในตะกร้า (\d+)$/,'In cart: $1'],[/^เพิ่ม (.+) แล้ว$/,(m,n)=>'Added '+(nmEn(n)||n)],
+[/^เปิดบริการ (\d+)\.(\d+) น\. – (\d+)\.(\d+) น\.$/,'Open $1:$2 – $3:$4'],[/^เปิดบริการ (\d+)\.(\d+)–(\d+)\.(\d+) น\.$/,'Open $1:$2–$3:$4'],[/^⏰ ร้านปิดแล้ว · เปิดอีกครั้ง (\d+)\.(\d+) น\.$/,'⏰ Closed now · opens at $1:$2'],[/^ร้านปิดแล้ว · เปิดอีกครั้ง (\d+)\.(\d+) น\.$/,'Closed now · opens at $1:$2'],[/^⏰ ร้านปิดชั่วคราว ยังรับออเดอร์ไม่ได้$/,'⏰ Temporarily closed · not taking orders'],[/^ร้านปิดชั่วคราว ยังรับออเดอร์ไม่ได้$/,'Temporarily closed · not taking orders'],
+[/^หยิบซูชิแล้ว (\d+) ชิ้น ได้รับฟรี (\d+) ชิ้น$/,'Sushi picked: $1 · free: $2'],[/^เมื่อซื้อซูชิ 10 ชิ้น รับฟรี 1 ชิ้น$/,'Buy 10 sushi, get 1 free'],[/^ซื้ออีก (\d+) ชิ้น ฟรี 1 ชิ้น$/,'Buy $1 more, get 1 free'],[/^เลือกได้ฟรีอีก 1 ชิ้น$/,'Pick 1 more free'],[/^🎁 กดเลือกซูชิเพิ่มอีก 1 ชิ้น$/,'🎁 Add 1 more sushi'],[/^เข้าร่วมโปร ซื้อ (\d+) ฟรี (\d+)$/,'Promo: buy $1 get $2 free'],[/^เหลืออีก (\d+) ชิ้น แถม ฿(\d+) 1 ชิ้น$/,'$1 more pcs = 1 free ฿$2'],[/^ชิ้น ได้แถมเพิ่ม ฿(\d+) 1 ชิ้น$/,'more pcs = 1 more free ฿$1'],
+[/^🎉 ซูชิครบ (\d+) ชิ้น · 🎁 เลือกของแถม ฿(\d+)$/,'🎉 $1 sushi · 🎁 Pick free ฿$2'],
+[/^ของแถม ฿(\d+) ·$/,'Free ฿$1 ·'],[/^🎁 ของแถม ฿(\d+) · (.+)$/,(m,p,n)=>'🎁 Free ฿'+p+' · '+(nmEn(n)||n)],[/^ของแถม ฿(\d+) · (.+)$/,(m,p,n)=>'Free ฿'+p+' · '+(nmEn(n)||n)],
+[/^KAIWANBANSUSHI · สาขาแปดริ้ว$/,'KAIWANBANSUSHI · Padriew Branch'],[/^ไข่หวานบ้านซูชิ สาขาแปดริ้ว$/,'Kaiwan Ban Sushi · Padriew Branch'],[/^คิว (\S+) · (.+)$/,'Queue $1 · $2'],[/^โต๊ะ (\S+) · (.+)$/,'Table $1 · $2'],[/^ชำระที่เคาน์เตอร์ตอนรับอาหาร · เงินสด หรือ สแกนโอน$/,'Pay at the counter at pick-up · cash or QR transfer'],[/^ชำระที่เคาน์เตอร์ตอนรับอาหาร · เงินสด บัตร หรือ สแกน QR$/,'Pay at the counter at pick-up · cash, card or QR'],[/^ชำระที่เคาน์เตอร์ตอนทานเสร็จ · เงินสด บัตร หรือ สแกน QR$/,'Pay at the counter after your meal · cash, card or QR'],[/^ชำระที่เคาน์เตอร์ตอนทานเสร็จ · เงินสด หรือ สแกนโอน$/,'Pay at the counter after your meal · cash or QR transfer'],
+[/^เดโม v(.+)$/,'Demo v$1'],[/^อีก (\d+) แถม 1$/,'$1 more 🎁'],[/^(\d+) ชิ้นในตะกร้า$/,'$1 items in cart'],[/^(\d+) ชิ้น$/,'$1 items'],[/^(\d+) ชิ้น$/,'$1 pcs'],
+[/^ซูชิ (\d+) บาท$/,'Sushi ฿$1'],[/^ซูชิ ฿(\d+)$/,'Sushi ฿$1'],[/^ร่วมโปร ซื้อ 10 ฟรี 1 · (\d+) รายการ$/,'Buy 10 get 1 free · $1 items'],[/^ไม่ร่วมโปร · (\d+) รายการ$/,'Not in promo · $1 items'],
+[/^โต๊ะ (\d+) ว่าง$/,'Table $1 free'],[/^โต๊ะ (\d+) มีลูกค้า$/,'Table $1 taken'],[/^โต๊ะ (\S+)$/,'Table $1'],[/^คิวที่ (\S+)$/,'Queue $1'],[/^คิว (\S+)$/,'Queue $1'],
+[/^🎉 ฿(\d+) ครบ (\d+) ชิ้น$/,'🎉 ฿$1 × $2 reached'],[/^เลือกของแถมราคา ฿(\d+)$/,'Pick your free ฿$1 item'],[/^🎁 เลือกของแถม ฿(\d+)$/,'🎁 Pick free item ฿$1'],[/^เหลืออีก (\d+) ราคา \((.*)\)$/,'$1 more price left ($2)'],
+[/^฿(\d+) อีก$/,'฿$1 +'],[/^🎁 ของแถม ฿(\d+) ·$/,'🎁 Free ฿$1 ·'],[/^ซูชิรวมครบทุก 10 ชิ้น แถม 1 ชิ้น · ของแถม (\d+)\/(\d+)$/,'Every 10 sushi = 1 free · free items $1/$2'],
+[/^ทานที่ร้าน · โต๊ะ (\d+)$/,'Dine in · Table $1'],[/^ไม่พบเมนู “(.*)”$/,'No menu found “$1”'],[/^(\d+) ซอง (\d+) บาท$/,'$1 packs ฿$2'],[/^รอประมาณ (.+) นาที$/,'Wait about $1 min'],[/^วันที่: (.+)$/,'Date: $1'],[/^หมายเหตุ: (.*)$/,'Note: $1'],
+[/^ดูบัตรคิวล่าสุด \((.*)\)$/,'Last queue ticket ($1)'],[/^เลือกครบ (\d+) ชิ้นแล้ว$/,'All $1 free items picked'],[/^ซูชิครบ (\d+) ชิ้นแล้ว 🎉$/,'$1 sushi reached 🎉'],[/^เลือกของแถม (\d+) ชิ้น$/,'Pick $1 free item'],
+[/^โต๊ะ (\d+) มีลูกค้านั่งอยู่ · นั่งโต๊ะนี้ด้วยกันใช่ไหม\?$/,'Table $1 is taken · are you sitting together?'],[/^เลือกซูชิที่จะใส่ในเค้กได้เลย$/,'Now pick the sushi for your cake'],[/^เอาออกแล้ว · เลือกเมนู ฿(\d+) อีก (\d+) ชิ้น$/,'Removed · pick $2 more ฿$1 pcs']];
+const RX_NAME=[[/^(.+) ×(\d+)$/,(n,k)=>n+' ×'+k],[/^เพิ่ม (.+)$/,n=>'Add '+n],[/^เปลี่ยนเป็น (.+) แล้ว$/,n=>'Changed to '+n],[/^(.+) \((\d+) ซอง\)$/,(n,k)=>n+' ('+k+' packs)'],[/^(.+) ×(\d+) ฟรี$/,(n,k)=>n+' ×'+k+' free']];
+function tr(s){if(LANG!=='en'||!s||!/[฀-๿]/.test(s))return s;const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);const core=m[2];
+  let r=UI_EN[core]||nmEn(core);
+  if(!r)for(const[re,to]of RX_EN)if(re.test(core)){r=core.replace(re,to);break}
+  if(!r)for(const[re,fn]of RX_NAME){const x=core.match(re);if(x&&nmEn(x[1])){r=fn(nmEn(x[1]),x[2]);break}}
+  return r?m[1]+r+m[3]:s}
+function trDom(root){if(LANG!=='en'||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName)?2:1});const L=[];let n;while(n=w.nextNode())L.push(n);
+  L.forEach(n=>{const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});
+  root.querySelectorAll('[placeholder],[title],[aria-label],img[alt]').forEach(e=>['placeholder','title','aria-label','alt'].forEach(a=>{const v=e.getAttribute(a);if(v){const t=tr(v);if(t!==v)e.setAttribute(a,t)}}))}
+function langBtn(){const a=$('#app');const old=document.getElementById('langsw');if(old)old.remove();const host=S.screen==='start'?a:S.screen==='menu'?a.querySelector('.mhead'):null;if(!host)return;
+  const b=document.createElement('button');b.id='langsw';b.type='button';b.className='langsw'+(S.screen==='start'?' st':'');b.setAttribute('aria-label','Language / ภาษา');
+  b.innerHTML=`<span class="${LANG==='th'?'on':''}">TH</span><span class="${LANG==='en'?'on':''}">EN</span>`;b.onclick=e=>{e.stopPropagation();LANG=LANG==='th'?'en':'th';try{KWStore('localStorage').setItem('kw_lang',LANG)}catch(x){}document.documentElement.lang=LANG;render()};host.appendChild(b)}
+/* v11.11 โหลดรูปล่วงหน้า: หน้าที่เปิดอยู่ก่อน แล้วค่อยโหลดหน้าอื่นเงียบ ๆ (ทีละ 4 รูป) กดเปลี่ยนหน้าแล้วรูปขึ้นทันที */
+function preloadPhotos(){if(window.__pl)return;window.__pl=1;const first=MENU.filter(m=>m.cat===S.tab),rest=MENU.filter(m=>m.cat!==S.tab).sort((a,b)=>(a.sushi?0:1)-(b.sushi?0:1));const urls=[...new Set(first.concat(rest).map(m=>{try{return PHOTO(m)}catch(e){return ''}}).filter(Boolean))];window.__plImgs=[];let i=0;const next=()=>{if(i>=urls.length)return;const im=new Image();im.decoding='async';im.onload=im.onerror=()=>setTimeout(next,0);im.src=urls[i++];window.__plImgs.push(im)};for(let k=0;k<4;k++)next()}
+function render(){  const a=$('#app');
+  {const now=pcCount(),pr=window._pcPrev;if(!pr)S.gpop=null;if(pr&&S.screen==='menu'&&PROMO.mode==='price')for(const p of Object.keys(now)){const b=Math.floor((pr[p]||0)/PROMO.buy),n=Math.floor(now[p]/PROMO.buy);if(n>b){S.gpop=+p;break}}{const tn=Object.values(now).reduce((a,b)=>a+b,0),tp=pr?Object.values(pr).reduce((a,b)=>a+b,0):null;if(tp!=null&&S.screen==='menu'&&PROMO.mode==='set'&&Math.floor(tn/PROMO.buy)>Math.floor(tp/PROMO.buy)){S.gpick=true;S.gmid=true}}window._pcPrev=now}
+  if(S.screen==='start')a.innerHTML=vStart();
+  else if(S.screen==='menu')a.innerHTML=vMenu();
+  else if(S.screen==='review')a.innerHTML=vReview();
+  else if(S.screen==='done')a.innerHTML=vDone();
+  else if(S.screen==='pay')a.innerHTML=vPay();
+  else if(S.screen==='table')a.innerHTML=vTable();
+  if(S.myqSheet&&(S.screen==='menu'||S.screen==='start'))a.innerHTML+=vMyQ();
+  if(S.pop!=null&&S.screen==='menu')a.innerHTML+=vPop();  if(S.gpick&&S.screen==='menu')a.innerHTML+=vGift();
+  else if(S.gpop!=null&&S.screen==='menu')a.innerHTML+=vGiftP(S.gpop);
+  if(S.om&&S.screen==='menu')a.innerHTML+=vOneMore();
+  langBtn();trDom(a);document.documentElement.lang=LANG;
+  /* v12.45 โหลดรูปล่วงหน้าหลังหน้าแรกขึ้นแล้ว ไม่แย่งเน็ต */if(!window.__pl){const go=()=>('requestIdleCallback' in window?requestIdleCallback(preloadPhotos,{timeout:2000}):setTimeout(preloadPhotos,300));setTimeout(go,S.screen!=='start'?200:1200)}
+  save();
+}
+const modeTxt=m=>m==='dine'?('ทานที่ร้าน'+(S.table?' · โต๊ะ '+S.table:(S.cname||'').trim()?' · '+S.cname.trim():'')):'กลับบ้าน';
+const mHead=()=>`<div class="mhead"><img class="mlogo" src="kaiwan-img/logo.jpg" alt=""><div class="mtx"><div class="mbrush"><span>${SHOP.th}</span></div><div class="msub">${SHOP.en} · ${SHOP.branchTh}<br>เปิดบริการ ${hdot(HOURS.open)}–${hdot(HOURS.close)} น.</div></div></div>`;
+/* โต๊ะไม่ว่าง = มีออเดอร์ทานที่ร้านที่ยังไม่ชำระ · ชำระแล้วกลับเป็นว่างเอง
+   ตอนนี้ (เดโม) อ่านจากแอปแคชเชียร์ที่เปิดในเบราว์เซอร์เดียวกัน · ต่อ Google Sheet แล้วจะอ่านจากชีต */
+let BUSY_SHEET=null;
+function busyTables(){
+  if(Array.isArray(BUSY_SHEET))return BUSY_SHEET;
+  try{const d=JSON.parse(KWStore("localStorage").getItem('kw_pos_v1')||'{}');return [...new Set((d.orders||[]).filter(o=>!o.closed&&!o.paid&&o.mode==='dine'&&o.table).map(o=>+o.table))]}catch(e){return []}
+}
+loadPromo();/* v11.21 เช็กเวลาเปิดทุกนาที */let _wasOpen=shopOpen();setInterval(()=>{loadPromo();const o=shopOpen();if(o!==_wasOpen){_wasOpen=o;if(S.screen==='start'||S.screen==='review')render()}},30000);addEventListener('storage',e=>{if(e.key==='kw_pos_v1')loadPromo();if(e.key==='kw_pos_v1'&&(S.screen==='table'||S.showT))render()});
+setInterval(()=>{if(S.screen==='table'||S.showT)render()},15000);function vTable(){
+  return `${mHead()}<div class="rtop"><div class="narrow"><button class="back" data-act="toStart">${IC.back}กลับ</button><h2>เลือกเลขโต๊ะ</h2><span style="width:60px"></span></div></div>
+  <div class="tpage"><div class="box">
+    <h3>นั่งโต๊ะไหน</h3><div class="muted" style="margin:-4px 0 16px">ดูเลขโต๊ะได้ที่ป้ายบนโต๊ะ</div>
+    <div class="tgrid">${Array.from({length:TABLES},(_,i)=>{const b=busyTables().includes(i+1);return `<button class="tbtn ${b?'busy':'free'}${S.table===i+1?' on':''}" data-act="pickTable" data-v="${i+1}" aria-label="โต๊ะ ${i+1} ${b?'มีลูกค้า':'ว่าง'}">${i+1}<small>${b?'มีลูกค้า':'ว่าง'}</small></button>`}).join('')}</div>
+    <div class="tleg"><span><i class="dot g"></i>ว่าง</span><span><i class="dot r"></i>มีลูกค้า</span></div>
+  </div></div>`;
+}
+/* รูปจากเว็บแบรนด์ (เฉพาะเมนูที่ตรงกันจริง) = .png พื้นใส · ที่เหลือใช้รูปเดิม .jpg */
+const WEBPIC=new Set(['p15_14','p10_2','p25_19','p25_14','p25_16','p35_3','p35_6','p35_8','sp_0','sp_1','sp_3','sp_9','sp_10','p15_1','p15_3','p15_4','p10_1','p10_4','p10_6','p10_7','p10_13','p15_0','p15_2','p15_5','p15_6','p15_7','p15_8','p15_9','p15_10','p15_11','p15_13','p15_15','p15_16','p15_22','p15_23','p15_24','p15_26','p25_0','p25_2','p25_3','p25_4','p25_9','p25_12','p25_15','p25_17','p25_18','p25_21','p25_22','p25_23']);
+/* รูป: มีรูปแบรนด์อยู่แล้วใช้ของเดิม · ที่เหลือใช้รูปจาก FoodStory · ไม่มีทั้งคู่ใช้รูปเดิมของร้าน (ถ้ามี) */
+/* รูปตัดพื้นจาก FoodStory (พื้นใส วางบนเหลือง) · รูปที่ตัดไม่ดี/ไม่แน่ใจ = เว้นว่าง */
+const FSCUT=new Set([1,2,3,4,5,6,7,8,9,10,14,15,16,18,19,20,22,23,28,29,41,42,44,46,52,53,57,62,64,65,67,68,71,72,73,75,78,80,81,83,86,91,92,95,97,98,99,100,101,102,103,104,105,106,107,109,110,111,112,113,116,117,118,120,121,122,123,125,127,128,130]);
+const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+/* ทดลอง: ใช้รูปถ่ายจากร้าน (FoodStory) เต็มการ์ด · รูปที่มีแถบชื่อทับ/ตู้แช่ ไม่ใช้ */
+const PHOTO_SKIP=new Set([1,17]); /* 21,26,27,30,61 ตัดแถบชื่อสีเหลืองออกแล้ว */
+/* v9.7 รูปที่ร้านอัปโหลดในแอปแคชเชียร์ (kw_pimg) ใช้ก่อนรูปชุดเดิม */let PIMG={};try{PIMG=JSON.parse(KWStore('localStorage').getItem('kw_pimg')||'{}')}catch(e){PIMG={}}
+const PHOTO=m=>PIMG[m.id]||(m.fs&&!PHOTO_SKIP.has(m.fs)?'kaiwan-img/photo_s/'+m.fs+'.jpg?v=1':'');
+const IMG=m=>PHOTO(m)||(WEBPIC.has(m.id)?'kaiwan-img/'+m.id+'.png':BLANK);
+
+const pic=m=>IMG(m)===BLANK?`<div class="pic nophoto"><img class="nplogo" src="kaiwan-img/logo.jpg" alt=""></div>`:`<div class="pic ${PHOTO(m)?'photo':'cut'}"><img src="${IMG(m)}" alt="${esc(m.name)}" width="400" height="400" decoding="async" onerror="this.parentNode.classList.add('nophoto');this.remove()"></div>`;
+const stepper=(kind,id,q)=>`<div class="step"><button aria-label="ลด" data-act="${kind==='qty'?'dec':kind==='free'?'fdec':'sdec'}" data-id="${id||''}">${IC.minus}</button><span>${q}</span><button aria-label="เพิ่ม" data-act="${kind==='qty'?'inc':kind==='free'?'finc':'sinc'}" data-id="${id||''}">${IC.plus}</button></div>`;
+
+/* คำคมประจำวัน · เปลี่ยนเองทุกวัน (วนตามวันในปี) */
+const QUOTES=[
+ 'เลือกความสุข เลือกซูชิ',
+ 'สดทุกคำ อร่อยทุกชิ้น',
+ 'ซูชิสดใหม่ ใส่ใจทุกคน',
+ 'ไม่ได้ติดหรู แค่ติดซูชิ',
+ 'เรื่องรักพักก่อน กินซูชิก่อนแล้วกัน',
+ 'วัตถุดิบดี ความอร่อยก็มา',
+ 'อร่อยเต็มคำ คุ้มเต็มใจ',
+ 'ทุกชิ้นมีคุณภาพ ทุกคำมีความสุข',
+ 'ความฟินอยู่ตรงหน้า แค่คว้าตะเกียบ',
+ 'ทุกหน้าคือความอร่อย',
+ 'จัดเต็มทุกหน้า ราคาโดนใจ',
+ 'ถ้าใจเราผอม ซูชิกี่กล่องก็ไหว',
+ 'ไม่ได้เจ้าชู้ แค่ชอบหลายหน้า',
+ 'ของอร่อยไม่ต้องรอเทศกาล',
+ 'แวะมาชิม แล้วจะยิ้มกลับไป',
+];
+/* แต่ละโทรศัพท์เริ่มคำแบบสุ่ม แล้ววนไปชิ้นถัดไปทุกครั้งที่เปิดแอป/สั่งใหม่ */
+let QI=(()=>{const k='kw_quote';let i=parseInt(KWStore("localStorage").getItem(k),10);i=isNaN(i)?Math.floor(Math.random()*QUOTES.length):(i+1)%QUOTES.length;KWStore("localStorage").setItem(k,i);return i})();
+const quoteToday=()=>QUOTES[QI%QUOTES.length]+' 🍣';
+const nextQuote=()=>{QI=(QI+1)%QUOTES.length;KWStore("localStorage").setItem('kw_quote',QI)};
+/* v10.2 ส่งออเดอร์เข้าแคชเชียร์ */
+const SYNC={gas:'https://script.google.com/macros/s/AKfycbzYkGwulG0hMeomObBS7uhJRLC3CxoPAKyQDiKKVD97Vkr2HkbdskGMz6W35eHQBNX-/exec'}; // ใส่ URL เว็บแอป Apps Script (ลงท้าย /exec) หลังร้านติดตั้งแล้ว
+/* v12.37 เปิดในหน้าแคชเชียร์ (ปุ่ม ลองสั่งแบบลูกค้า) บน claude.ai: เรียกหน้าแม่ตรงๆ ไม่ได้ → ส่งด้วย postMessage แล้วรอเลขคิวกลับ */
+const IN_POS=new URLSearchParams(location.search).get('pos')==='1';
+function toPOSmsg(o){if(!IN_POS||window.parent===window)return Promise.resolve(false);return new Promise(res=>{const rid='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(tm);removeEventListener('message',h);res(v)};const tm=setTimeout(()=>fin(false),4000);function h(e){const d=e.data;if(e.source!==window.parent||!d||d.kw!=='orderAck'||d.rid!==rid)return;if(d.no!=null)o.no=d.no;fin(!!d.ok)}addEventListener('message',h);try{window.parent.postMessage({kw:'order',rid,o:JSON.parse(JSON.stringify(o))},'*')}catch(e){fin(false)}})}
+function toPOS(o){ // แอปแคชเชียร์เปิดในเบราว์เซอร์เดียวกัน → ใส่ออเดอร์ตรง แคชเชียร์เด้งทันที
+  /* v11.16 เปิดอยู่ในหน้าแคชเชียร์ (ปุ่ม ลองสั่งแบบลูกค้า) → ส่งเข้าแคชเชียร์ตรง */try{if(window.parent!==window&&typeof parent.KW_RECEIVE==='function'){const no=parent.KW_RECEIVE(JSON.parse(JSON.stringify(o)));if(no!=null)o.no=no;return true}}catch(e){}
+  try{const st=KWStore('localStorage');const raw=st.getItem('kw_pos_v1');if(!raw)return false;const D=JSON.parse(raw);D.orders=D.orders||[];D.q=D.q||{};
+    /* v12.38 ทานที่ร้าน(ไม่มีโต๊ะ) ก็ได้เลขคิว ต่อจากกลับบ้าน · สั่งเพิ่ม = คิวเดิม */if(o.mode==='dine'&&!o.table&&o.addTo){o.no=o.addTo}else if(o.mode==='take'||!o.table){const t=new Date(o.at),k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');D.q[k]=(D.q[k]||0)+1;o.no=D.q[k]}
+    D.orders.push(o);st.setItem('kw_pos_v1',JSON.stringify(D));return true}catch(e){return false}}
+async function toGAS(o){ // มือถือลูกค้า → Google Sheet → แคชเชียร์ดึงทุก 8 วินาที
+  try{const r=await fetch(SYNC.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'order',order:o})});const j=await r.json();if(j&&j.ok){if(j.no)o.no=j.no;return true}}catch(e){}return false}
+/* ===== v12.0 LINE ===== */
+async function initLine(){
+  const qs=new URLSearchParams(location.search);
+  if(qs.get('line')==='demo'){Object.assign(LINE,{on:true,demo:true,id:'U-demo',name:'ลูกค้าทดลอง',pic:''});render();return}
+  if(!LCFG.liff)return;
+  try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    await liff.init({liffId:LCFG.liff});
+    if(!liff.isLoggedIn()){if(liff.isInClient())liff.login();return}
+    const p=await liff.getProfile();Object.assign(LINE,{on:true,demo:false,id:p.userId,name:p.displayName||'',pic:p.pictureUrl||''});render()}catch(e){console.warn('LIFF',e)}}
+const inLine=()=>LINE.on&&!LINE.demo&&window.liff&&liff.isInClient&&liff.isInClient();
+function lineMsg(o){return `🍣 สั่งอาหาร · ${SHOP.th}\nคิว ${o.q}${o.pickup?` · ${o.pickup.asap?'มารับได้ประมาณ':'นัดรับ'} ${hdot(o.pickup.t)} น.`:''}\n`+o.items.map(i=>`- ${i.n} ×${i.q}`).join('\n')+(o.free.length?'\n'+o.free.map(i=>`- แถม ${i.n} ×${i.q}`).join('\n'):'')+ADDONS.filter(a=>o.addon[a.id]).map(a=>`\n- ${a.name} ×${o.addon[a.id]}`).join('')+(o.fdisc?((o.fitems&&o.fitems.length)?o.fitems.map(i=>`\n- 🎁 ฟรี ${i.n} ×${i.q} (−${baht(i.p*i.q)})`).join(''):`\n- ฟรีซูชิ ${(o.fps||[]).length} ชิ้น −${baht(o.fdisc)}`):'')+`\nรวม ${baht(o.total)} · ${o.payReq==='pp'?'โอนแล้ว (แนบสลิป)':'จ่ายตอนมารับ'}`}
+/* ประวัติการสั่ง (สั่งเหมือนเดิม) · เก็บแยกตามบัญชี LINE */
+const HK='kw_hist_v1';
+const custKey=()=>LINE.on?LINE.id:'dev';
+function histAll(){try{return JSON.parse(KWStore('localStorage').getItem(HK)||'{}')}catch(e){return{}}}
+/* v12.2 "สั่งเหมือนเดิม" ใช้เฉพาะลูกค้าที่เข้าผ่าน LINE OA · ไม่ได้เข้าจากไลน์ ไม่ขึ้นและไม่บันทึก */
+function histOf(){if(!LINE.on)return [];return (histAll()[custKey()]||[]).filter(h=>Object.keys(h.cart||{}).some(id=>BY[id]&&!BY[id].off))}
+function histAdd(h){if(!LINE.on)return;try{const a=histAll(),k=custKey(),L=a[k]||[];const old=L.find(x=>x.sig===h.sig);h.n=(old?old.n||1:0)+1;a[k]=[h,...L.filter(x=>x.sig!==h.sig)].slice(0,3);KWStore('localStorage').setItem(HK,JSON.stringify(a))}catch(e){}}
+const histTxt=h=>Object.entries(h.cart).filter(([id])=>BY[id]).map(([id,q])=>BY[id].name+' ×'+q).join(', ');
+const dShort=t=>new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+/* เวลารับ */
+const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+function slots(){const o=[],c=hmm(HOURS.close),cl=c>hmm(HOURS.open)?c:24*60;for(let s=Math.ceil((nowMin()+LCFG.prep)/15)*15;s<=cl&&o.length<48;s+=15)o.push(s);return o}
+function boxBox(c){S.box=S.box||{};const on=Object.values(S.box).some(x=>x>0);
+  return `<div class="box cmp bxbox"><h3>📦 บางส่วนใส่กล่องกลับบ้าน <span class="cnt">ไม่บังคับ</span></h3><div class="bxh">เช่น ทานที่ร้าน 5 ชิ้น ใส่กล่อง 6 ชิ้น · เลือกจำนวนที่จะใส่กล่อง</div>
+   ${on||S.bxOpen?c.items.map(({m,q})=>`<div class="row"><div class="n"><b>${esc(m.name)}</b><small>สั่ง ${q} · ใส่กล่อง ${Math.min(S.box[m.id]||0,q)}</small></div><div class="step"><button aria-label="ลด" data-act="bxdec" data-id="${m.id}">${IC.minus}</button><span>${Math.min(S.box[m.id]||0,q)}</span><button aria-label="เพิ่ม" data-act="bxinc" data-id="${m.id}">${IC.plus}</button></div></div>`).join(''):`<button class="addmore" data-act="bxopen">${IC.plus}เลือกรายการที่ใส่กล่อง</button>`}</div>`}
+function pickBox(){const sl=slots().map(hhmm);if(S.pick&&S.pick!=='asap'&&!sl.includes(S.pick))S.pick='asap';const asap=!S.pick||S.pick==='asap';
+  return `<div class="box cmp pick"><h3>มารับตอนไหน</h3><div class="pkr"><button class="pk${asap?' on':''}" data-act="pick" data-v="asap"><b>เร็วที่สุด</b><small>อีกประมาณ ${LCFG.prep} นาที · ${hdot(hhmm(nowMin()+LCFG.prep))} น.</small></button>
+   <label class="pk${asap?'':' on'}"><b>เลือกเวลา</b><select id="pksel"><option value="">${sl.length?'เลือกเวลา…':'วันนี้ไม่มีเวลาว่าง'}</option>${sl.map(t=>`<option value="${t}"${S.pick===t?' selected':''}>${hdot(t)} น.</option>`).join('')}</select></label></div></div>`}
+function payBox(){const t=S.pay==='pp';
+  return `<div class="box cmp pick"><h3>ชำระเงิน</h3><div class="pkr"><button class="pk${t?'':' on'}" data-act="pay" data-v="later"><b>จ่ายตอนมารับ</b><small>เงินสด · บัตร · สแกน QR</small></button><button class="pk${t?' on':''}" data-act="pay" data-v="pp"><b>โอนพร้อมเพย์เลย</b><small>แนบสลิป มาถึงรับของได้ทันที</small></button></div></div>`}
+function vPay(){const c=calc();if(!c.pieces){S.screen='menu';return vMenu()}const ok=S.slip&&shopOpen();
+  return `<div class="rtop"><div class="narrow"><button class="back" data-act="toReviewB">${IC.back}กลับ</button><h2>ชำระเงิน</h2><span class="chip">${modeTxt(S.mode)}</span></div></div>
+  <div class="narrow"><div class="box paybox">${ppQR(c.total,null,'สแกนด้วยแอปธนาคาร · ยอดขึ้นให้อัตโนมัติ')}
+   <ol class="psteps"><li>แคปหน้าจอ QR หรือสแกนด้วยแอปธนาคาร</li><li>โอนยอด <b>${baht(c.total)}</b></li><li>แนบสลิปด้านล่าง แล้วกดส่งออเดอร์</li></ol>
+   <label class="slipb${S.slip?' has':''}">${S.slip?`<img src="${S.slip}" alt="สลิป"><span>✓ แนบสลิปแล้ว · กดเพื่อเปลี่ยนรูป</span>`:`<span class="si">🧾</span><span>แนบสลิปโอนเงิน</span>`}<input type="file" id="slipf" accept="image/*" hidden></label>
+   <button class="linkb" data-act="pay2later">เปลี่ยนเป็นจ่ายตอนมารับ</button></div></div>
+  <div class="spacer" style="height:100px"></div>
+  <div class="bar"><div class="in"><button class="go solo${shopOpen()?'':' shut'}" data-act="send" ${ok?'':'disabled'}><span class="sum">${shopOpen()?'ส่งออเดอร์':'ร้านปิดอยู่'}<small>${!shopOpen()?closedMsg():S.slip?'แนบสลิปแล้ว':'แนบสลิปก่อนส่ง'}</small></span><span class="cta num">${baht(c.total)}</span></button></div></div>`}
+function slipLoad(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.slip=cv.toDataURL('image/jpeg',0.72);render()};im.onerror=()=>toast('เปิดรูปนี้ไม่ได้ ลองรูปอื่น');im.src=r.result};r.readAsDataURL(f)}
+function lineHi(){if(!LINE.on)return '';return `<div class="lhi">${LINE.pic?`<img src="${esc(LINE.pic)}" alt="">`:'<span class="lav">👤</span>'}<div><small>สวัสดีค่ะ</small><b>คุณ${esc(LINE.name)}</b></div><span class="lbd">LINE</span></div>`}
+function repBox(){const H=histOf();if(!H.length)return '';
+  return `<div class="rep"><h3>🔁 สั่งเหมือนเดิม <small>กดครั้งเดียว ของเข้าตะกร้าครบ</small></h3>${H.map((h,i)=>`<button class="rpi" data-act="repeat" data-v="${i}"><span class="rpt"><b>${esc(histTxt(h))}</b><small>${h.n>1?`สั่งแล้ว ${h.n} ครั้ง · `:''}ล่าสุด ${dShort(h.at)} · ${baht(h.total)}</small></span><span class="rpg">สั่งเลย</span></button>`).join('')}</div>`}
+function vStart(){  return `<div class="start">
+    <div class="hero hb">
+      <img class="hlogo" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">
+      <div class="brush"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C40 6 120 10 170 8 C220 6 270 4 296 14 C288 22 298 30 292 38 C296 46 286 54 270 56 C200 60 120 58 60 60 C30 61 10 56 4 48 C12 42 2 34 8 28 Z" fill="#141414"/><path d="M250 6 L299 2 L280 12 Z M2 52 L-2 62 L30 58 Z" fill="#141414"/></svg><span>${SHOP.th}</span></div>
+      <div class="hen">${SHOP.en}</div>
+      <p class="hbr">${SHOP.branchTh}</p>
+      <div class="hours">เปิดบริการ ${hdot(HOURS.open)} น. – ${hdot(HOURS.close)} น.</div>${shopOpen()?'':`<div class="shutbn">⏰ ${closedMsg()}<small>ดูเมนูได้ แต่ส่งออเดอร์ไม่ได้</small></div>`}
+    </div>
+    <div class="sheet"><div class="inner">
+      ${lineHi()}${myQStart()}${repBox()}<h2>เลือกรูปแบบการสั่ง</h2>
+      <div class="modes">
+        <button class="mode" data-act="mode" data-v="take"><span class="ic">${IC.bag}</span><span class="tx"><b>กลับบ้าน</b><small>สั่งแล้วรอรับที่หน้าร้าน</small></span><span class="arr">${IC.arr}</span></button>
+        ${TABLES_ON||DINE_NAME?`<button class="mode" data-act="mode" data-v="dine"><span class="ic">${IC.dine}</span><span class="tx"><b>ทานที่ร้าน</b><small>${TABLES_ON?'พนักงานเสิร์ฟให้ที่โต๊ะ':'สั่งไว้ก่อน · ใส่ชื่อ รอเรียก'}</small></span><span class="arr">${IC.arr}</span></button>`:''}
+        ${S.showT?`<div class="stg"><div class="sth">นั่งโต๊ะไหน <span>ดูเลขที่ป้ายบนโต๊ะ</span></div><div class="tgrid">${Array.from({length:TABLES},(_,i)=>{const b=busyTables().includes(i+1);return `<button class="tbtn ${b?'busy':'free'}" data-act="pickTable" data-v="${i+1}">${i+1}<small>${b?'มีลูกค้า':'ว่าง'}</small></button>`}).join('')}</div><div class="tleg"><span><i class="dot g"></i>ว่าง</span><span><i class="dot r"></i>มีลูกค้า</span></div></div>`:''}
+      </div>
+      <div class="promo"><div class="tag">ซูชิ ซื้อ 10 ชิ้น ฟรี 1</div></div>
+      <div class="enjoy">${quoteToday()}</div>
+
+      <div class="ver">เดโม v${VER}</div>
+    </div></div>
+  </div>`;
+}
+
+function vMenu(){
+  const c=calc();const q=(S.q||'').trim();
+  // ไม่ค้นหา = แสดงเฉพาะหมวดราคาที่เลือก (หน้าละหมวด) · ค้นหา = แสดงทุกหมวดที่ตรง
+  const list=(q?MENU.filter(m=>m.name.includes(q)||(NM_EN[m.id]||'').toLowerCase().includes(q.toLowerCase())):MENU.filter(m=>m.cat===S.tab)).sort((a,b)=>a.off-b.off);
+  const secs=CATS.map(cat=>{
+    const ms=list.filter(m=>m.cat===cat.k);if(!ms.length)return '';
+    return `<section id="sec_${cat.k}" class="c-${cat.cls}">
+      <div class="sech"><h3>${cat.title}</h3><small>${cat.sub} · ${ms.length} รายการ</small></div>
+      <div class="grid">${ms.map(card).join('')}</div></section>`}).join('');
+  return `${mHead()}
+    <div class="top"><div class="wrap">
+      <div class="row1">${lockup()}<button class="chip" data-act="toStart">${S.mode==='dine'?IC.dine:IC.bag}${modeTxt(S.mode)}</button></div>
+      <label class="search">${IC.search}<input id="q" placeholder="ค้นหาเมนู" value="${esc(S.q||'')}"></label>${S.more&&S.mode==='dine'&&curMyQ()?`<div class="myqbar"><span>➕ สั่งเพิ่ม · คิว <b>${esc(S.more.q)}</b> · สั่งไปแล้ว ${curMyQ().rounds.length} รอบ</span><button data-act="myqSheet">📋 ดูที่สั่ง</button></div>`:''}      <div class="tabs">${CATS.map(cat=>`<button class="tab c-${cat.cls}${!q&&S.tab===cat.k?' on':''}" data-act="tab" data-v="${cat.k}">${cat.label}${(()=>{const p={p10:10,p15:15,p25:25,p35:35,p40:40}[cat.k];/* v12.28 ทุกแท็บขึ้น +จำนวนที่หยิบในแท็บนั้น */const n=Object.entries(S.cart).reduce((s,[id,q])=>s+(BY[id]&&BY[id].cat===cat.k?q:0),0);const r=n%PROMO.buy;return n?`<i class="tbadge">+${n}</i>${PROMO.mode!=='price'?'':`<small class="tcnt">${r?`<em>อีก ${PROMO.buy-r} แถม 1</em>`:`<em class="ok">ครบ ✓</em>`}</small>`}`:''})()}</button>`).join('')}</div>
+    </div></div>
+    <div class="wrap">${secs||`<div class="empty">ไม่พบเมนู “${esc(q)}”</div>`}</div>
+    <div class="spacer"></div>
+    ${c.pieces?`<div class="bar"><div class="in">
+      <div class="pbox">${PROMO.mode==='cheap'?`<div class="txt"><div class="cdn">หยิบซูชิแล้ว <b class="gnr">${c.prevN+c.sushi}</b> ชิ้น ได้รับฟรี <b class="gnr">${c.fN}</b> ชิ้น</div>เมื่อซื้อซูชิ ${PROMO.buy} ชิ้น รับฟรี 1 ชิ้น</div>`:(()=>{const g=gHint();const tp={p10:10,p15:15,p25:25,p35:35,p40:40}[S.tab];const tn=tp?Object.entries(S.cart).reduce((s,[id,q])=>s+(BY[id]&&BY[id].sushi&&BY[id].price===tp?q:0),0):0;const tr=PROMO.buy-(tn%PROMO.buy);const cd=tp?`<div class="cdn">${tn&&tr===PROMO.buy?`${baht(tp)} ครบ ${tn} ชิ้น 🎁 ได้แถม ${baht(tp)}`:`${baht(tp)} · เหลือ <b class="gnr">${tr}</b> ชิ้น แถม ${baht(tp)} 1 ชิ้น`}</div>`:'';if(g&&PROMO.mode==='set'){const base=(S.seq||[]).filter(id=>BY[id]&&BY[id].sushi&&BY[id].price!=null&&S.cart[id]).map(id=>BY[id].price);const part=base.slice(base.length-base.length%PROMO.buy);let x=part.length?Math.min(...part,tp||Infinity):(tp||null);if(tp){const nf=frOf(base.concat(Array(g.need).fill(tp)));g.now.forEach(p=>{const i=nf.indexOf(p);if(i>=0)nf.splice(i,1)});if(nf.length)x=Math.max(...nf)}const nw=g.now.length&&g.need===PROMO.buy;return `<div class="txt"><div class="cdn">${LANG==='en'?`${nw?'New set · ':''}<b class="gnr">${g.need}</b> more pcs = 1 free${x?' '+baht(x):''}`:`${nw?'ชุดใหม่ · ':''}เหลืออีก <b class="gnr">${g.need}</b> ชิ้น แถม${x?' '+baht(x):''} 1 ชิ้น`}</div>${swapTipHTML()}หยิบแล้ว <b>${g.n}</b> ชิ้น${g.now.length?` · 🎁 ได้แถมแล้ว <b>${g.now.length} ชิ้น</b> (${frTxt(g.now)})`:''}</div>`}return g?`<div class="txt">หยิบแล้ว <b>${g.n}</b> ชิ้น${g.now.length?` · 🎁 ได้แถมแล้ว <b>${g.now.length} ชิ้น</b> (${frTxt(g.now)})`:''}</div>`:`<div class="txt">${(()=>{const tp={p10:10,p15:15,p25:25,p35:35,p40:40}[S.tab];return tp?`<div class="cdn">${baht(tp)} · เหลือ <b class="gnr">10</b> ชิ้น แถม ${baht(tp)} 1 ชิ้น</div>`:'ซูชิครบ 10 ชิ้น ได้ฟรี 1 ชิ้น'})()}</div>`})()}
+        <div class="pmeter"><i style="width:${PROMO.mode==='cheap'?((c.prevN+c.sushi)%BLK())/BLK()*100:(c.sushi%PROMO.buy)/PROMO.buy*100}%"></i></div></div>
+      <button class="go" data-act="toReview"><span class="sum num">${baht(c.sub)}<small>${c.pieces} ชิ้นในตะกร้า</small></span><span class="cta">สรุปออเดอร์</span></button>
+    </div></div>`:''}`;
+}
+/* ทดลอง: คิดล่วงหน้าว่าเติมราคาไหน ได้ของแถมอะไร */
+function frOf(arr){if(PROMO.mode==='set'){const fr=[];for(let i=0;i+PROMO.buy<=arr.length;i+=PROMO.buy)fr.push(Math.min(...arr.slice(i,i+PROMO.buy)));return fr}const cnt={};arr.forEach(p=>cnt[p]=(cnt[p]||0)+1);const fr=[];let pool=[];Object.keys(cnt).map(Number).sort((a,b)=>b-a).forEach(p=>{const k=Math.floor(cnt[p]/PROMO.buy);for(let i=0;i<k;i++)fr.push(p);for(let i=0;i<cnt[p]%PROMO.buy;i++)pool.push(p)});if(pool.length>=PROMO.buy){const m=Math.min(...pool);for(let i=0;i<Math.floor(pool.length/PROMO.buy);i++)fr.push(m)}return fr.sort((a,b)=>b-a)}
+/* v11.9 จัดเซ็ต: ถ้าเซ็ตไหนมีชิ้นถูกสุดแค่ 1 ชิ้น แนะนำให้เปลี่ยนเป็นราคาถัดไป จะได้ของแถมราคาสูงขึ้น */
+function swapTip(){if(PROMO.mode==='cheap'){/* v12.2 ไม่บอกลูกค้าว่าฟรีชิ้นถูกสุด จึงไม่แนะนำให้เปลี่ยน */return null;const c=calc();if(!c.fN)return null;const pmin=Math.min(...c.fps),inFree=c.fps.filter(p=>p===pmin).length;const k=Object.entries(S.cart).reduce((s,[id,q])=>s+(BY[id]&&BY[id].sushi&&BY[id].price===pmin?q:0),0);const hi=Object.keys(S.cart).map(id=>BY[id]).filter(m=>m&&m.sushi&&m.price>pmin).map(m=>m.price);if(!k||k>inFree||!hi.length)return null;return {pmin,k,p2:Math.min(...hi)}}if(PROMO.mode!=='set')return null;const c=calc();const n=(S.seq||[]).filter(id=>BY[id]&&BY[id].sushi&&BY[id].price!=null&&S.cart[id]).length;if(!c.sets||!c.sets.length||n%PROMO.buy)return null;const sets=c.sets.slice(-1);for(const s of sets){const ps=s.ids.map(id=>BY[id].price);const pmin=Math.min(...ps);const k=ps.filter(p=>p===pmin).length;const hi=ps.filter(p=>p>pmin);if(hi.length&&k===1){const p2=Math.min(...hi);return {pmin,k,p2}}}return null}
+function swapTipHTML(){const w=swapTip();if(!w)return '';return `<div class="swtip">💡 ${LANG==='en'?`<span>Swap ${baht(w.pmin)} for ${baht(w.p2)}, free <b>${baht(w.p2)}</b></span>`:`<span>${baht(w.pmin)} → ${baht(w.p2)} ${PROMO.mode==='cheap'?'จ่ายเท่าเดิม ได้ฟรี':'ได้แถม'} <b>${baht(w.p2)}</b></span>`}<button class="swgo" data-act="swapGo">${LANG==='en'?'Swap':'เปลี่ยน'}</button></div>`}function gHint(){const base=(S.seq||[]).filter(id=>BY[id]&&BY[id].sushi&&BY[id].price!=null&&S.cart[id]).map(id=>BY[id].price);
+  if(!base.length)return null;const need=PROMO.buy-(base.length%PROMO.buy);const now=frOf(base);const sum=a=>a.reduce((x,y)=>x+y,0);
+  const better=fr=>fr.length>now.length||(fr.length===now.length&&sum(fr)>sum(now));
+  const prices=[...new Set(MENU.filter(m=>m.sushi&&!m.off&&m.price!=null).map(m=>m.price))].sort((a,b)=>a-b);
+  const opts=[];prices.forEach(p=>{for(let k=1;k<=need;k++){const fr=frOf(base.concat(Array(k).fill(p)));if(better(fr)){opts.push({p,k,fr});break}}});
+  opts.sort((x,y)=>x.k-y.k||x.p-y.p);return {n:base.length,need,now,opts}}
+const frTxt=fr=>fr.map(p=>baht(p)).join(' + ');
+function hintFor(p){const g=gHint();if(!g)return null;return g.opts.find(o=>o.p===p)||null}
+function hintHTML(cls){if(PROMO.mode==='cheap'){const c=calc();return `<div class="ghint ${cls||''}"><div class="g1">ซูชิ <b>${c.prevN+c.sushi}</b> ชิ้น${c.prevN?` (รวมรอบก่อนของโต๊ะ ${c.prevN} ชิ้น)`:''}${c.fN?` · 🎁 ฟรี <b>${frTxtC(c.fps)}</b>`:''}</div>${c.fN&&c.toNext===BLK()?`<div class="g2" style="display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap"><span style="color:var(--ok);font-weight:700">🎁 ซูชิจำนวน ${c.prevN+c.sushi} ชิ้น ได้รับซูชิฟรี ${Math.floor((c.prevN+c.sushi)/BLK())*PROMO.free} ชิ้น</span><span style="margin-left:auto">สั่งเพิ่ม <b style="color:#1E1A14;font-size:16px">${c.toNext-1}</b> ชิ้น ฟรีอีก 1 ชิ้น</span></div>`:`<div class="g2">${c.toNext>1?`ซื้ออีก <b style="color:#1E1A14;font-size:16px">${c.toNext-1}</b> ชิ้น ฟรี 1 ชิ้น`:`เลือกได้ฟรีอีก <b style="color:#1E1A14;font-size:16px">1</b> ชิ้น`}</div>`}${swapTipHTML()}</div>`}const g=gHint();if(!g)return `<div class="txt">ซูชิครบ 10 ชิ้น ได้ฟรี 1 ชิ้น</div>`;
+  return `<div class="ghint ${cls||''}"><div class="g1">หยิบแล้ว <b>${g.n}</b> ชิ้น${g.now.length?` · 🎁 ได้แถม <b>${frTxt(g.now)}</b>`:''}</div>
+   ${PROMO.mode==='set'?`<div class="g2">อีก <b class="gn2">${g.need}</b> ชิ้น ได้แถมเพิ่ม${(()=>{const b=(S.seq||[]).filter(id=>BY[id]&&BY[id].sushi&&BY[id].price!=null&&S.cart[id]).map(id=>BY[id].price);const p=b.slice(b.length-b.length%PROMO.buy);return p.length?' '+baht(Math.min(...p)):''})()} 1 ชิ้น</div>${swapTipHTML()}`:`<div class="g2">กดเพิ่มอีก แล้วได้แถม:</div>
+   <div class="g3">${(()=>{const cnt={};Object.entries(S.cart).forEach(([id,q])=>{const m=BY[id];if(m&&m.sushi&&m.price!=null)cnt[m.price]=(cnt[m.price]||0)+q});return Object.keys(cnt).map(Number).filter(p=>cnt[p]%PROMO.buy).map(p=>({p,k:PROMO.buy-(cnt[p]%PROMO.buy)})).sort((a,b)=>a.k-b.k||b.p-a.p)})().map(o=>`<button data-act="tab" data-v="p${o.p}">${baht(o.p)} อีก <b class="gn2">${o.k}</b> → แถม <b>${baht(o.p)}</b></button>`).join('')}</div>`}</div>`}function card(m){
+  const q=S.cart[m.id]||0;
+  // เค้กแซลมอน: ราคาตามชิ้นที่เลือก = ลูกค้าเลือกซูชิเอง แล้วร้านจัดเป็นเค้ก
+  /* v11.19 เอาเค้กแซลมอนออก */if(m.price==null){S.cake=false;return ''}if(0)return `<div class="card c-${m.cls}${S.cake?' has':''}">${S.cake?'<div class="badge">✓</div>':''}${pic(m)}
+    <div class="body"><div class="nm">${esc(m.name)}</div><div class="muted">ราคาตามชิ้นที่เลือก</div>
+    <button class="cakebtn" data-act="cake">${S.cake?'จัดเป็นเค้กแล้ว ✓':'สั่งเป็นเค้ก'}</button></div></div>`;
+  if(m.off)return `<div class="card c-${m.cls} off">${pic(m)}<div class="body"><div class="nm">${esc(m.name)}</div><div class="foot"><span class="pr num">${baht(m.price)}</span><span class="offt">งดขายชั่วคราว</span></div></div></div>`;
+  return `<div class="card c-${m.cls}${q?' has':''}">${q?`<div class="badge">×${q}</div>`:''}
+    ${IMG(m)===BLANK?pic(m):`<div class="zpic" data-act="zoom" data-id="${m.id}" role="button" aria-label="ดูรูปใหญ่">${pic(m)}<span class="zi">⤢</span></div>`}
+    <div class="body">
+      <div class="nm">${esc(m.name)}</div>
+      ${!m.sushi&&m.cat[0]==='p'?'<span class="np">ไม่ร่วมโปร</span>':''}
+      <div class="foot">${q?stepper('qty',m.id,q):`<span class="pr num">${baht(m.price)}${m.sushi?' <small>/ ชิ้น</small>':''}</span><button class="plus" aria-label="เพิ่ม ${esc(m.name)}" data-act="inc" data-id="${m.id}">${IC.plus}</button>`}</div>
+    </div>
+  </div>`;
+}
+
+/* ปิดช่อง "มารับตอนไหน" และ "ชำระเงิน" ไว้ก่อน · เปิดใหม่: เปลี่ยนเป็น true */const SHOW_PICKPAY=false;
+function vReview(){if(!SHOW_PICKPAY){S.pay='later';S.pick='asap'}
+  const c=calc();
+  if(!c.pieces){S.screen='menu';return vMenu()}
+  const giftOk=c.freePicked===c.freeN;
+  return `<div class="rtop"><div class="narrow"><button class="back" data-act="toMenu">${IC.back}เมนู</button><h2>สรุปออเดอร์</h2><span class="chip">${modeTxt(S.mode)}</span></div></div>
+  <div class="narrow">
+
+  ${(()=>{
+    const row=(m,q,ed,tag)=>`<div class="row"><img class="rthumb" src="${IMG(m)}" alt="" onerror="this.style.visibility='hidden'"><div class="n"><b>${esc(m.name)}</b><small>${baht(m.price)} × ${q}${tag||''}</small></div>${ed?stepper('qty',m.id,S.cart[m.id]):`<span class="qx">×${q}</span>`}<div class="amt">${baht(m.price*q)}</div>${S.mode==='dine'&&S.bxOn&&ed?`<div class="bxl">📦 ใส่กล่อง <span class="bxs"><button aria-label="ลด" data-act="bxdec" data-id="${m.id}">${IC.minus}</button><b>${Math.min((S.box||{})[m.id]||0,S.cart[m.id]||0)}</b><button aria-label="เพิ่ม" data-act="bxinc" data-id="${m.id}">${IC.plus}</button></span></div>`:''}</div>`;
+    const ed=k=>true;const eb=k=>'';
+    const seen={};/* แต่ละเซ็ตโชว์จำนวนเฉพาะในเซ็ตนั้น ถ้าเมนูล้นไปเซ็ตถัดไป บอกว่า "ต่อจากเซ็ตก่อน" */
+    const grp=(ids,ed,k)=>{const o={};ids.forEach(id=>o[id]=(o[id]||0)+1);return Object.entries(o).map(([id,q])=>{const tag=seen[id]?` · <i class="cont">ต่อจาก${seen[id]}</i>`:(S.cart[id]>q&&ed?` · สั่งทั้งหมด ${S.cart[id]}`:'');if(!seen[id])seen[id]=k;return row(BY[id],q,ed,tag)}).join('')};
+
+    const pcs=S.seq.filter(id=>BY[id]&&BY[id].sushi&&BY[id].price!=null).sort((x,y)=>BY[y].price-BY[x].price);
+    const rest=pcs.slice(c.sets.length*PROMO.buy);const other=c.items.filter(({m})=>!m.sushi);
+    return `<div class="box"><h3 class="lsth">รายการที่สั่ง <span class="cnt">${c.pieces} ชิ้น</span>${S.mode==='dine'?`<button class="bxtg${S.bxOn?' on':''}" data-act="bxtog">📦 ใส่กล่องกลับบ้าน${S.bxOn?' ✓':''}</button>`:''}</h3>${S.mode==='dine'&&S.bxOn?'<div class="bxh2">กด + ที่ "📦 ใส่กล่อง" ใต้เมนูที่อยากห่อกลับบ้าน</div>':''}
+    ${c.freeN?`<div class="gnote">ซูชิรวมครบทุก 10 ชิ้น แถม 1 ชิ้น · ของแถม ${c.freePicked}/${c.freeN}</div>`:''}
+    ${(()=>{const byP={};c.items.filter(({m})=>m.sushi&&m.price!=null).forEach(({m,q})=>{(byP[m.price]=byP[m.price]||[]).push({m,q})});
+      return Object.keys(byP).map(Number).sort((x,y)=>y-x).map(p=>`<div class="setb"><div class="seth"><b>ซูชิ ${baht(p)}</b><span>${byP[p].reduce((s,x)=>s+x.q,0)} ชิ้น</span></div>${byP[p].map(({m,q})=>row(m,q,true)).join('')}</div>`).join('')})()}
+    ${c.sushi?hintHTML('inrev'):''}
+    ${other.length?`<div class="setb rest"><div class="seth"><b>เมนูอื่น</b><span>ไม่ร่วมโปร</span></div>${other.map(({m,q})=>row(m,q,true)).join('')}</div>`:''}
+    ${0&&S.cake&&c.sushi?`<div class="row"><div class="n"><b>จัดเป็นเค้กแซลมอน</b><small>ราคาตามชิ้นที่เลือก</small></div><button class="addmore" style="margin:0;text-decoration:underline" data-act="cakeSet" data-v="0">ยกเลิก</button></div>`:''}
+    ${c.freeN&&!giftOk?`<div class="warn">กรุณาเลือกของแถมให้ครบ ก่อนส่งออเดอร์</div>`:''}
+    <button class="addmore" data-act="toMenu">${IC.plus}สั่งเพิ่ม</button>
+  </div>
+  ${c.freeN?`<div class="box gift"><div class="head"><h3 style="margin:0">🎁 ของแถม</h3><span class="count${giftOk?' full':''}">${c.freePicked}/${c.freeN}</span></div>
+    ${giftGroups(c).map(g=>{const open=g.idx.some(i=>!S.fset[i]||(S.fopen||{})[i]);if(open)return gpkHTML(g,'grow need');const ids=[...new Set(g.idx.map(i=>S.fset[i]))];return ids.map(id=>{const m=BY[id];const q=g.idx.filter(i=>S.fset[i]===id).length*PROMO.free;
+      return `<div class="row grow2"><img class="rthumb" src="${IMG(m)}" alt="" onerror="this.style.visibility='hidden'"><div class="n"><b>${esc(m.name)}</b><small>ของแถม ${baht(g.p)}${g.opts.length>1?` · <button class="fchg" data-act="fchg" data-v="${g.idx[0]}">เปลี่ยน</button>`:''}</small></div><span class="qx">×${q}</span><div class="amt gfree">ฟรี</div></div>`}).join('')}).join('')}
+      ${''&&c.sets.map((s,i)=>{const need=!S.fset[i],open=need||(S.fopen||{})[i];const m=S.fset[i]&&BY[S.fset[i]];
+      return open?`<div class="grow need"><div class="setfh">ของแถมชิ้นที่ ${i+1} · ราคา ${baht(s.minP)}${need?' · <em>กรุณาเลือก</em>':''}</div><div class="fopts">${s.opts.map(id=>foBtn(i,id,S.fset[i]===id)).join('')}</div></div>`
+      :`<div class="row grow2"><img class="rthumb" src="${IMG(m)}" alt="" onerror="this.style.visibility='hidden'"><div class="n"><b>${esc(m.name)}</b><small>ของแถม ${baht(s.minP)}${s.opts.length>1?` · <button class="fchg" data-act="fchg" data-v="${i}">เปลี่ยน</button>`:''}</small></div><span class="qx">×${PROMO.free}</span><div class="amt gfree">ฟรี</div></div>`}).join('')}
+  </div>`:''}`})()}
+  ${S.mode==='dine'?'':`<div class="box cmp adds"><h3>รับอะไรเพิ่มไหม</h3>
+    <div class="addg">${ADDONS.map(a=>`<div class="row"><div class="n"><b>${a.name}</b><small>2 ซอง ${ADDON_PRICE} บาท</small></div>${stepper('sauce',a.id,S.addon[a.id])}<div class="amt">${baht(S.addon[a.id]*ADDON_PRICE)}</div></div>`).join('')}</div>
+  </div>`}<!-- v11.18 ทานที่ร้าน ซอส/วาซาบิ ฟรี ไม่ขึ้นให้ซื้อ -->
+
+
+  ${S.mode==="dine"?"":(SHOW_PICKPAY?pickBox():"")}${SHOW_PICKPAY&&S.mode!=="dine"&&LCFG.online?payBox():""}${S.more&&S.mode==='dine'&&curMyQ()?myQBox(curMyQ(),{ps:c.items.flatMap(({m,q})=>m.sushi&&m.price!=null?Array(q).fill(+m.price):[]),tot:c.total}):''}${nameNeed()?`<div class="box cmp cnm">${S.more&&S.mode==='dine'?`<div class="morei">➕ สั่งเพิ่ม · คิวเดิม ${esc(S.more.q)} · รวมบิลเดิมตอนจ่าย</div>`:''}<h3>ชื่อลูกค้า <span class="cnt req">ต้องใส่</span></h3><input id="cname" class="cnin" placeholder="ใส่ชื่อ ร้านจะเรียกตามชื่อนี้" maxlength="30" autocomplete="name" value="${esc(S.cname||'')}"><div class="cnerr"${nameOk()?' hidden':''}>กรุณาใส่ชื่อก่อนส่งออเดอร์</div></div>`:''}<div class="box cmp"><h3>หมายเหตุ <span class="cnt">ไม่บังคับ</span></h3>
+    <textarea id="nt" rows="1" placeholder="เช่น แยกกล่อง" maxlength="200">${esc(S.note)}</textarea>
+  </div>
+
+  <div class="box sum">
+    <div class="row"><div class="n">ค่าอาหาร</div><div class="num">${baht(c.sub)}</div></div>
+    ${ADDONS.filter(a=>S.addon[a.id]).map(a=>`<div class="row"><div class="n">${a.name} ×${S.addon[a.id]}</div><div class="num">${baht(S.addon[a.id]*ADDON_PRICE)}</div></div>`).join('')}
+    ${PROMO.mode==='cheap'&&(c.prevN+c.sushi)>=PROMO.buy?`<div class="frbox"><div class="row" style="color:var(--ok)"><div class="n">🎁 ซูชิจำนวน ${c.sushi} ชิ้น ได้รับซูชิฟรี ${c.fN} ชิ้น${c.prevN?` (${S.table?'รวมทั้งโต๊ะ':'รวมรอบก่อน'} ${c.prevN+c.sushi} ชิ้น)`:''}</div><div class="num"></div></div>${freeItemsC(c.fps).map(i=>`<div class="row" style="color:var(--ok)"><div class="n">&nbsp;&nbsp;ฟรี · ${esc(i.n)} ×${i.q}</div><div class="num">−${baht(i.p*i.q)}</div></div>`).join('')}</div>`:''}
+    ${c.sets.map((s,i)=>`<div class="row" style="color:var(--ok)"><div class="n">🎁 ของแถม ${baht(s.minP)} · ${S.fset[i]?esc(BY[S.fset[i]].name):'<span style="color:#E5484D">ยังไม่เลือก</span>'}</div><div>ฟรี</div></div>`).join('')}
+    <div class="row tot"><div class="n">รวมทั้งหมด</div><div class="num">${baht(c.total)}</div></div>
+    <div class="paynote2">${S.mode!=='dine'&&S.pay==='pp'?'📲 โอนพร้อมเพย์ แล้วแนบสลิปในหน้าถัดไป':'💳 โปรดชำระเงินที่เคาน์เตอร์'}</div>
+  </div>
+  </div>
+  <div class="spacer" style="height:100px"></div>
+  <div class="bar"><div class="in"><button class="go solo${shopOpen()?'':' shut'}" data-act="${S.mode!=='dine'&&S.pay==='pp'?'toPay':'send'}" ${giftOk&&shopOpen()&&nameOk()?'':'disabled'}><span class="sum">${shopOpen()?(S.mode!=='dine'&&S.pay==='pp'?'ไปหน้าจ่ายเงิน':'ส่งออเดอร์'):'ร้านปิดอยู่'}<small class="gosub">${!shopOpen()?closedMsg():!giftOk?'เลือกของแถมให้ครบก่อน':!nameOk()?'กรุณาใส่ชื่อก่อนส่งออเดอร์':'ตรวจรายการเรียบร้อยแล้ว'}</small></span><span class="cta num">${baht(c.total)}</span></button></div></div>`;
+}
+
+/* ===== พร้อมเพย์ QR ใส่ยอดเงิน (มาตรฐาน EMVCo/Thai QR) ===== */
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function ppPayload(id,amt){const f=(t,v)=>t+String(v.length).padStart(2,'0')+v;let d=String(id).replace(/\D/g,''),tag;
+  if(d.length>=15)tag='03';else if(d.length===13)tag='02';else{tag='01';d=('0000000000000'+d.replace(/^0/,'66')).slice(-13)}
+  const p=f('00','01')+f('01','12')+f('29',f('00','A000000677010111')+f(tag,d))+f('58','TH')+f('53','764')+f('54',amt.toFixed(2))+'6304';return p+crc16(p)}
+function ppQR(amt,o,foot){const demo=!SHOP.pp;/* ยังไม่มีเลขร้าน: ขึ้น QR ตัวอย่าง ที่สแกนจ่ายไม่ได้ (ไม่ใช่ข้อมูลพร้อมเพย์) */
+  if(!window.qrcode)return '';const q=qrcode(0,'M');q.addData(demo?'DEMO-KAIWAN-'+amt:ppPayload(SHOP.pp,amt));q.make();
+  return `<div class="ppq${demo?' demo':''}"><div class="pph">สแกนจ่ายพร้อมเพย์${demo?' <span class="ppdemo">ตัวอย่าง</span>':''}</div>${q.createSvgTag({cellSize:5,margin:2,scalable:true})}<div class="ppa">${baht(amt)}</div>${o?`<div class="ppm">${o.table?'โต๊ะ':'คิว'} ${esc(o.q)}${o.cname?' · '+esc(o.cname):''} · ${esc(o.time)}</div>`:''}<div class="pps">${foot||'ยอดขึ้นในแอปธนาคารอัตโนมัติ · แจ้งสลิปที่เคาน์เตอร์'}</div></div>`}
+function vDone(){  const o=S.last;if(!o){S.screen='start';return vStart()}
+  return `<div class="done">
+    ${MARK}
+    <h2>${o.sent?'ส่งออเดอร์เรียบร้อย ขอบคุณค่ะ':'บันทึกออเดอร์แล้ว'}</h2>${o.sent?'':'<div class="nsent">ออเดอร์นี้ยังไม่ส่งถึงเครื่องแคชเชียร์ · กรุณาแสดงหน้านี้ให้พนักงาน</div>'}
+    ${o.pickup&&o.line?`<div class="pkbig">🕒 ${o.pickup.asap?'มารับได้ประมาณ':'นัดรับเวลา'} <b>${hdot(o.pickup.t)} น.</b>${o.line?`<small>คุณ${esc(o.line.name)}</small>`:''}</div>`:''}
+    <div class="ticket rcpt">
+      <div class="rq">${o.table?'โต๊ะ':'คิวที่'} ${esc(o.q)}${o.more?'<small class="rqm">➕ สั่งเพิ่ม</small>':''}</div>${o.cname?`<div class="rcn">ชื่อ: <b>${esc(o.cname)}</b></div>`:''}
+      <div class="rhd">ใบสั่งอาหาร<br><b>${SHOP.th}</b><br>${SHOP.branchTh}</div>
+      <div class="rln"><span>วันที่: ${esc(o.time)}</span><span>${o.mode==='dine'?'ทานที่ร้าน':'กลับบ้าน'}</span></div>
+      ${o.line?`<div class="rln"><span>${o.pickup?(o.pickup.asap?'มารับได้ประมาณ ':'นัดรับ ')+hdot(o.pickup.t)+' น.':'รอประมาณ '+o.wmin+'–'+o.wmax+' นาที'}</span></div>`:''}
+      <div class="rhr"></div>
+      <div class="rpay rpay2">${o.payReq==='pp'?'โอนพร้อมเพย์แล้ว · ร้านกำลังตรวจสลิป':'โปรดชำระเงินที่เคาน์เตอร์'}</div>
+      <div class="rhr"></div>
+      ${o.items.map(i=>`<div class="rit"><span>${esc(i.n)}</span><span>${i.q}</span><span>${(i.p*i.q).toFixed(2)}</span></div>`).join('')}
+      ${o.free.map(i=>`<div class="rit"><span>  - ของแถม: ${esc(i.n)}</span><span>${i.q}</span><span>0.00</span></div>`).join('')}
+      ${ADDONS.filter(a=>o.addon[a.id]).map(a=>`<div class="rit"><span>${a.name} (${o.addon[a.id]*2} ซอง)</span><span>${o.addon[a.id]}</span><span>${(o.addon[a.id]*ADDON_PRICE).toFixed(2)}</span></div>`).join('')}
+      ${o.sushiN>=PROMO.buy&&PROMO.mode==='cheap'?`<div class="rit"><span>  ซูชิจำนวน ${o.sushiN} ชิ้น ได้รับซูชิฟรี ${(o.fps||[]).length} ชิ้น</span><span></span><span></span></div>`:''}${o.fdisc?((o.fitems&&o.fitems.length)?o.fitems.map(i=>`<div class="rit"><span>  - ฟรี ${esc(i.n)}</span><span>${i.q}</span><span>-${(i.p*i.q).toFixed(2)}</span></div>`).join(''):`<div class="rit"><span>  - ฟรีซูชิ ${(o.fps||[]).length} ชิ้น (ซื้อ 10 ฟรี 1)</span><span></span><span>-${o.fdisc.toFixed(2)}</span></div>`):''}
+      ${o.box?`<div class="rln"><span>📦 ใส่กล่องกลับบ้าน: ${Object.entries(o.box).map(([n,q])=>esc(n)+' ×'+q).join(', ')}</span></div>`:''}
+      ${o.cake?`<div class="rit"><span>  - จัดเป็นเค้กแซลมอน</span><span></span><span></span></div>`:''}
+      ${o.note?`<div class="rln"><span>หมายเหตุ: ${esc(o.note)}</span></div>`:''}
+      <div class="rhr"></div>
+      <div class="rln"><span>รวม (บาท)</span><span>${(o.total+(o.fdisc||0)).toFixed(2)}</span></div>
+      <div class="rln rnet"><span>ยอดชำระ</span><span>${o.total.toFixed(2)}</span></div>
+      <div class="rhr"></div>
+      <div class="rft">** ขอบคุณที่ใช้บริการ **<br>${SHOP.th} ${SHOP.branchTh}</div>
+    </div>
+    ${o.mode==='dine'&&!o.table&&myQ()&&myQ().q===String(o.q)?myQBox(myQ()):''}
+    <div class="hintline">${o.mode==='dine'&&o.table?'รออาหารที่โต๊ะได้เลย':o.mode==='dine'?'แคปหน้าจอนี้ไว้ ร้านจะเรียกตามชื่อและเลขคิว':'แคปหน้าจอนี้ไว้ แล้วแสดงเลขคิวตอนรับอาหาร'}</div>
+    ${o.line?(o.line.demo?`<div class="lmsg"><div class="lmh">ข้อความที่จะส่งเข้าแชท LINE ของร้าน <span>ตัวอย่าง</span></div><pre>${esc(lineMsg(o))}</pre></div>`:`<div class="lmsg ok">✓ ส่งรายละเอียดเข้าแชท LINE แล้ว</div><button class="btn lgo" data-act="lineClose">กลับไปที่แชท LINE</button>`):''}
+    <button class="btn savet" data-act="saveTicket">📥 บันทึกบัตรคิวเป็นรูป</button>
+    ${o.mode==='dine'&&!o.table?`<button class="btn more" data-act="more">➕ สั่งเพิ่ม (คิวเดิม ${esc(o.q)})</button>`:''}<button class="btn" data-act="again">สั่งออเดอร์ใหม่</button>
+    <div class="ver">เดโม v${VER} · ${o.time}</div>
+  </div>`;
+}
+
+/* ===== actions ===== */
+function zClose(){const z=document.getElementById('zoomv');if(z)z.remove()}
+addEventListener('keydown',e=>{if(e.key==='Escape')zClose()});
+/* วาดบัตรคิวลงรูป (ไม่ใช้บริการภายนอก) แล้วให้ลูกค้าบันทึก/แชร์ */
+async function ticketImg(o){if(!o)return;try{await document.fonts.ready}catch(e){}
+  const W=720,P=48,F='Prompt, sans-serif',T=s=>tr(s);
+  const lines=[];o.items.forEach(i=>lines.push([T(i.n)||i.n,i.q,(i.p*i.q).toFixed(2)]));o.free.forEach(i=>lines.push([T('ของแถม')+': '+(T(i.n)||i.n),i.q,'0.00']));ADDONS.filter(a=>o.addon[a.id]).forEach(a=>lines.push([T(a.name)||a.name,o.addon[a.id],(o.addon[a.id]*ADDON_PRICE).toFixed(2)]));
+  const H=560+lines.length*44+(o.note?50:0)+120;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#FFF8E7';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.strokeStyle='#1E1A14';g.lineWidth=4;g.beginPath();g.roundRect?g.roundRect(20,20,W-40,H-40,28):g.rect(20,20,W-40,H-40);g.fill();g.stroke();
+  let y=70;const logo=new Image();logo.src='kaiwan-img/logo.jpg';try{await logo.decode();g.save();g.beginPath();g.arc(W/2,y+50,50,0,7);g.clip();g.drawImage(logo,W/2-50,y,100,100);g.restore()}catch(e){}y+=130;
+  g.textAlign='center';g.fillStyle='#1E1A14';g.font=`700 34px ${F}`;g.fillText(T(SHOP.th),W/2,y);y+=34;g.font=`500 22px ${F}`;g.fillStyle='#6B6257';g.fillText(T(SHOP.branchTh),W/2,y);y+=60;
+  g.fillStyle='#FFC83D';g.beginPath();g.roundRect?g.roundRect(W/2-170,y-10,340,120,22):g.rect(W/2-170,y-10,340,120);g.fill();g.fillStyle='#1E1A14';g.font=`600 26px ${F}`;g.fillText(T(o.table?'โต๊ะ':'คิวที่'),W/2,y+26);g.font=`700 64px ${F}`;g.fillText(String(o.q),W/2,y+92);y+=150;
+  g.font=`500 22px ${F}`;g.fillStyle='#6B6257';g.fillText(T(o.mode==='dine'?'ทานที่ร้าน':'กลับบ้าน')+(o.cname?' · '+o.cname:'')+' · '+o.time,W/2,y);y+=32;if(o.line){g.fillText(tr(`รอประมาณ ${o.wmin}–${o.wmax} นาที`),W/2,y);y+=30}
+  const hr=()=>{g.strokeStyle='#D9CFBF';g.lineWidth=2;g.setLineDash([8,8]);g.beginPath();g.moveTo(P,y);g.lineTo(W-P,y);g.stroke();g.setLineDash([]);y+=40};hr();
+  g.font=`500 24px ${F}`;g.fillStyle='#1E1A14';lines.forEach(([n,q,p])=>{g.textAlign='left';let s=n;while(g.measureText(s).width>W-P*2-200&&s.length>2)s=s.slice(0,-2)+'…';g.fillText(s,P,y);g.textAlign='right';g.fillText('×'+q,W-P-130,y);g.fillText(p,W-P,y);y+=44});
+  if(o.note){g.textAlign='left';g.fillStyle='#6B6257';g.fillText(T('หมายเหตุ')+': '+o.note.slice(0,40),P,y);y+=50}
+  y-=10;hr();g.font=`700 32px ${F}`;g.fillStyle='#1E1A14';g.textAlign='left';g.fillText(T('ยอดชำระ'),P,y);g.textAlign='right';g.fillText('฿'+o.total.toLocaleString(),W-P,y);y+=46;
+  g.textAlign='center';g.font=`500 20px ${F}`;g.fillStyle='#6B6257';g.fillText(T('โปรดชำระเงินที่เคาน์เตอร์'),W/2,y);
+  const url=c.toDataURL('image/png'),name=`kaiwan-${o.table?'table':'queue'}-${o.q}.png`;
+  try{const blob=await (await fetch(url)).blob();const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const d=document.createElement('div');d.id='zoomv';d.className='zoomv';d.innerHTML=`<div class="zbox tk"><button class="zx" aria-label="ปิด" data-act="zClose">✕</button><img src="${url}" alt=""><div class="zhint">กดค้างที่รูป แล้วเลือก "บันทึกรูป"<small>คอมพิวเตอร์: คลิกขวาที่รูป แล้วเลือก "บันทึกรูปภาพ"</small></div></div>`;
+  d.addEventListener('click',e=>{if(e.target===d)zClose()});zClose();document.body.appendChild(d);trDom(d)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=tr(t);document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}
+const A={
+  // ทานที่ร้าน: ถ้าสแกน QR โต๊ะมา (?t=เลขโต๊ะ) รู้เลขโต๊ะแล้ว ไม่ต้องเลือก · ถ้าไม่ใช่ ให้เลือกโต๊ะก่อน
+  mode(v){if(v==='dine'&&!TABLES_ON){if(!DINE_NAME)v='take';else{S.showT=false;S.mode='dine';S.table=null;S.screen='menu';render();scrollTo(0,0);return}}if(v==='dine'&&!S.table&&S.screen==='start'){S.showT=!S.showT;render();return}S.showT=false;S.mode=v;if(v==='take')S.table=URL_TABLE?S.table:null;S.screen=(v==='dine'&&!S.table)?'table':'menu';render();scrollTo(0,0)},
+  toStart(){S.screen='start';render()},
+  /* v11.21 แตะรูปเมนู = ดูรูปใหญ่ */
+  zoom(id){const m=BY[id];if(!m)return;zClose();const d=document.createElement('div');d.id='zoomv';d.className='zoomv';
+    d.innerHTML=`<div class="zbox"><button class="zx" aria-label="ปิด" data-act="zClose">✕</button><img src="${IMG(m)}" alt="${esc(m.name)}"><div class="zb"><div><b>${esc(m.name)}</b><span class="num">${baht(m.price)}${m.sushi?' <small>/ ชิ้น</small>':''}</span>${(S.cart[id]||0)?`<small class="zq">ในตะกร้า ${S.cart[id]}</small>`:''}</div>${m.off?'<span class="offt">งดขายชั่วคราว</span>':`<button class="zadd" data-act="zAdd" data-id="${id}">${IC.plus}เพิ่ม</button>`}</div></div>`;
+    d.addEventListener('click',e=>{if(e.target===d)zClose()});document.body.appendChild(d);trDom(d)},
+  zClose(){zClose()},
+  zAdd(id){zClose();A.inc(id);toast('เพิ่ม '+BY[id].name+' แล้ว')},
+  /* v11.21 บันทึกบัตรคิวเป็นรูป */
+  saveTicket(){ticketImg(S.last)},
+  changeTable(){S.screen='table';render();scrollTo(0,0)},
+  toMenu(){S.screen='menu';render();scrollTo(0,0)},
+  toReview(){S.gmid=false;fixFree();if(S.screen==='menu'){const w=oneMore();if(w&&S.omSkip!==w.at){S.om=true;render();return}}S.om=false;const c=calc();if(S.screen==='menu'&&c.freeN>c.freePicked){S.gpick=true;render();return}S.gpick=false;S.screen='review';render();scrollTo(0,0)},
+  gpClose(){S.gpick=false;S.gmid=false;render()},
+  omPick(id){if(!BY[id])return;S.cart[id]=(S.cart[id]||0)+1;if(!S.seq)S.seq=[];S.om=false;fixFree();toast('เพิ่ม '+BY[id].name+' ฟรีแล้ว 🎁');A.toReview()},
+  omClose(){S.om=false;render()},
+  omSkip(){const w=oneMore();S.omSkip=w?w.at:null;S.om=false;A.toReview()},
+  gpopClose(){S.gpop=null;render()},
+  showLast(){S.screen='done';render();scrollTo(0,0)},
+  tab(v){S.tab=v;S.q='';render();scrollTo(0,0)},
+  inc(id){const b=setsOf(S).length,prev=S.fset.filter(Boolean);S.cart[id]=(S.cart[id]||0)+1;fixFree();const a=setsOf(S);if(a.length>b){let k=S.fset.findIndex(x=>!x);if(k<0)k=S.fset.findIndex(x=>{const j=prev.indexOf(x);if(j<0)return true;prev.splice(j,1);return false});S.pop=k<0?a.length-1:k}render()},
+  swap(v){const[i,id]=v.split('|');const s=calc().sets[+i];if(!s)return;const low=s.ids.filter(x=>BY[x].price===s.minP);
+    low.forEach(x=>{S.cart[x]--;if(!S.cart[x])delete S.cart[x]});S.cart[id]=(S.cart[id]||0)+low.length;fixFree();
+    if(S.screen==='menu')S.pop=+i;render();toast('เปลี่ยนเป็น '+BY[id].name+' แล้ว')},
+  swapOther(v){const[i,p]=v.split('|');const s=calc().sets[+i];if(!s)return;const low=s.ids.filter(x=>BY[x].price===s.minP);
+    low.forEach(x=>{S.cart[x]--;if(!S.cart[x])delete S.cart[x]});fixFree();S.pop=null;S.screen='menu';
+    if(CATS.some(c=>c.k==='p'+p))A.tab('p'+p);else render();scrollTo(0,0);toast('เอาออกแล้ว · เลือกเมนู ฿'+p+' อีก '+low.length+' ชิ้น')},
+  popEdit(){S.popEdit=!S.popEdit;render()},
+  sedit(v){S.sedit=S.sedit||{};S.sedit[v]=!S.sedit[v];render()},
+  
+  gpick(v){const[p,id]=v.split('|');const g=giftGroups(calc()).find(x=>x.p===+p);if(!g)return;const empty=g.idx.find(i=>!S.fset[i]);
+    if(empty!=null)S.fset[empty]=id;else{const mine=g.idx.filter(i=>S.fset[i]===id);if(mine.length)S.fset[mine[mine.length-1]]=null;else S.fset[g.idx[g.idx.length-1]]=id}
+    if(g.idx.every(i=>S.fset[i])&&S.fopen)g.idx.forEach(i=>delete S.fopen[i]);if(S.gpop!=null&&g.p===S.gpop&&g.idx.every(i=>S.fset[i]))S.gpop=null;render()},
+  gclr(v){const g=giftGroups(calc()).find(x=>x.p===+v);if(!g)return;g.idx.forEach(i=>{S.fset[i]=null});render()},
+  fchg(v){const g=giftGroups(calc()).find(x=>x.idx.includes(+v));S.fopen=S.fopen||{};(g?g.idx:[+v]).forEach(i=>S.fopen[i]=1);render()},
+  fpick(v){const[i,id]=v.split('|');S.fset[+i]=id;if(S.fopen)delete S.fopen[i];render()},
+  popGo(v){S.pop=null;if(v==='review')A.toReview();else render()},
+  swapGo(){const w=swapTip();if(!w)return;let n=w.k;const ids=Object.keys(S.cart).filter(id=>BY[id]&&BY[id].sushi&&BY[id].price===w.pmin);for(const id of ids){while(n>0&&S.cart[id]>0){S.cart[id]--;n--}if(!S.cart[id])delete S.cart[id]}S.gpick=false;S.gmid=false;S.gpop=null;fixFree();const tab=MENU.find(m=>m.sushi&&m.price===w.p2);S.tab=tab?tab.cat:S.tab;S.screen='menu';window._pcPrev=pcCount();render();scrollTo(0,0);toast('เอาออกแล้ว · เลือกเมนู ฿'+w.p2+' อีก '+w.k+' ชิ้น')},
+  dec(id){S.cart[id]=Math.max(0,(S.cart[id]||0)-1);if(!S.cart[id])delete S.cart[id];fixFree();render()},
+  sinc(id){S.addon[id]=Math.min(20,(S.addon[id]||0)+1);render()},
+  sdec(id){S.addon[id]=Math.max(0,(S.addon[id]||0)-1);render()},
+  finc(id){const c=calc();if(c.freePicked>=c.freeN){toast('เลือกครบ '+c.freeN+' ชิ้นแล้ว');return}S.free[id]=(S.free[id]||0)+1;render()},
+  fdec(id){S.free[id]=Math.max(0,(S.free[id]||0)-1);if(!S.free[id])delete S.free[id];render()},
+  pay(v){S.pay=v;render()},
+  pick(v){S.pick=v;render()},
+  bxopen(){S.bxOpen=true;render()},bxtog(){S.bxOn=!S.bxOn;if(!S.bxOn)S.box={};render()},
+  bxinc(id){S.box=S.box||{};S.box[id]=Math.min(S.cart[id]||0,(S.box[id]||0)+1);render()},
+  bxdec(id){S.box=S.box||{};S.box[id]=Math.max(0,(S.box[id]||0)-1);render()},
+  toPay(){const c=calc();if(c.freePicked!==c.freeN)return;S.screen='pay';render();scrollTo(0,0)},
+  toReviewB(){S.screen='review';render();scrollTo(0,0)},
+  pay2later(){S.pay='later';S.slip=null;S.screen='review';render();scrollTo(0,0)},
+  lineClose(){try{liff.closeWindow()}catch(e){}},
+  repeat(i){const h=histOf()[+i];if(!h)return;S.cart={};for(const[id,q]of Object.entries(h.cart))if(BY[id]&&!BY[id].off)S.cart[id]=q;S.seq=(h.seq||[]).filter(id=>S.cart[id]);syncSeq(S);S.fset=(h.fset||[]).map(id=>id&&BY[id]?id:null);S.addon={sauce:0,wasabi:0,...(h.addon||{})};S.mode='take';S.table=null;S.pick='asap';S.screen='menu';A.toReview();toast('ใส่รายการเดิมให้แล้ว ตรวจแล้วกดส่งได้เลย')},
+  async send(){if(S.mode==='dine'||!LCFG.online||!SHOW_PICKPAY)S.pay='later';if(!SHOW_PICKPAY)S.pick='asap';if(S.pay==='pp'&&!S.slip){S.screen='pay';render();return}if(S.busy)return;if(!nameOk()){toast('กรุณาใส่ชื่อก่อนส่งออเดอร์');S.screen='review';render();const i=document.getElementById('cname');if(i)i.focus();return}loadPromo();if(!shopOpen()){toast(closedMsg());render();return}
+    const c=calc();if(c.freePicked!==c.freeN)return;
+    const d=new Date();let qno;
+    /* v10.2 ส่งออเดอร์เข้าแคชเชียร์: เครื่องเดียวกัน → ส่งตรง · มือถือลูกค้า → ผ่าน Google Sheet (Apps Script) */
+    const o={id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:d.getTime(),mode:S.mode==='dine'?'dine':'take',ch:'qr',
+      table:S.mode==='dine'?S.table:null,no:null,cname:S.mode==='dine'?(S.cname||'').trim():'',
+      items:c.items.map(({m,q})=>({id:m.id,n:m.name,p:m.price,q})),
+      free:S.fset.map((id,i)=>id&&BY[id]?{id,n:BY[id].name,q:PROMO.free,s:i+1}:null).filter(Boolean),
+      addon:{...S.addon},disc:c.disc||0,promo:c.promo||'',cake:!!(S.cake&&c.sushi),note:S.note.trim(),total:c.total,paid:false,pay:null,closed:false,called:0};
+    /* v12.0 */const pk=S.mode==='dine'?null:(S.pick&&S.pick!=='asap'?{asap:false,t:S.pick}:{asap:true,t:hhmm(nowMin()+LCFG.prep)});
+    o.fdisc=c.fdisc||0;o.fps=c.fps||[];o.fitems=c.fN?freeItemsC(c.fps):[];o.total=c.total;if(S.mode==='dine'){const bx={};Object.entries(S.box||{}).forEach(([id,q])=>{q=Math.min(q,S.cart[id]||0);if(q>0&&BY[id])bx[BY[id].name]=q});if(Object.keys(bx).length)o.box=bx}
+    o.pickup=pk;if(S.more&&S.mode==='dine'&&!S.table)o.addTo=S.more.q;o.line=LINE.on?{id:LINE.id,name:LINE.name,pic:LINE.pic,demo:LINE.demo}:null;if(LINE.on)o.ch='line';o.payReq=S.pay==='pp'?'pp':'later';if(o.payReq==='pp')o.slip=S.slip;
+    let sent=(await toPOSmsg(o))?'pos':(toPOS(o)?'pos':'');/* v12.39 ในกรอบแคชเชียร์ ส่งตรงด้วย postMessage ก่อน */
+    if(!sent&&SYNC.gas){S.busy=true;render();sent=(await toGAS(o))?'sheet':'';S.busy=false}
+    if(S.mode==='dine'&&S.table){qno=String(S.table)}   // ทานที่ร้าน = ใช้เลขโต๊ะ ไม่ออกเลขคิว
+    else if(o.no){qno=String(o.no)}else if(o.addTo){qno=String(o.addTo)}             // เลขคิวจากแคชเชียร์/ชีต
+    else{ // ส่งไม่ได้ (ทดลอง): นับในเครื่องนี้
+      const k='kw_q_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); /* v12.34 วันตามเวลาไทย · กลับบ้าน+ทานที่ร้านนับต่อกัน · ขึ้นวันใหม่เริ่ม 1 */const cnt=JSON.parse(KWStore("localStorage").getItem(k)||'{}');cnt.A=(cnt.A||0)+1;KWStore("localStorage").setItem(k,JSON.stringify(cnt));
+      qno='A'+String(cnt.A).padStart(3,'0')}
+    /* v12.40 */if(S.mode==='dine'&&!S.table){const rd={time:d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),items:c.items.map(({m,q})=>({n:m.name,p:m.price,q})),total:c.total,fdisc:c.fdisc||0};const sp=c.items.flatMap(({m,q})=>m.sushi&&m.price!=null?Array(q).fill(+m.price):[]);const pv=myQ();let mq;if(o.addTo&&pv&&pv.q===String(o.addTo)){mq=pv;mq.rounds.push(rd);mq.ps=(mq.ps||[]).concat(sp)}else{mq={day:dayK(),q:String(qno),cname:o.cname,rounds:[rd],ps:(o.addTo&&S.more?(S.more.ps||[]).slice():[]).concat(sp)}}myQSave(mq);S.myqOpen=false}
+    const pcs=c.pieces+c.freeN;    S.last={more:!!o.addTo,allPs:(S.mode==='dine'&&!S.table?tablePrev().concat(c.items.flatMap(({m,q})=>m.sushi&&m.price!=null?Array(q).fill(+m.price):[])):[]),sent,q:qno,table:S.mode==='dine'?S.table:null,cname:o.cname,mode:S.mode,cake:!!(S.cake&&c.sushi),note:S.note.trim(),pay:S.pay,addon:{...S.addon},total:c.total,
+      items:c.items.map(({m,q})=>({n:m.name,p:m.price,q})),
+      free:S.fset.map((id,i)=>id?{n:BY[id].name,q:PROMO.free,s:i+1}:null).filter(Boolean),
+      pickup:o.pickup,line:o.line,payReq:o.payReq,fdisc:o.fdisc,fps:o.fps,fitems:o.fitems,sushiN:c.sushi,box:o.box||null,
+      wmin:Math.max(5,Math.round(pcs*0.75)),wmax:Math.max(10,Math.round(pcs*1.25)),
+      time:d.toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
+    histAdd({sig:JSON.stringify(Object.entries(S.cart).sort()),at:d.getTime(),cart:{...S.cart},seq:[...S.seq],fset:[...S.fset],addon:{...S.addon},total:c.total});
+    if(inLine())try{liff.sendMessages([{type:'text',text:lineMsg(S.last)}]).catch(e=>console.warn(e))}catch(e){}
+    S.cart={};S.seq=[];S.fset=[];S.pop=null;S.free={};S.addon={sauce:0,wasabi:0};S.cake=false;S.note='';S.q='';S.slip=null;S.more=null;S.pick='asap';S.pay='later';S.box={};S.bxOpen=false;S.screen='done';render();scrollTo(0,0);
+  },
+  resume(){const m=myQ();if(!m)return;nextQuote();S.more={q:m.q,cname:m.cname||'',ps:(m.ps||[]).slice()};S.mode='dine';S.table=null;S.cname=S.more.cname;S.pay='later';S.myqSheet=false;S.myqOpen=false;S.screen='menu';render();scrollTo(0,0)},
+  myqSheet(){S.myqSheet=true;render()},myqClose(){S.myqSheet=false;render()},myqList(){S.myqOpen=!S.myqOpen;render()},
+  myqForget(){try{KWStore('localStorage').removeItem(MYQ)}catch(e){}S.myqSheet=false;render()},
+  more(){const L=S.last;if(!L)return;const mq=myQ();if(mq&&mq.q===String(L.q))return A.resume();nextQuote();S.more={q:L.q,cname:L.cname||'',ps:(L.allPs||[]).slice()};S.mode='dine';S.table=null;S.cname=S.more.cname;S.pay='later';S.screen='menu';render();scrollTo(0,0)},
+  again(){S.more=null;nextQuote();S.screen=URL_TABLE?'menu':'start';S.pay='later';if(!URL_TABLE)S.table=null;render();scrollTo(0,0)},
+  pickTable(v){S.showT=false;if(busyTables().includes(+v)&&!confirm(tr('โต๊ะ '+v+' มีลูกค้านั่งอยู่ · นั่งโต๊ะนี้ด้วยกันใช่ไหม?')))return;S.table=+v;S.mode='dine';S.screen='menu';render();scrollTo(0,0)},
+  cake(){S.cake=!S.cake;render();if(S.cake)toast('เลือกซูชิที่จะใส่ในเค้กได้เลย')},
+  cakeSet(v){S.cake=v==='1';render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f)f(b.dataset.id||b.dataset.v)});
+document.addEventListener('change',e=>{if(e.target.id==='slipf')slipLoad(e.target.files[0])});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){S.q=e.target.value;const pos=e.target.selectionStart;render();const i=$('#q');i.focus();i.setSelectionRange(pos,pos)}
+  if(e.target.id==='nt'){S.note=e.target.value;save()}
+  if(e.target.id==='cname'){S.cname=e.target.value;save();const ok=nameOk(),b=document.querySelector('.go.solo'),er=document.querySelector('.cnerr'),sb=document.querySelector('.go.solo .gosub');if(er)er.hidden=ok;if(b&&shopOpen()){const giftOk=calc().freePicked===calc().freeN;b.disabled=!(ok&&giftOk);if(sb&&giftOk)sb.textContent=tr(ok?'ตรวจรายการเรียบร้อยแล้ว':'กรุณาใส่ชื่อก่อนส่งออเดอร์')}}
+  if(e.target.id==='pksel'){S.pick=e.target.value||'asap';render()}
+});
+render();
+/* บีบชื่อให้อยู่บรรทัดเดียวถ้าย่อไม่เกิน 22% ไม่งั้นปล่อยขึ้น 2 บรรทัด */
+function fitNames(){document.querySelectorAll('.fo span,.row .n b,.seth b').forEach(el=>{el.style.fontSize='';el.style.whiteSpace='nowrap';const cw=el.clientWidth,sw=el.scrollWidth;if(!cw||sw<=cw+1)return;const r=cw/sw;if(r>=0.85){el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*r*0.98).toFixed(2)+'px'}else el.style.whiteSpace=''})}
+const _render0=render;render=function(){_render0();fitNames()};
+initLine();document.fonts&&document.fonts.ready.then(fitNames);addEventListener('resize',()=>fitNames());</script>
+</body>
+</html>
