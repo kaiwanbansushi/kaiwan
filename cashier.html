@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.74</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.75</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -478,13 +478,13 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 .edfr{color:#1E7A55;font-size:14px;padding:6px 0}
 .edf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:var(--w)}.edf .tot2{flex:1;font-size:15px;white-space:nowrap;display:flex;align-items:baseline;gap:6px}.edf .tot2 b{font-size:20px}.edf .tot2 s{opacity:.5;margin-left:4px}
 .edf .bt{white-space:nowrap}@media(max-width:520px){.edf .tot2{flex-basis:100%}.edf .bt{flex:1;padding-left:8px!important;padding-right:8px!important}.edf .bt.pri{flex:2}}
-/* v5.70 หน้าเมนูเพิ่มรายการตอนแก้ไข */.epbtn{width:100%;padding:14px!important;font-size:16px!important;margin-top:4px}.epk{padding-bottom:96px}.epkh{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#FFF3C4;border:2px solid #1A1714;border-radius:12px;padding:8px 12px;margin-bottom:8px}.epkh b{font-size:17px}.epkh small{display:block;font-size:12px;opacity:.75;font-weight:400}.epkh .bt{flex:none}.epbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:980px;margin:0 auto;background:#FFD84D;color:#1A1714;border:2px solid #1A1714;border-radius:14px;padding:14px 18px;font:inherit;font-weight:700;font-size:16px;box-shadow:0 10px 24px rgba(0,0,0,.2);cursor:pointer;text-align:left}@media(max-width:520px){.epbar{flex-direction:column;align-items:stretch;gap:2px;font-size:15px}}/* v5.73 QR โอน: ยอดเงินตัวใหญ่ */.qrbox .qramt{font-size:40px;font-weight:800;line-height:1.1;margin:6px 0 2px;color:#1A1714}</style>
+/* v5.70 หน้าเมนูเพิ่มรายการตอนแก้ไข */.epbtn{width:100%;padding:14px!important;font-size:16px!important;margin-top:4px}.epk{padding-bottom:96px}.epkh{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#FFF3C4;border:2px solid #1A1714;border-radius:12px;padding:8px 12px;margin-bottom:8px}.epkh b{font-size:17px}.epkh small{display:block;font-size:12px;opacity:.75;font-weight:400}.epkh .bt{flex:none}.epbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:980px;margin:0 auto;background:#FFD84D;color:#1A1714;border:2px solid #1A1714;border-radius:14px;padding:14px 18px;font:inherit;font-weight:700;font-size:16px;box-shadow:0 10px 24px rgba(0,0,0,.2);cursor:pointer;text-align:left}@media(max-width:520px){.epbar{flex-direction:column;align-items:stretch;gap:2px;font-size:15px}}/* v5.73 QR โอน: ยอดเงินตัวใหญ่ */.qrbox .qramt{font-size:40px;font-weight:800;line-height:1.1;margin:6px 0 2px;color:#1A1714}/* v5.75 ป้ายคิว กรอบ+สี: ฟ้า=กลับบ้าน ม่วง=ทานที่ร้าน */.qt{display:inline-block;padding:1px 12px 3px;border:2px solid #1A1714;border-radius:10px;line-height:1.2;white-space:nowrap}.qt.qk{background:#B5D4F4;color:#042C53}.qt.qd{background:#CECBF6;color:#26215C}</style>
 </head>
 <body>
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.74';
+const VER='5.75';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1066,7 +1066,7 @@ function cardTake(o){/* v5.67 การ์ดย่อ: คิว + ยอด ·
   const sel=V.merge&&!o.paid&&(V.msel||[]).includes(o.id);const nw=Date.now()-o.at<120000;
   const pcs=(o.items||[]).reduce((a,i)=>a+(+i.q||0),0)+(o.free||[]).reduce((a,i)=>a+(+i.q||0),0);
   const call=`<button class="pb call${o.paid?'':' ghostc'}" data-act="call" data-id="${o.id}" title="อาหารเสร็จแล้ว เรียกลูกค้ามารับ">${IC.vol}${o.called?'เรียกซ้ำ':'เรียกคิว'}</button>`;
-  return `<article class="oc ocm ch-${o.ch}${o.ch==='lineman'?' lm':o.paid?' paid':''}${sel?' msel':''}${nw?' nw':''}">${V.merge&&!o.paid?`<button class="mchk${sel?' on':''}" data-act="msel" data-id="${o.id}">${sel?'✓ เลือกแล้ว':'เลือกรวมบิล'}</button>`:''}<div class="oh"><div class="big">คิว ${qNo(o)}</div>
+  return `<article class="oc ocm ch-${o.ch}${o.ch==='lineman'?' lm':o.paid?' paid':''}${sel?' msel':''}${nw?' nw':''}">${V.merge&&!o.paid?`<button class="mchk${sel?' on':''}" data-act="msel" data-id="${o.id}">${sel?'✓ เลือกแล้ว':'เลือกรวมบิล'}</button>`:''}<div class="oh"><div class="big"><span class="qt ${o.mode==='dine'?'qd':'qk'}">คิว ${qNo(o)}</span></div>
     <div class="meta"><span class="bd ${o.ch}">${CHN[o.ch]}</span><span class="muted">${tm(o.at)} · ${ago(o.at)}</span></div>
     <button class="ib" data-act="print" data-id="${o.id}" title="ปริ้นใบครัว + บัตรคิว">${IC.print}</button></div>
     ${lineInfo(o)}<button class="osum" data-act="oview" data-id="${o.id}">${pcs} ชิ้น${o.edited?' · แก้ไขแล้ว':''}<span>📋 รายการ</span></button>
@@ -1084,9 +1084,9 @@ function edApply(o,E){const n=JSON.parse(JSON.stringify(o));
   return n}
 const itTxt=o=>{const it=(o.items||[]).map(i=>i.n+' ×'+i.q);(o.free||[]).forEach(i=>it.push('แถม '+i.n+' ×'+i.q));const ad=o.addon||{};if(ad.sauce)it.push('ซอส ×'+ad.sauce);if(ad.wasabi)it.push('วาซาบิ ×'+ad.wasabi);return it.join(', ')};
 function vOview(){const o=findO(V.oview);if(!o){V.oview=null;return ''}
-  return `<div class="edm" data-act="ovclose"><div class="oxc ovc" role="dialog" aria-label="รายการ ${esc(label(o))}"><div class="edh"><h3>${esc(label(o))} <span class="bd ${o.ch}">${CHN[o.ch]}</span></h3><button class="ib sm" data-act="ovclose" aria-label="ปิด">✕</button></div>
+  return `<div class="edm" data-act="ovclose"><div class="oxc ovc" role="dialog" aria-label="รายการ ${esc(label(o))}"><div class="edh"><h3><span class="qt ${o.mode==='dine'?'qd':'qk'}">${esc(label(o))}</span> <span class="bd ${o.ch}">${CHN[o.ch]}</span></h3><button class="ib sm" data-act="ovclose" aria-label="ปิด">✕</button></div>
    <div class="edb"><div class="muted" style="margin:6px 0">${tm(o.at)} · ${ago(o.at)}</div>${lineInfo(o)}${itemsHTML(o)}</div>
-   <div class="edf"><span class="tot2">ยอด <b>${baht(o.total)}</b></span>${payPill(o)}${o.paid?'':`<button class="bt" data-act="ovedit" data-id="${o.id}">✏️ แก้ไข</button><button class="bt pri" data-act="ovpay" data-id="${o.id}">ชำระเงิน</button>`}<button class="bt" data-act="ovclose">ปิด</button></div></div></div>`}
+   <div class="edf"><span class="tot2">ยอด <b>${baht(o.total)}</b></span>${payPill(o)}${o.paid?'':`<button class="bt" data-act="ovedit" data-id="${o.id}">✏️ แก้ไข</button><button class="bt pri" data-act="ovpay" data-id="${o.id}">ชำระเงิน</button>`}</div></div></div>`}
 /* v5.70 แก้ไขออเดอร์ → เพิ่มรายการ = เปิดหน้าเมนูเต็มจอ มีรูป (เหมือนหน้าสั่งออเดอร์) · กดแล้วเข้าบิลที่กำลังแก้ */
 function vEditPick(){const E=V.edit,o=E&&findO(E.id);if(!o||o.paid||o.void){V.edit=null;return vBoard()}
   const n=edApply(o,E);const q=(V.edq||'').trim();if(!E.tab)E.tab=(CATS[0]||{}).k;
@@ -1103,7 +1103,7 @@ function vEdit(){const E=V.edit,o=E&&findO(E.id);if(!o||o.paid||o.void){V.edit=n
   const rows=Object.entries(E.cart).filter(([id])=>BY[id]).map(([id,qq])=>{const m=BY[id];const old=((o.items||[]).find(i=>i.id===id)||{}).q||0;
     return `<div class="crow${qq?'':' gone'}"><div class="n">${esc(m.name)}<small>${baht(m.price)}${old!==qq?(old?` · เดิม ${old}`:' · เพิ่มใหม่'):''}</small></div>${qq?step('e',id,qq):''}<button class="ib sm edx" data-act="${qq?'erm':'eundo'}" data-id="${id}" title="${qq?'ลบรายการนี้':'เอากลับมา'}" aria-label="${qq?'ลบ':'เอากลับมา'}">${qq?'✕':'↺'}</button></div>`}).join('');
   const fr=n.fdisc?`<div class="edfr">🎁 ${sumTxt(oPrices(n).length,(n.fps||[]).length)} · −${baht(n.fdisc)}</div>`:(n.free||[]).length?`<div class="edfr">🎁 แถม ${(n.free||[]).map(i=>esc(i.n)+' ×'+i.q).join(', ')}</div>`:'';
-  return `<div class="edm"><div class="oxc" role="dialog" aria-label="แก้ไขออเดอร์"><div class="edh"><h3>แก้ไข ${esc(label(o))}</h3><button class="link cx" data-act="edvoid">ยกเลิกทั้งบิล</button></div>
+  return `<div class="edm"><div class="oxc" role="dialog" aria-label="แก้ไขออเดอร์"><div class="edh"><h3>แก้ไข <span class="qt ${o.mode==='dine'?'qd':'qk'}">${esc(label(o))}</span></h3><button class="link cx" data-act="edvoid">ยกเลิกทั้งบิล</button></div>
    <div class="edb"><h4>รายการในบิล</h4>${rows||'<div class="muted">ไม่มีรายการ</div>'}${fr}
     ${o.mode==='dine'?'':`${ADDONS.map(a=>`<div class="crow"><div class="n">${a.name}<small>2 ซอง ${ADDON_PRICE} บาท</small></div>${step('ea',a.id,(E.addon||{})[a.id]||0)}</div>`).join('')}`}
     <h4>เพิ่มรายการ</h4><button class="bt pri epbtn" data-act="epick">+ เพิ่มรายการ</button></div>
