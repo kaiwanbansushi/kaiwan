@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.11</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.12</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='6.11';
+const VER='6.12';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1201,7 +1201,7 @@ function memBox(M,T){
    ${M.memNew?`<div class="ppid" style="margin-top:6px"><input id="memn" placeholder="ชื่อ (ไม่บังคับ)"><button class="bt pri" data-act="memadd">สมัครสมาชิก</button></div><div class="muted">ไม่พบเบอร์ ${esc(M.memNew)} · สมัครใหม่ได้เลย</div>`:`<div class="muted">สะสม ${baht(DB.pt.per)} = 1 แต้ม · บิลนี้ได้ ${earn} แต้ม</div>`}</div>`}
 /* v5.49 ได้ซูชิฟรีตอนชำระ → เด้งให้เลือก: ฟรีชิ้นในบิล / เลือกชิ้นใหม่ฟรี (ไม่เกินราคาชิ้นถูกสุดในบิล) / ไม่รับ */
 /* v5.58 เด้งเลือกของแถมเฉพาะตอนรวมบิล แล้วได้ชิ้นฟรีเพิ่มจากที่แต่ละบิลได้อยู่แล้ว · บิลเดียวครบแล้ว ไม่ต้องเด้ง */
-function fxNeed(M,os){if(!M||!cheapOn()||M.fx||os.length<2||os.some(o=>o.nofree))return false;const all=cheapFree(os.flatMap(oPrices)).n,own=os.reduce((a,o)=>a+cheapFree(oPrices(o)).n,0);return all>own}
+/* v6.12 ไม่ต้องเด้งถาม · รวมบิลแล้วตัดชิ้นถูกสุดเป็นฟรีให้เลย */function fxNeed(M,os){return false;if(!M||!cheapOn()||M.fx||os.length<2||os.some(o=>o.nofree))return false;const all=cheapFree(os.flatMap(oPrices)).n,own=os.reduce((a,o)=>a+cheapFree(oPrices(o)).n,0);return all>own}
 function fxHTML(M,os){const ps=os.flatMap(oPrices),raw=cheapFree(ps),N=raw.n,P=Math.min(...ps);const tiers=[...new Set(MENU.filter(m=>m.sushi&&!m.off&&m.price!=null&&+m.price<=P).map(m=>+m.price))].sort((a,b)=>a-b);const tp=tiers.includes(M.fxp)?M.fxp:tiers[tiers.length-1];const sel=M.fxsel||[];
   return `<div class="mb fxm"><div class="fxc"><h3>🎁 ได้ซูชิฟรี ${N} ชิ้น</h3><p class="muted">ซูชิรวม ${ps.length} ชิ้น${os.length>1?` · รวม ${os.length} บิล`:''} · ถามลูกค้าว่าจะรับแบบไหน</p>
    <button class="fxb" data-act="fxauto"><b>ฟรีชิ้นในบิล</b><span>${freeNames(os.flatMap(o=>o.items),raw.ps).map(i=>esc(i.n)+' ×'+i.q).join(', ')} · −${baht(raw.amt)}</span></button>
@@ -1237,7 +1237,7 @@ function vPay(){
     <div style="margin-top:10px">${Object.values(merged).map(i=>`<div class="li"><span>${esc(i.n)} ×${i.q}</span><span class="num">${baht(i.p*i.q)}</span></div>`).join('')}
     ${frees.map(i=>`<div class="li fr"><span>แถม: ${esc(i.n)} ×${i.q}</span><span>ฟรี</span></div>`).join('')}
     ${ADDONS.filter(a=>add[a.id]).map(a=>`<div class="li"><span>${a.name} ×${add[a.id]}</span><span class="num">${baht(add[a.id]*ap(a))}</span></div>`).join('')}
-    ${(h=>h?`<div class="frbox">${h}</div>`:'')((()=>{if(!cheapOn())return '';if(os.some(o=>o.nofree))return `<div class="li fr"><span>🎁 ${os.some(o=>(o.items||[]).some(i=>i.gift))?'รับชิ้นใหม่ฟรีแทน (ส่งครัวแล้ว)':'ลูกค้าไม่รับของแถม'}</span><button class="link" data-act="fxreset">เปลี่ยน</button></div>`;const fr=grpFree(os),all=os.flatMap(oPrices).length,nx=BLK()-(all%BLK());return (all>=PROMO.buy?`<div class="li fr"><span>🎁 ${sumTxt(all,fr.n)}${fr.n?' <button class="link" data-act="fxreset">เปลี่ยน</button>':''}</span><span class="num">${fr.n?'−'+baht(fr.amt):''}</span></div>`+freeNames(os.flatMap(o=>o.items),fr.ps).map(i=>`<div class="li fr"><span>&nbsp;&nbsp;ฟรี · ${esc(i.n)} ×${i.q}</span><span class="num">−${baht(i.p*i.q)}</span></div>`).join(''):'')+(all>=PROMO.buy?`<div class="muted" style="margin:2px 0 6px">${os.length>1?`รวม ${os.length} บิล · `:''}อีก ${nx} ชิ้น ฟรีอีก 1 ชิ้น</div>`:'')})()+payOm(os))}
+    ${(h=>h?`<div class="frbox">${h}</div>`:'')((()=>{if(!cheapOn())return '';if(os.some(o=>o.nofree))return `<div class="li fr"><span>🎁 ${os.some(o=>(o.items||[]).some(i=>i.gift))?'รับชิ้นใหม่ฟรีแทน (ส่งครัวแล้ว)':'ลูกค้าไม่รับของแถม'}</span><button class="link" data-act="fxreset">เปลี่ยน</button></div>`;const fr=grpFree(os),all=os.flatMap(oPrices).length,nx=BLK()-(all%BLK());return (all>=PROMO.buy?`<div class="li fr"><span>🎁 ${sumTxt(all,fr.n)}</span><span class="num">${fr.n?'−'+baht(fr.amt):''}</span></div>`+freeNames(os.flatMap(o=>o.items),fr.ps).map(i=>`<div class="li fr"><span>&nbsp;&nbsp;ฟรี · ${esc(i.n)} ×${i.q}</span><span class="num">−${baht(i.p*i.q)}</span></div>`).join(''):'')+(all>=PROMO.buy?`<div class="muted" style="margin:2px 0 6px">${os.length>1?`รวม ${os.length} บิล · `:''}อีก ${nx} ชิ้น ฟรีอีก 1 ชิ้น</div>`:'')})()+payOm(os))}
     ${odisc?`<div class="li fr"><span>${esc(os.find(o=>o.disc).promo||'ส่วนลด')}</span><span class="num">−${baht(odisc)}</span></div>`:''}
     ${M.rd?`<div class="li fr"><span>ใช้แต้ม ${M.rd*DB.pt.rp} แต้ม</span><span class="num">−${baht(M.rd*DB.pt.rb)}</span></div>`:''}
     <div class="li t"><span>รวม</span><span class="num">${baht(T)}</span></div></div>${memBox(M,T)}</div>
