@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.73</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.74</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -478,13 +478,13 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 .edfr{color:#1E7A55;font-size:14px;padding:6px 0}
 .edf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:var(--w)}.edf .tot2{flex:1;font-size:15px;white-space:nowrap;display:flex;align-items:baseline;gap:6px}.edf .tot2 b{font-size:20px}.edf .tot2 s{opacity:.5;margin-left:4px}
 .edf .bt{white-space:nowrap}@media(max-width:520px){.edf .tot2{flex-basis:100%}.edf .bt{flex:1;padding-left:8px!important;padding-right:8px!important}.edf .bt.pri{flex:2}}
-/* v5.70 หน้าเมนูเพิ่มรายการตอนแก้ไข */.epbtn{width:100%;padding:14px!important;font-size:16px!important;margin-top:4px}.epk{padding-bottom:96px}.epkh{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#FFF3C4;border:2px solid #1A1714;border-radius:12px;padding:8px 12px;margin-bottom:8px}.epkh b{font-size:17px}.epkh small{display:block;font-size:12px;opacity:.75;font-weight:400}.epkh .bt{flex:none}.epbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:980px;margin:0 auto;background:#FFD84D;color:#1A1714;border:2px solid #1A1714;border-radius:14px;padding:14px 18px;font:inherit;font-weight:700;font-size:16px;box-shadow:0 10px 24px rgba(0,0,0,.2);cursor:pointer;text-align:left}@media(max-width:520px){.epbar{flex-direction:column;align-items:stretch;gap:2px;font-size:15px}}</style>
+/* v5.70 หน้าเมนูเพิ่มรายการตอนแก้ไข */.epbtn{width:100%;padding:14px!important;font-size:16px!important;margin-top:4px}.epk{padding-bottom:96px}.epkh{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#FFF3C4;border:2px solid #1A1714;border-radius:12px;padding:8px 12px;margin-bottom:8px}.epkh b{font-size:17px}.epkh small{display:block;font-size:12px;opacity:.75;font-weight:400}.epkh .bt{flex:none}.epbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:980px;margin:0 auto;background:#FFD84D;color:#1A1714;border:2px solid #1A1714;border-radius:14px;padding:14px 18px;font:inherit;font-weight:700;font-size:16px;box-shadow:0 10px 24px rgba(0,0,0,.2);cursor:pointer;text-align:left}@media(max-width:520px){.epbar{flex-direction:column;align-items:stretch;gap:2px;font-size:15px}}/* v5.73 QR โอน: ยอดเงินตัวใหญ่ */.qrbox .qramt{font-size:40px;font-weight:800;line-height:1.1;margin:6px 0 2px;color:#1A1714}</style>
 </head>
 <body>
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.73';
+const VER='5.74';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1211,7 +1211,7 @@ function vPay(){
      <div class="pad">${['1','2','3','4','5','6','7','8','9','00','0','bk'].map(k=>`<button data-act="key" data-v="${k}">${k==='bk'?'⌫':k}</button>`).join('')}</div>
      ${M.recv?(recv>=T?`<div class="chg"><span>เงินทอน</span><b class="num">${baht(recv-T)}</b></div>`:`<div class="chg no"><span>ยังขาด</span><b class="num">${baht(T-recv)}</b></div>`):'<div class="muted" style="text-align:center">ไม่กดยอด = รับพอดี</div>'}`;
   }else if(M.m==='pp'){
-    const ac=curAcct(),AL=DB.accts||[];right=(ac.pp||ac.acc)?`${AL.length>1?`<div class="seg" style="flex-wrap:wrap;justify-content:center">${AL.map((a,i)=>`<button class="${(DB.acctIdx||0)===i?'on':''}" data-act="acct" data-v="${i}">${esc(a.name||a.bank||('บัญชี '+(i+1)))}</button>`).join('')}</div>`:''}<div class="qrbox"><div id="qr"></div><div><b>${baht(T)}</b> · ลูกค้าสแกนแล้วยอดขึ้นเอง</div>${ac.name?`<div style="font-weight:600">${esc(ac.name)}${ac.bank?` · ${esc(ac.bank)}`:''}</div>`:''}<div class="muted">${ac.acc?'บัญชี '+esc(maskAcc(ac.acc)):'พร้อมเพย์ '+esc(maskPP(ac.pp))}${AL.length?' · จาก Google Sheet':''} · <button class="link" data-act="view" data-v="set">ตั้งค่า</button></div></div>`
+    const ac=curAcct(),AL=DB.accts||[];right=(ac.pp||ac.acc)?`${AL.length>1?`<div class="seg" style="flex-wrap:wrap;justify-content:center">${AL.map((a,i)=>`<button class="${(DB.acctIdx||0)===i?'on':''}" data-act="acct" data-v="${i}">${esc(a.name||a.bank||('บัญชี '+(i+1)))}</button>`).join('')}</div>`:''}<div class="qrbox"><div id="qr"></div><div class="qramt">${baht(T)}</div>${ac.name?`<div style="font-weight:600">${esc(ac.name)}${ac.bank?` · ${esc(ac.bank)}`:''}</div>`:''}<div class="muted">${ac.acc?'บัญชี '+esc(maskAcc(ac.acc)):'พร้อมเพย์ '+esc(maskPP(ac.pp))}</div></div>`
      :`<div class="qrbox"><div class="muted">ยังไม่ได้ตั้งเลขพร้อมเพย์ของร้าน</div><div class="muted">🔒 ตั้งเลขได้ใน Google Sheet เท่านั้น</div></div>`;
   }else if(M.m==='card')right=`<div class="edc"><small>💳 กดยอดนี้ที่เครื่อง EDC แล้วรูด / เสียบ / แตะบัตร</small><b>${baht(T)}</b></div><div class="muted" style="text-align:center">เครื่องผ่านแล้ว กด รับเงิน ด้านล่าง</div>`;
   else right=`<div class="edc"><small>📱 กดยอดนี้ที่เครื่อง EDC แล้วเลือก QR</small><b>${baht(T)}</b></div><div class="muted" style="text-align:center">เครื่อง EDC ขึ้น QR ราคานี้ ให้ลูกค้าสแกนจากเครื่อง · เครื่องผ่านแล้ว กด รับเงิน ด้านล่าง</div>`;
