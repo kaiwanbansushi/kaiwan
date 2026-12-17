@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.68</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.69</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.68';
+const VER='5.69';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -844,7 +844,7 @@ async function pullOrders0(){
   }catch(e){}finally{PULLING=false}
 }
 setInterval(pullOrders,8000);setTimeout(pullOrders,1500);
-setInterval(()=>{if(DB.gas&&!V.modal&&!setDirty()&&!/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))syncSheet(true)},120000);
+setInterval(()=>{if(DB.gas&&!V.modal&&!setDirty()&&!/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))syncSheet(true)},30000);/* v5.69 ดึงค่าจากชีททุก 30 วิ (เดิม 2 นาที) */
 window.addEventListener('online',()=>flushOut());
 const BASE_MENU=MENU.map(m=>({...m}));
 function applySheet(){
