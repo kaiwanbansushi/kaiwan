@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.70</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.71</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.70';
+const VER='5.71';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1099,7 +1099,7 @@ function vEdit(){const E=V.edit,o=E&&findO(E.id);if(!o||o.paid||o.void){V.edit=n
   return `<div class="edm"><div class="oxc" role="dialog" aria-label="แก้ไขออเดอร์"><div class="edh"><h3>แก้ไข ${esc(label(o))}</h3><button class="link cx" data-act="edvoid">ยกเลิกทั้งบิล</button></div>
    <div class="edb"><h4>รายการในบิล</h4>${rows||'<div class="muted">ไม่มีรายการ</div>'}${fr}
     ${o.mode==='dine'?'':`${ADDONS.map(a=>`<div class="crow"><div class="n">${a.name}<small>2 ซอง ${ADDON_PRICE} บาท</small></div>${step('ea',a.id,(E.addon||{})[a.id]||0)}</div>`).join('')}`}
-    <h4>เพิ่มรายการ</h4><button class="bt pri epbtn" data-act="epick">+ เพิ่มรายการ · เปิดหน้าเมนู (มีรูป)</button></div>
+    <h4>เพิ่มรายการ</h4><button class="bt pri epbtn" data-act="epick">+ เพิ่มรายการ</button></div>
    <div class="edf"><span class="tot2">ยอดใหม่ <b>${baht(n.total)}</b>${n.total!==o.total?`<s>${baht(o.total)}</s>`:''}</span><button class="bt" data-act="edclose">ปิด</button><button class="bt pri" data-act="edsave">บันทึก · แจ้งครัว</button></div></div></div>`}function cardTable(t,os){
   os=os.slice().sort((a,b)=>a.at-b.at);const un=os.filter(o=>!o.paid);const total=grpTotal(un);const tf=cheapOn()?grpFree(un):null,tn=cheapOn()?un.flatMap(oPrices).length:0;
   return `<article class="oc"><div class="oh"><div class="big">โต๊ะ ${esc(tName(t))}</div><div class="meta"><span class="muted">${os.length} ออเดอร์ · เริ่ม ${tm(os[0].at)}</span><span class="muted">${ago(os[0].at)}</span></div></div>
