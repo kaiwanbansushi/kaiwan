@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.63</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.64</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -349,6 +349,7 @@ img.mark{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px so
   .slip .r{display:flex;justify-content:space-between;gap:6px}
   .slip hr{border:0;border-top:1px dashed #000;margin:4px 0}
   .slip .bg{font-size:15px;font-weight:600}
+  .slip .r3{display:grid;grid-template-columns:2.2em 1fr auto;gap:6px}.slip .r3>span:last-child{text-align:right}.slip .sm{font-size:.85em}.slip.rc .no{font-size:30px}.slip .tot{font-size:16px}
 }
 /* v-font: ทั้งแอปใช้ Prompt ฟอนต์เดียว */
 body,button,input,textarea,select{font-family:'Prompt',sans-serif}
@@ -456,7 +457,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.63';
+const VER='5.64';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -740,6 +741,7 @@ function menuFromCSV(csv){const R=toR(csv);if(R.length<2)return[];const H=R[0].m
   const iI=ix('รหัส'),iN=ix('ชื่อ'),iC=ix('หมวด'),iP=ix('ราคา'),iS=ix('โปร'),iO=ix('เปิด');
   return R.slice(1).map(r=>({id:(r[iI]||'').trim(),name:(r[iN]||'').trim(),catTxt:(r[iC]||'').trim(),price:(r[iP]||'').trim()===''?null:+String(r[iP]).replace(/[^\d.]/g,''),sushi:iS<0?null:YES(r[iS]),off:iO<0?false:!YES(r[iO])})).filter(m=>m.name)}
 function cfgFromCSV(csv){const R=toR(csv);const o={};R.slice(1).forEach(r=>{const k=(r[0]||'').trim(),raw=String(r[1]||'').trim(),v=+raw.replace(/[^\d.]/g,'');if(!k)return;
+  /* v5.64 ใบเสร็จ: ว่าง = ใช้ค่าเดิม · - = ไม่แสดง */if(k.startsWith('ใบเสร็จ')){if(raw==='')return;const x=raw==='-'?'':raw;if(k.includes('ชื่อร้าน'))o.rname=x;else if(k.includes('ที่อยู่'))o.raddr=x;else if(k.includes('โทร'))o.rtel=x;else if(k.includes('ท้าย'))o.rfoot=x;return}
   /* v5.52 */if(k.includes('ระบบโต๊ะ')){if(raw!=='')o.tablesOn=YES(raw);return}if(k.includes('โปรหลัก ชื่อ')){o.pname=raw==='-'?'':raw;return}
   if(k.includes('โปรหลัก')){o.on=YES(raw);return}/* v5.41 ค่าที่เป็นข้อความ แก้ในชีทได้ */if(k.includes('ชื่อโต๊ะ')){o.tnames=raw;return}if(k.includes('หน่วยสต็อก')){o.units=raw;return}
   /* v5.46 แก้ในชีทได้ทั้งหมด · พร้อมเพย์ = แก้ได้ในชีทเท่านั้น */if(k.includes('พร้อมเพย์')){o.pp=normPP(raw);return}if(k.includes('LIFF')){o.liff=raw==='-'?'':raw;return}
@@ -846,6 +848,34 @@ function drawQR(){
 }
 
 /* ===== ปริ้น (ใบครัว + บัตรรอคิว) ===== */
+/* v5.64 ใบเสร็จแบบเต็ม (แบบเดียวกับ Wongnai) · หัวร้าน/ที่อยู่/เบอร์/ท้ายใบ แก้ในชีท ตั้งค่า */
+function shopInfo(){const c=DB.cfg||{};return{n:c.rname||'ไข่หวานบ้านซูชิ สาขาแปดริ้ว',a:c.raddr!=null?c.raddr:'ปตท.ขุนหลี 7/188 ถ.ศรีโสธรตัดใหม่ ต.หน้าเมือง อ.เมือง จ.ฉะเชิงเทรา 24000',t:c.rtel!=null?c.rtel:'065-9698669',f:c.rfoot!=null?c.rfoot:'ขอบคุณที่อุดหนุนค่ะ'}}
+const m2=n=>(+n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function rcpt(o){const S=shopInfo(),P=o.paid&&o.pay,d=new Date(P&&P.at||o.at),tb=o.mode==='dine'&&o.table;
+  const ad=ADDONS.filter(a=>o.addon&&o.addon[a.id]);
+  const sub=(o.items||[]).reduce((s,i)=>s+(+i.p||0)*i.q,0)+ad.reduce((s,a)=>s+o.addon[a.id]*ADDON_PRICE,0);
+  const dis=Math.max(0,sub-o.total),cnt=(o.items||[]).reduce((s,i)=>s+i.q,0)+(o.free||[]).reduce((s,i)=>s+i.q,0);
+  const r3=(q,n,p)=>`<div class="r3"><span>${q}</span><span>${n}</span><span>${p}</span></div>`;
+  const fr=(o.fdisc||cheapOn())&&(oPrices(o).length>=PROMO.buy||o.fdisc);
+  return `<div class="slip rc"><h4>${esc(S.n)}</h4>${S.a?`<div class="c sm">${esc(S.a)}</div>`:''}${S.t?`<div class="c sm">โทร ${esc(S.t)}</div>`:''}
+    <div class="c bg" style="margin-top:6px">${P?'ใบเสร็จรับเงิน':'ใบรายการ / บัตรคิว'}</div><div class="no">${tb?tName(o.table):o.no}</div>${o.cname?`<div class="c bg">${esc(o.cname)}</div>`:''}<hr>
+    <div class="r"><span>${tb?'โต๊ะ '+tName(o.table):'คิว '+o.no}</span><span>${o.mode==='dine'?'ทานที่ร้าน':'กลับบ้าน'}</span></div>
+    <div class="r"><span>เลขบิล</span><span>${esc(String(o.id))}</span></div>
+    <div class="r"><span>วันที่ ${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()}</span><span>เวลา ${tm(+d)}</span></div><hr>
+    ${(o.items||[]).map(i=>r3(i.q,esc(i.n),m2((+i.p||0)*i.q))).join('')}
+    ${(o.free||[]).map(i=>r3(i.q,'แถม'+(i.s?' เซ็ต '+i.s:'')+' '+esc(i.n),'0.00')).join('')}
+    ${ad.map(a=>r3(o.addon[a.id],esc(a.name)+' (2 ซอง)',m2(o.addon[a.id]*ADDON_PRICE))).join('')}
+    ${fr?`<div class="r sm"><span>#${esc(PROMO.name||sumTxt(oPrices(o).length,(o.fps||[]).length))}</span><span></span></div>`+freeNames(o.items,o.fps).map(i=>r3('','ฟรี '+esc(i.n)+' ×'+i.q,'-'+m2(i.p*i.q))).join(''):''}
+    ${o.disc?r3('',esc(o.promo||'ส่วนลด'),'-'+m2(o.disc)):''}${o.redeem?r3('','ใช้แต้ม '+o.redeem.pts,'-'+m2(o.redeem.baht)):''}<hr>
+    <div class="r"><span>จำนวน ${cnt} รายการ</span><span></span></div>
+    <div class="r"><span>รวม</span><span>${m2(sub)}</span></div>${dis?`<div class="r"><span>ส่วนลด</span><span>-${m2(dis)}</span></div>`:''}
+    <div class="r bg tot"><span>ยอดสุทธิ</span><span>${m2(o.total)}</span></div><hr>
+    ${P?(o.bill?`<div class="r"><span>${METHODS[P.m]||P.m}</span><span>${m2(o.total)}</span></div><div class="c sm">ชำระรวมกับบิลอื่น</div>`
+      :`<div class="r"><span>${METHODS[P.m]||P.m}</span><span>${m2(P.m==='cash'&&P.recv!=null?P.recv:o.total)}</span></div>${P.m==='cash'&&P.change!=null?`<div class="r"><span>เงินทอน</span><span>${m2(P.change)}</span></div>`:''}`)
+      :'<div class="c bg">ยังไม่ชำระ</div>'}
+    ${S.f?`<hr><div class="c">${esc(S.f)}</div>`:''}</div>`}
+/* v5.64 ปริ้นใบเสร็จหลังรับเงิน (รวมเป็นงานเดียว) */
+function printRc(os){const a=os.filter(o=>o.ch!=='lineman').map(rcpt);if(a.length)prnOut(a)}
 function printSlip(o,kitchenOnly){
   const add=ADDONS.filter(a=>o.addon[a.id]).map(a=>`<div class="r"><span>${a.name} ${o.addon[a.id]*2} ซอง</span><span>${o.addon[a.id]*ADDON_PRICE}</span></div>`).join('');
   const _d=document.createElement('div');_d.innerHTML=`<div class="slip"><h4>ใบครัว · ${o.mode==='dine'?'ทานที่ร้าน':'กลับบ้าน'}${o.ch==='lineman'?' · LINE MAN':''}</h4><div class="no">${label(o)}</div>${o.cname?`<div class="no" style="font-size:22px">${esc(o.cname)}</div>`:''}<div class="c">${tm(o.at)}</div><hr>
@@ -854,23 +884,19 @@ function printSlip(o,kitchenOnly){
     ${ADDONS.filter(a=>o.addon[a.id]).map(a=>`<div class="r"><span>${a.name}</span><span>${o.addon[a.id]*2} ซอง</span></div>`).join('')}
     ${Object.keys(o.box||{}).length?`<hr><div class="bg">📦 ใส่กล่องกลับบ้าน</div>${Object.entries(o.box).map(([n,q])=>`<div class="r bg"><span>${esc(n)}</span><span>×${q}</span></div>`).join('')}`:''}
     ${o.cake?'<div class="bg">★ จัดเป็นเค้กแซลมอน</div>':''}${o.note?`<hr><div class="bg">หมายเหตุ: ${esc(o.note)}</div>`:''}</div>
-   ${kitchenOnly?'':`<div class="slip"><h4>ไข่หวานบ้านซูชิ สาขาแปดริ้ว</h4><div class="c">${o.mode==='dine'&&o.table?'เลขโต๊ะ':'บัตรรอคิว'}</div><div class="no">${o.mode==='dine'&&o.table?o.table:o.no}</div>${o.cname?`<div class="c" style="font-size:18px;font-weight:700">ทานที่ร้าน · ${esc(o.cname)}</div>`:''}<div class="c">${tm(o.at)}</div><hr>
-    ${o.items.map(i=>`<div class="r"><span>${esc(i.n)} ×${i.q}</span><span>${i.p*i.q}</span></div>`).join('')}
-    ${o.free.map(i=>`<div class="r"><span>แถม${i.s?' เซ็ต '+i.s:''} ${esc(i.n)} ×${i.q}</span><span>0</span></div>`).join('')}${add}
-    ${(o.fdisc||cheapOn())&&(oPrices(o).length>=PROMO.buy||o.fdisc)?`<div class="r"><span>${sumTxt(oPrices(o).length,(o.fps||[]).length)}</span><span></span></div>`+freeNames(o.items,o.fps).map(i=>`<div class="r"><span>ฟรี ${esc(i.n)} ×${i.q}</span><span>-${i.p*i.q}</span></div>`).join(''):''}${o.disc?`<div class="r"><span>${esc(o.promo)}</span><span>-${o.disc}</span></div>`:''}${o.redeem?`<div class="r"><span>ใช้แต้ม ${o.redeem.pts}</span><span>-${o.redeem.baht}</span></div>`:''}
-    <hr><div class="r bg"><span>รวม</span><span>${baht(o.total)}</span></div><div class="c">${o.paid?'ชำระแล้ว':'ยังไม่ชำระ'}</div></div>`}`;
+   ${kitchenOnly===true?'':rcpt(o)}`;
   /* v5.53 เลือกได้ว่าปริ้นใบไหน กี่ใบ */
   const P=prnCfg(),sl=[..._d.children],out=[];
-  if(P.kit&&sl[0])for(let n=0;n<P.kn;n++)out.push(sl[0].outerHTML);
-  if(P.q&&sl[1])out.push(sl[1].outerHTML);
+  if(P.kit&&sl[0]&&kitchenOnly!=='rc')for(let n=0;n<P.kn;n++)out.push(sl[0].outerHTML);
+  if((P.q||kitchenOnly==='rc')&&sl[1])out.push(sl[1].outerHTML);
   o.printed=true;saveDB();
   if(out.length)prnOut(out);
 }
 /* v5.53 เครื่องพิมพ์ · ตั้งแยกแต่ละเครื่อง (ไม่ลงชีท) · 58/80 มม. · เบราว์เซอร์ หรือ Star PassPRNT */
-function prnCfg(){return Object.assign({w:80,via:'web',kit:true,q:true,kn:1,big:false},DB.prn||{})}
+function prnCfg(){return Object.assign({w:80,via:'web',kit:true,q:true,kn:1,big:false,rc:true},DB.prn||{})}
 function prnOut(arr){const P=prnCfg();
   if(P.via==='pass'){const f=P.big?30:24,W=P.w===58?384:576;
-    const css='body{margin:0;width:'+W+'px;font:'+f+'px/1.4 Prompt,Thonburi,sans-serif;color:#000}.slip{padding:4px 0 16px}.slip h4{margin:0;font-size:'+(f+2)+'px;text-align:center}.slip .no{font-size:'+(f*3)+'px;font-weight:700;text-align:center;line-height:1.1}.slip .c{text-align:center}.slip .r{display:flex;justify-content:space-between;gap:12px}.slip hr{border:0;border-top:2px dashed #000;margin:8px 0}.slip .bg{font-size:'+(f+6)+'px;font-weight:700}.cut{border-top:3px dashed #000;margin:24px 0;text-align:center}';
+    const css='body{margin:0;width:'+W+'px;font:'+f+'px/1.4 Prompt,Thonburi,sans-serif;color:#000}.slip{padding:4px 0 16px}.slip h4{margin:0;font-size:'+(f+2)+'px;text-align:center}.slip .no{font-size:'+(f*3)+'px;font-weight:700;text-align:center;line-height:1.1}.slip .c{text-align:center}.slip .r{display:flex;justify-content:space-between;gap:12px}.slip hr{border:0;border-top:2px dashed #000;margin:8px 0}.slip .bg{font-size:'+(f+6)+'px;font-weight:700}.slip .r3{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px}.slip .r3>span:last-child{text-align:right}.slip .sm{font-size:.85em}.slip.rc .no{font-size:'+(f*2.2)+'px}.cut{border-top:3px dashed #000;margin:24px 0;text-align:center}';
     const html='<html><head><meta charset="utf-8"><style>'+css+'</style></head><body>'+arr.join('<div class="cut">✂</div>')+'</body></html>';
     location.href='starpassprnt://v1/print/nopreview?back='+encodeURIComponent(location.href)+'&size='+(P.w===58?'2':'3')+'&html='+encodeURIComponent(html);return}
   let st=document.getElementById('prnsty');if(!st){st=document.createElement('style');st.id='prnsty';document.head.appendChild(st)}
@@ -883,6 +909,7 @@ function vPrn(){const P=prnCfg();const seg=(k,opts)=>'<div class="pmseg">'+opts.
     <div class="srow"><div class="n">ปริ้นใบครัว</div><button class="sw${P.kit?' on':''}" data-act="prn" data-v="kit:t" aria-label="ปริ้นใบครัว"></button></div>
     ${P.kit?`<div class="srow pmode"><div class="n">จำนวนใบครัว</div>${seg('kn',[[1,'1 ใบ'],[2,'2 ใบ'],[3,'3 ใบ']])}</div>`:''}
     <div class="srow"><div class="n">ปริ้นบัตรคิว / ใบรายการให้ลูกค้า<small>ออเดอร์หน้าร้าน</small></div><button class="sw${P.q?' on':''}" data-act="prn" data-v="q:t" aria-label="ปริ้นบัตรคิว"></button></div>
+    <div class="srow"><div class="n">ปริ้นใบเสร็จหลังรับเงิน<small>ใบเสร็จเต็ม: ร้าน · รายการ · ส่วนลด · รับเงิน / เงินทอน</small></div><button class="sw${P.rc?' on':''}" data-act="prn" data-v="rc:t" aria-label="ปริ้นใบเสร็จหลังรับเงิน"></button></div>
     <div class="srow"><div class="n">ตัวหนังสือใหญ่<small>อ่านง่ายในครัว</small></div><button class="sw${P.big?' on':''}" data-act="prn" data-v="big:t" aria-label="ตัวหนังสือใหญ่"></button></div>
     <div class="srow"><div class="n">ทดสอบเครื่องพิมพ์<small>ปริ้นใบครัวตัวอย่าง</small></div><button class="bt" data-act="tprint">ทดสอบปริ้น</button></div>
     <div class="muted">${P.via==='pass'?'กดปริ้นแล้วจะสลับไปแอป PassPRNT แล้วกลับมาเอง · ครั้งแรกเครื่องจะถามว่าให้เปิดแอปไหม กด อนุญาต':'อยากให้ออกทันทีไม่ต้องกดยืนยัน: เปิดแอปจากทางลัด Chrome ที่เพิ่ม --kiosk-printing · เปลี่ยนเครื่องพิมพ์ = เปลี่ยนเครื่องค่าเริ่มต้นใน Windows'}</div></div>`}
@@ -1423,7 +1450,7 @@ const A={
     if(mem){const rp=(M.rd||0)*DB.pt.rp,rb=(M.rd||0)*DB.pt.rb;earn=Math.floor(T/DB.pt.per);mem.pts=mem.pts-rp+earn;mem.spent=(mem.spent||0)+T;mem.visits=(mem.visits||0)+1;mem.last=now;
       if(rb){os[0].total-=rb;os[0].redeem={pts:rp,baht:rb}}os.forEach(o=>o.mem=mem.id);
       qOp({type:'add',tab:'สมาชิก',id:mem.id,inc:{'แต้ม':earn-rp,'ยอดซื้อ':T,'มากี่ครั้ง':1},set:{'ล่าสุด':fmtD(now)}});setTimeout(()=>toast(` + แต้ม · รวม  แต้ม`),900)}
-    os.forEach(wSale);saveDB();V.modal=null;V.view='board';render();
+    os.forEach(wSale);saveDB();V.modal=null;V.view='board';render();if(prnCfg().rc)setTimeout(()=>printRc(os),300);
     if(v==='call')callQ(os[0]);else toast(v==='close'?`ชำระแล้ว · ${label(os[0])} เรียบร้อย`:'ชำระแล้ว · กด "เรียกคิว" เมื่ออาหารเสร็จ')},
   st(v){V.st=v;render()},
   gostock(){V.view='set';V.st='stock';V.modal=null;render();scrollTo(0,0)},
