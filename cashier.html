@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.75</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.76</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.75';
+const VER='5.76';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1563,7 +1563,7 @@ const A={
   sinc(id){P.addon[id]=Math.min(20,P.addon[id]+1);render()},
   sdec(id){P.addon[id]=Math.max(0,P.addon[id]-1);render()},
   gnocid(){V.lerr='ยังไม่ได้ตั้ง Google Client ID · เจ้าของร้านใส่ได้ที่ ตั้งค่า → พนักงาน';render()},
-  /* v5.63 รหัสพนักงาน */pk(d){if(V.plock&&Date.now()<V.plock){V.lerr='ใส่ผิดหลายครั้ง · รอ '+Math.ceil((V.plock-Date.now())/1000)+' วินาที';render();return}V.pin=((V.pin||'')+d).slice(0,6);V.lerr='';render()},
+  /* v5.63 รหัสพนักงาน */pk(d){if(V.plock&&Date.now()<V.plock){V.lerr='ใส่ผิดหลายครั้ง · รอ '+Math.ceil((V.plock-Date.now())/1000)+' วินาที';render();return}V.pin=((V.pin||'')+d).slice(0,6);V.lerr='';/* v5.76 รหัสถูก = เข้าเลย ไม่ต้องกด ✓ · ครบ 6 หลักแล้วไม่ตรง = แจ้งผิด */const U=DB.users||[],p=V.pin;if(U.length&&p.length>=4&&(U.some(x=>x.h===pinH(p))||p.length===6)){A.pok();return}render()},
   pbk(){V.pin=(V.pin||'').slice(0,-1);render()},
   /* v5.65 PIN ใครของใคร · ไม่มีใครเลย = ตั้งรหัสเจ้าของร้าน */pok(){const p=V.pin||'';if(V.plock&&Date.now()<V.plock){A.pk('');return}
    if(p.length<4){V.lerr='รหัสต้องมี 4–6 หลัก';render();return}
