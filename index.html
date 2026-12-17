@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFE27A">
-<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.49</title>
+<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.50</title>
 <link rel="icon" id="fav">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -390,7 +390,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 .rnet{font-weight:700;font-size:16px}
 .rpay{text-align:center;font-size:12px;color:#555;line-height:1.4}.rpay b{display:block;font-size:14px;color:#111}
 .rft{text-align:center;font-size:12px;color:#444;line-height:1.5}
-.rcpt .ppq{margin:8px auto 2px;border:1.5px solid #333}/* v8.0 เมนูตาม FoodStory */.pic.full{padding:0;background:#111}.pic.full img{object-fit:cover}.card.off{opacity:.55;filter:grayscale(.6)}.offt{font-size:11px;font-weight:600;color:#C0362C;border:1px solid #F1B5AE;border-radius:6px;padding:1px 6px;background:#FFF1EF}.tabs{overflow-x:auto;scrollbar-width:none}.tabs .tab{white-space:nowrap;flex:none}/* v8.1 รูป FoodStory: พื้นเหลืองเหมือนกัน เห็นเต็มรูป */.pic.full{background:var(--y2);padding:0;display:grid;place-items:center}.pic.full img{width:80%;height:80%;object-fit:cover;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.18)}.rthumb[src*="/fs/"],.fo img[src*="/fs/"]{object-fit:contain;background:var(--y2)}/* v9.2 โต๊ะว่างเขียว · มีลูกค้าแดง */
+.rcpt .ppq{margin:8px auto 2px;border:1.5px solid #333}/* v8.0 เมนูตาม FoodStory */.pic.full{padding:0;background:#111}.pic.full img{object-fit:cover}.card.off{opacity:.6;filter:grayscale(1)}.offt{font-size:11px;font-weight:600;color:#C0362C;border:1px solid #F1B5AE;border-radius:6px;padding:1px 6px;background:#FFF1EF}.tabs{overflow-x:auto;scrollbar-width:none}.tabs .tab{white-space:nowrap;flex:none}/* v8.1 รูป FoodStory: พื้นเหลืองเหมือนกัน เห็นเต็มรูป */.pic.full{background:var(--y2);padding:0;display:grid;place-items:center}.pic.full img{width:80%;height:80%;object-fit:cover;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.18)}.rthumb[src*="/fs/"],.fo img[src*="/fs/"]{object-fit:contain;background:var(--y2)}/* v9.2 โต๊ะว่างเขียว · มีลูกค้าแดง */
 .tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .tbtn small{font-size:12px;font-weight:600;margin-top:2px}
 .tbtn.free{background:#DDF3E4!important;color:#14663A}.tbtn.busy{background:#FBD9D9!important;color:#A12626}
@@ -492,7 +492,7 @@ body .tabs .tab{min-width:0!important;padding:6px 2px!important;white-space:nowr
 <body>
 <div id="app"></div>
 <script>/* v9.6 ที่เก็บข้อมูลปลอดภัย: ถ้าเบราว์เซอร์บล็อก storage ให้ใช้หน่วยความจำแทน */window.KWStore=function(n){const C=window.__kwS||(window.__kwS={});if(C[n])return C[n];return C[n]=(function(){try{const s=window[n];s.setItem('__kw','1');s.removeItem('__kw');return s}catch(e){const m={};return{getItem:k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})()};</script><script>
-const VER='12.49';
+const VER='12.50';
 /* v11.21 เวลาเปิด–ปิดร้าน: ค่าเริ่มต้น · ร้านตั้งเองได้ที่แคชเชียร์ > ตั้งค่า > ร้าน */
 const HOURS={open:'09:00',close:'20:00',shut:false};
 const hmm=s=>{const[a,b]=String(s||'0:0').split(':');return(+a||0)*60+(+b||0)};
@@ -737,7 +737,7 @@ const UI_EN={'📥 บันทึกบัตรคิวเป็นรูป'
 'ใบสั่งอาหาร':'Order slip','ทานที่ร้าน ':'Dine in','สแกนจ่ายพร้อมเพย์':'Scan to pay (PromptPay)','ตัวอย่าง':'Sample','ยอดขึ้นในแอปธนาคารอัตโนมัติ · แจ้งสลิปที่เคาน์เตอร์':'Amount fills in automatically · show the slip at the counter',
 'รายการ':'Item','ราคา':'Price','จำนวน':'Qty','รวม (บาท)':'Total (THB)','ยอดชำระ':'Amount due','** ขอบคุณที่ใช้บริการ **':'** Thank you **','รออาหารที่โต๊ะได้เลย':'Your food will be served at your table','แคปหน้าจอนี้ไว้ แล้วแสดงเลขคิวตอนรับอาหาร':'Take a screenshot and show your queue number at pick-up',
 'สั่งออเดอร์ใหม่':'New order','  - จัดเป็นเค้กแซลมอน':'  - Made into a salmon cake','- จัดเป็นเค้กแซลมอน':'- Made into a salmon cake','ชำระที่เคาน์เตอร์':'Pay at the counter','ตอนรับอาหาร':'at pick-up','ตอนทานเสร็จ':'after your meal','เงินสด หรือ สแกนโอน':'cash or QR transfer','· เงินสด หรือ สแกนโอน':'· cash or QR transfer','เงินสด บัตร หรือ สแกน QR':'cash, card or QR','· เงินสด บัตร หรือ สแกน QR':'· cash, card or QR',
-'ดู / แก้รายการ':'View / edit','ซ่อนรายการ':'Hide list','เปลี่ยน':'Change','ล้าง':'Clear','ของแถม':'Free item','ของแถมรายการสุดท้าย':'Last free item','เลือกของแถม':'Pick free item','สั่งเป็นเค้ก':'Order as cake','จัดเป็นเค้กแล้ว ✓':'Cake ✓','งดขายชั่วคราว':'Sold out',
+'ดู / แก้รายการ':'View / edit','ซ่อนรายการ':'Hide list','เปลี่ยน':'Change','ล้าง':'Clear','ของแถม':'Free item','ของแถมรายการสุดท้าย':'Last free item','เลือกของแถม':'Pick free item','สั่งเป็นเค้ก':'Order as cake','จัดเป็นเค้กแล้ว ✓':'Cake ✓','งดขายชั่วคราว':'Sold out','หมด':'Sold out',
 'ต่อจากเซ็ต':'continued','อีก':'Add','ชิ้น ได้แถมเพิ่ม 1 ชิ้น':'more pcs = 1 more free','เลือก':'Pick','กรุณาเลือก':'Please choose','ไปสรุปออเดอร์':'Go to review','ซูชิ':'Sushi','บาท':'THB','นาที':'min','ซูชิครบ 10 ชิ้น ได้ฟรี 1 ชิ้น':'10 sushi = 1 free',
 'เลือกความสุข เลือกซูชิ 🍣':'Choose happiness, choose sushi 🍣','สดทุกคำ อร่อยทุกชิ้น 🍣':'Fresh in every bite 🍣','ซูชิสดใหม่ ใส่ใจทุกคน 🍣':'Fresh sushi, made with care 🍣','ไม่ได้ติดหรู แค่ติดซูชิ 🍣':'Not fancy, just hooked on sushi 🍣','เรื่องรักพักก่อน กินซูชิก่อนแล้วกัน 🍣':'Love can wait, sushi first 🍣','วัตถุดิบดี ความอร่อยก็มา 🍣':'Good ingredients, great taste 🍣','อร่อยเต็มคำ คุ้มเต็มใจ 🍣':'Tasty bites, great value 🍣','ทุกชิ้นมีคุณภาพ ทุกคำมีความสุข 🍣':'Quality in every piece 🍣','ความฟินอยู่ตรงหน้า แค่คว้าตะเกียบ 🍣':'Joy is right here, grab your chopsticks 🍣','ทุกหน้าคือความอร่อย 🍣':'Every topping is delicious 🍣','จัดเต็มทุกหน้า ราคาโดนใจ 🍣':'Generous toppings, friendly prices 🍣','ถ้าใจเราผอม ซูชิกี่กล่องก็ไหว 🍣':'There is always room for sushi 🍣','ไม่ได้เจ้าชู้ แค่ชอบหลายหน้า 🍣':'Can\'t pick just one topping 🍣','ของอร่อยไม่ต้องรอเทศกาล 🍣':'No need to wait for a holiday 🍣','แวะมาชิม แล้วจะยิ้มกลับไป 🍣':'Come taste, leave smiling 🍣'};
 const RX_EN=[[/^ในตะกร้า (\d+)$/,'In cart: $1'],[/^เพิ่ม (.+) แล้ว$/,(m,n)=>'Added '+(nmEn(n)||n)],
@@ -793,6 +793,10 @@ function busyTables(){
   if(Array.isArray(BUSY_SHEET))return BUSY_SHEET;
   try{const d=JSON.parse(KWStore("localStorage").getItem('kw_pos_v1')||'{}');return [...new Set((d.orders||[]).filter(o=>!o.closed&&!o.paid&&o.mode==='dine'&&o.table).map(o=>+o.table))]}catch(e){return []}
 }
+/* v12.50 เมนูหมด: แคชเชียร์ปิดเมนู (ชีท เมนู · เปิดขาย=ไม่) → ลูกค้าเห็นภาพสีเทา "หมด" · เช็กทุก 1 นาที + ตอนกลับมาเปิดแอป */
+MENU.forEach(m=>m.off0=m.off);
+async function loadOff(){try{if(!SYNC.gas)return;const j=await(await fetch(SYNC.gas+'?action=menuoff&_='+Date.now())).json();if(!j||!j.ok||!Array.isArray(j.off))return;const O=new Set(j.off.map(String));let ch=false;const gone=[];MENU.forEach(m=>{const v=m.off0||O.has(m.id);if(v!==m.off){m.off=v;ch=true;if(v&&S.cart[m.id]){delete S.cart[m.id];gone.push(m.name)}}});if(gone.length){syncSeq(S);toast(gone.join(', ')+' หมดแล้ว · นำออกจากตะกร้า')}if(ch)render()}catch(e){}}
+setTimeout(loadOff,0);setInterval(loadOff,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)loadOff()});
 loadPromo();/* v11.21 เช็กเวลาเปิดทุกนาที */let _wasOpen=shopOpen();setInterval(()=>{loadPromo();const o=shopOpen();if(o!==_wasOpen){_wasOpen=o;if(S.screen==='start'||S.screen==='review')render()}},30000);addEventListener('storage',e=>{if(e.key==='kw_pos_v1')loadPromo();if(e.key==='kw_pos_v1'&&(S.screen==='table'||S.showT))render()});
 setInterval(()=>{if(S.screen==='table'||S.showT)render()},15000);function vTable(){
   return `${mHead()}<div class="rtop"><div class="narrow"><button class="back" data-act="toStart">${IC.back}กลับ</button><h2>เลือกเลขโต๊ะ</h2><span style="width:60px"></span></div></div>
@@ -961,7 +965,7 @@ function hintHTML(cls){if(PROMO.mode==='cheap'){const c=calc();return `<div clas
   /* v11.19 เอาเค้กแซลมอนออก */if(m.price==null){S.cake=false;return ''}if(0)return `<div class="card c-${m.cls}${S.cake?' has':''}">${S.cake?'<div class="badge">✓</div>':''}${pic(m)}
     <div class="body"><div class="nm">${esc(m.name)}</div><div class="muted">ราคาตามชิ้นที่เลือก</div>
     <button class="cakebtn" data-act="cake">${S.cake?'จัดเป็นเค้กแล้ว ✓':'สั่งเป็นเค้ก'}</button></div></div>`;
-  if(m.off)return `<div class="card c-${m.cls} off">${pic(m)}<div class="body"><div class="nm">${esc(m.name)}</div><div class="foot"><span class="pr num">${baht(m.price)}</span><span class="offt">งดขายชั่วคราว</span></div></div></div>`;
+  if(m.off)return `<div class="card c-${m.cls} off">${pic(m)}<div class="body"><div class="nm">${esc(m.name)}</div><div class="foot"><span class="pr num">${baht(m.price)}</span><span class="offt">หมด</span></div></div></div>`;
   /* v12.46 เอาแถบ ×จำนวน บนรูปออก · กดแล้วยังเห็นราคา */return `<div class="card c-${m.cls}${q?' has':''}">
     ${IMG(m)===BLANK?pic(m):`<div class="zpic" data-act="zoom" data-id="${m.id}" role="button" aria-label="ดูรูปใหญ่">${pic(m)}<span class="zi">⤢</span></div>`}
     <div class="body">
@@ -1100,7 +1104,7 @@ const A={
   toStart(){S.screen='start';render()},
   /* v11.21 แตะรูปเมนู = ดูรูปใหญ่ */
   zoom(id){const m=BY[id];if(!m)return;zClose();const d=document.createElement('div');d.id='zoomv';d.className='zoomv';
-    d.innerHTML=`<div class="zbox"><button class="zx" aria-label="ปิด" data-act="zClose">✕</button><img src="${IMG(m)}" alt="${esc(m.name)}"><div class="zb"><div><b>${esc(m.name)}</b><span class="num">${baht(m.price)}${m.sushi?' <small>/ ชิ้น</small>':''}</span>${(S.cart[id]||0)?`<small class="zq">ในตะกร้า ${S.cart[id]}</small>`:''}</div>${m.off?'<span class="offt">งดขายชั่วคราว</span>':`<button class="zadd" data-act="zAdd" data-id="${id}">${IC.plus}เพิ่ม</button>`}</div></div>`;
+    d.innerHTML=`<div class="zbox"><button class="zx" aria-label="ปิด" data-act="zClose">✕</button><img src="${IMG(m)}" alt="${esc(m.name)}"><div class="zb"><div><b>${esc(m.name)}</b><span class="num">${baht(m.price)}${m.sushi?' <small>/ ชิ้น</small>':''}</span>${(S.cart[id]||0)?`<small class="zq">ในตะกร้า ${S.cart[id]}</small>`:''}</div>${m.off?'<span class="offt">หมด</span>':`<button class="zadd" data-act="zAdd" data-id="${id}">${IC.plus}เพิ่ม</button>`}</div></div>`;
     d.addEventListener('click',e=>{if(e.target===d)zClose()});document.body.appendChild(d);trDom(d)},
   zClose(){zClose()},
   zAdd(id){zClose();A.inc(id);toast('เพิ่ม '+BY[id].name+' แล้ว')},
