@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.12</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.13</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='6.12';
+const VER='6.13';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -994,7 +994,7 @@ const STAFF_ST=['stock','mem','qr'];/* v6.03 สต็อก + ป้าย QR �
 const GICON='<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const clientId=()=>(DB.gcid||GOOGLE_CLIENT_ID_DEFAULT||'').trim();
 const staffList=()=>(DB.staff||[]).map(e=>e.toLowerCase());
-/* v6.02 การ์ดยาว = ดรอปดาวน์ (ปิดไว้ก่อน · เปิดค้างตามที่กด) */const COLC=['สต็อกคงเหลือ','เปิด/ปิดเมนู (ของหมด)','เครื่องพิมพ์','บิล','วิธีชำระเงิน','ขายดี 10 อันดับ','ข้อมูลร้าน','ช่องทางติดต่อ','เวลาเปิด–ปิด (หน้าร้าน)','ใบเสร็จ','พนักงาน','เข้าด้วย Google','ร้าน','ข้อมูลในเครื่องนี้','LINE OA · สั่งล่วงหน้า','เพิ่มเมนูใหม่','เพิ่มรายการสต็อก','โปรหลัก','เพิ่มส่วนลดท้ายบิล','ส่วนลดท้ายบิล','กติกาแต้ม','สมัครสมาชิก'];
+/* v6.02 การ์ดยาว = ดรอปดาวน์ (ปิดไว้ก่อน · เปิดค้างตามที่กด) */const COLC=['📋 เช็คสต็อกประจำวัน','สต็อกคงเหลือ','เปิด/ปิดเมนู (ของหมด)','เครื่องพิมพ์','บิล','วิธีชำระเงิน','ขายดี 10 อันดับ','ข้อมูลร้าน','ช่องทางติดต่อ','เวลาเปิด–ปิด (หน้าร้าน)','ใบเสร็จ','พนักงาน','เข้าด้วย Google','ร้าน','ข้อมูลในเครื่องนี้','LINE OA · สั่งล่วงหน้า','เพิ่มเมนูใหม่','เพิ่มรายการสต็อก','โปรหลัก','เพิ่มส่วนลดท้ายบิล','ส่วนลดท้ายบิล','กติกาแต้ม','สมัครสมาชิก'];
 function colCards(){const O=V.cOpen=V.cOpen||{};document.querySelectorAll('.card').forEach(c=>{const h=c.firstElementChild;if(!h||h.tagName!=='H3'||c.classList.contains('col'))return;const k=((h.firstChild&&h.firstChild.nodeType===3)?h.firstChild.nodeValue:'').trim();if(!COLC.includes(k))return;c.classList.add('col');c.dataset.ck=k;if(!O[k])c.classList.add('shut');h.insertAdjacentHTML('beforeend','<span class="tdar"><span class="cpc">ดูรายการ ▾</span><span class="cpo">ซ่อน ▴</span></span>')})}
 document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.card.col>h3:first-child');if(!h)return;const c=h.parentNode,O=V.cOpen=V.cOpen||{};O[c.dataset.ck]=c.classList.toggle('shut')?0:1});
 function authed(){return DB.auth&&DB.auth.exp>Date.now()}
@@ -1453,7 +1453,7 @@ function ckFinal(s){const c=CK[s.id]||{},st=+s.qty||0;if(c.r!==undefined&&c.r!==
 window.ckIn=function(el){const id=el.dataset.ck,k=el.dataset.k,c=CK[id]=CK[id]||{};c[k]=el.value.trim();const s=(DB.stock||[]).find(x=>x.id===id),row=el.closest('.ckr'),r=row&&row.querySelector('[data-k="r"]');if(s&&r)r.placeholder=fq(ckFinal(s));if(row)row.classList.toggle('ckon',ckHas(c));const n=$('#ckn');if(n)n.textContent='กรอกแล้ว '+Object.values(CK).filter(ckHas).length+' รายการ'};
 window.ckKey=function(e,el){if(e.key!=='Enter')return;e.preventDefault();const all=[...document.querySelectorAll('.ckr:not([hidden]) .cki[data-k="'+el.dataset.k+'"]')],i=all.indexOf(el);if(all[i+1]){all[i+1].focus();all[i+1].scrollIntoView({block:'center',behavior:'smooth'})}else el.blur()};
 window.ckFilter=function(){const q=(V.ckq||'').trim();document.querySelectorAll('.ckr').forEach(r=>r.hidden=!!q&&!r.dataset.n.includes(q))};
-function vStockCheck(){const L=DB.stock||[],miss=SKPAPER.filter(n=>!L.some(s=>s.name===n)).length,ed=V.ckEd,q=(V.ckq||'').trim();
+function vStockCheck(){/* v6.13 ดรอปดาวน์ · เปิดไว้ก่อน */{const O=V.cOpen=V.cOpen||{};if(!('📋 เช็คสต็อกประจำวัน' in O))O['📋 เช็คสต็อกประจำวัน']=1}const L=DB.stock||[],miss=SKPAPER.filter(n=>!L.some(s=>s.name===n)).length,ed=V.ckEd,q=(V.ckq||'').trim();
   return `<div class="card ckc"><h3>📋 เช็คสต็อกประจำวัน <span class="muted">${new Date().toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})} · ${L.length} รายการ</span></h3>
   ${miss?`<div class="ckseed"><span>ยังไม่มีรายการตามใบเช็ค stock ${miss} รายการ</span><button class="bt pri" data-act="ckseed">+ ใส่รายการตามใบ</button></div>`:''}
   ${L.length?`<div class="ckbar"><input id="ckq" placeholder="🔍 ค้นหารายการ" value="${esc(V.ckq||'')}" oninput="V.ckq=this.value;ckFilter()"><span class="muted" id="ckn">กรอกแล้ว ${Object.values(CK).filter(ckHas).length} รายการ</span><button class="bt" data-act="cked">${ed?'✓ แก้เสร็จ':'✏️ แก้ไขรายการ'}</button></div>
