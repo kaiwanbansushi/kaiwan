@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.90</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.91</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.90';
+const VER='5.91';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1313,7 +1313,7 @@ function vSales(){
       <tr><td>ส่วนลด · ของฟรี · ใช้แต้ม</td><td class="r">${dis?'−'+baht(dis):baht(0)}</td></tr>
       <tr class="b"><td>ยอดสุทธิ</td><td class="r">${baht(sum)}</td></tr>
       <tr><td>เงินสด</td><td class="r">${baht(cash)}</td></tr>
-      <tr><td>อื่นๆ (โอน · บัตร · QR · LINE MAN)</td><td class="r">${baht(sum-cash)}</td></tr>
+      ${(()=>{/* v5.91 แยก โอน QR · บัตร */const pp=B.filter(b=>b.m==='pp').reduce((a,b)=>a+b.total,0),cd=B.filter(b=>b.m==='card').reduce((a,b)=>a+b.total,0),ot=sum-cash-pp-cd;return `<tr><td>โอน QR</td><td class="r">${baht(pp)}</td></tr><tr><td>บัตร</td><td class="r">${baht(cd)}</td></tr>${ot?`<tr><td>อื่นๆ (LINE MAN · EDC)</td><td class="r">${baht(ot)}</td></tr>`:''}`})()}
       <tr><td>บิลยกเลิก</td><td class="r">${VD.length} บิล · ${baht(vdA)}</td></tr></table></div>
     <div class="card"><h3>บิล <span class="muted">${B.length} บิล</span></h3><div class="mtyp">${[['dine','ทานที่ร้าน'],['take','กลับบ้าน'],['lm','LINE MAN']].map(([k,l])=>`<div><small>${l}</small><b>${MT[k].n} บิล</b><small>${baht(MT[k].v)}</small></div>`).join('')}</div>
      <h3 style="margin-top:18px">พนักงานรับเงิน</h3><div class="bars">${bars(byB,{})}</div></div></div>
