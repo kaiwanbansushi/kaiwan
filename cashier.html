@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.71</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.72</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.71';
+const VER='5.72';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -913,6 +913,13 @@ function rcpt(o){const S=shopInfo(),P=o.paid&&o.pay,d=new Date(P&&P.at||o.at),tb
     ${S.f?`<hr><div class="c">${esc(S.f)}</div>`:''}</div>`}
 /* v5.64 ปริ้นใบเสร็จหลังรับเงิน (รวมเป็นงานเดียว) */
 function printRc(os){const a=os.filter(o=>o.ch!=='lineman').map(rcpt);if(a.length)prnOut(a)}
+/* v5.72 ใบครัวตอนแก้ไข / ยกเลิก: หัวใหญ่ แยก ➕ เพิ่ม / ❌ ไม่เอา ชัดๆ · ยกเลิกทั้งบิล = ปริ้นใบ "ยกเลิก ไม่ต้องทำ" */
+function printChg(o,kind,plus,minus){const P=prnCfg();if(!P.kit||o.ch==='lineman')return;
+  const L=(a,sg)=>a.map(x=>`<div class="r bg"><span>${esc(x.n)}</span><span>${sg}${x.q}</span></div>`).join('');
+  const hd=kind==='void'?`<div class="no" style="font-size:34px">❌ ยกเลิก</div><div class="no">${esc(label(o))}</div><div class="c bg">ไม่ต้องทำ · หยุดทำทันที</div>`:`<div class="no" style="font-size:34px">✏️ แก้ไข</div><div class="no">${esc(label(o))}</div><div class="c bg">ทำต่อจากใบเดิม</div>`;
+  const html=`<div class="slip"><h4>ใบครัว · ${o.mode==='dine'?'ทานที่ร้าน':'กลับบ้าน'}</h4>${hd}${o.cname?`<div class="c bg">${esc(o.cname)}</div>`:''}<div class="c">${tm(Date.now())}</div><hr>
+   ${plus.length?`<div class="bg">➕ เพิ่ม</div>${L(plus,'×')}${minus.length?'<hr>':''}`:''}${minus.length?`<div class="bg">❌ ${kind==='void'?'ยกเลิกทั้งหมด':'ไม่เอา (เอาออก)'}</div>${L(minus,kind==='void'?'×':'−')}`:''}</div>`;
+  const out=[];for(let n=0;n<P.kn;n++)out.push(html);if(out.length)prnOut(out)}
 function printSlip(o,kitchenOnly){
   const add=ADDONS.filter(a=>o.addon[a.id]).map(a=>`<div class="r"><span>${a.name} ${o.addon[a.id]*2} ซอง</span><span>${o.addon[a.id]*ADDON_PRICE}</span></div>`).join('');
   const _d=document.createElement('div');_d.innerHTML=`<div class="slip"><h4>ใบครัว · ${o.mode==='dine'?'ทานที่ร้าน':'กลับบ้าน'}${o.ch==='lineman'?' · LINE MAN':''}</h4><div class="no">${label(o)}</div>${o.cname?`<div class="no" style="font-size:22px">${esc(o.cname)}</div>`:''}<div class="c">${tm(o.at)}</div><hr>
@@ -1517,17 +1524,17 @@ const A={
   edsave(){const E=V.edit,o=E&&findO(E.id);if(!o||o.paid){V.edit=null;render();return}const n=edApply(o,E);
     if(!n.items.length){toast('ไม่มีรายการเหลือ · ถ้าลูกค้าไม่เอาแล้ว กด ยกเลิกทั้งบิล');return}
     const ids=[...new Set((o.items||[]).map(i=>i.id).concat(n.items.map(i=>i.id)))],add=[],rm=[];
-    ids.forEach(id=>{const a=((o.items||[]).find(i=>i.id===id)||{}).q||0,b=(n.items.find(i=>i.id===id)||{}).q||0,nm=BY[id]?BY[id].name:id;if(b>a)add.push({id,n:nm,p:BY[id]?BY[id].price:0,q:b-a});if(a>b)rm.push(nm+' ×'+(a-b))});
-    ADDONS.forEach(a=>{const d=(n.addon[a.id]||0)-((o.addon||{})[a.id]||0);if(d<0)rm.push(a.name+' ×'+(-d))});
+    ids.forEach(id=>{const a=((o.items||[]).find(i=>i.id===id)||{}).q||0,b=(n.items.find(i=>i.id===id)||{}).q||0,nm=BY[id]?BY[id].name:id;if(b>a)add.push({id,n:nm,p:BY[id]?BY[id].price:0,q:b-a});if(a>b)rm.push({n:nm,q:a-b})});
+    ADDONS.forEach(a=>{const d=(n.addon[a.id]||0)-((o.addon||{})[a.id]||0);if(d<0)rm.push({n:a.name+' (ซอง)',q:-d*2})});
     const ad={};ADDONS.forEach(a=>{const d=(n.addon[a.id]||0)-((o.addon||{})[a.id]||0);ad[a.id]=d>0?d:0});
     const fAdd=(n.free||[]).filter(f=>!(o.free||[]).some(x=>x.id===f.id&&x.s===f.s));
     if(!add.length&&!rm.length&&!fAdd.length&&!ADDONS.some(a=>ad[a.id])){V.edit=null;render();toast('ไม่มีอะไรเปลี่ยน');return}
     Object.assign(o,{items:n.items,addon:n.addon,free:n.free||[],disc:n.disc,promo:n.promo,fdisc:n.fdisc,fps:n.fps,total:n.total,edited:Date.now()});if(n.box)o.box=n.box;else delete o.box;
     if(o.fromSheet)qOp({type:'add',tab:'ออเดอร์ลูกค้า',keyCol:'เลขออเดอร์',id:String(o.id),inc:{},set:{'รายการ':itTxt(o),'ยอด':o.total}});
     saveDB();
-    if(DB.autoPrint&&o.ch!=='lineman')try{printSlip(Object.assign({},o,{items:add,free:fAdd,addon:ad,cake:false,box:null,note:'✏️ แก้ไขออเดอร์'+(add.length||fAdd.length?' · เพิ่มตามรายการ':'')+(rm.length?' · ❌ ไม่เอา: '+rm.join(', '):'')}),true)}catch(e){}
+    if(DB.autoPrint)try{printChg(o,'edit',add.map(i=>({n:i.n,q:i.q})).concat(fAdd.map(f=>({n:f.n+' (แถม)',q:f.q})),ADDONS.filter(a=>ad[a.id]).map(a=>({n:a.name+' (ซอง)',q:ad[a.id]*2}))),rm)}catch(e){}
     V.edit=null;render();toast('แก้ไข '+label(o)+' แล้ว · ยอดใหม่ '+baht(o.total))},
-  ocancel(id){const o=findO(id);if(!o||o.paid)return;if(!confirm('ยกเลิกบิล '+label(o)+' ('+baht(o.total)+') ?\nรายการนี้จะหายจากหน้าออเดอร์ (ยังไม่ได้รับเงิน)'))return;o.void=true;o.closed=true;o.closedAt=Date.now();wOrdPay(o,'❌ ยกเลิก');saveDB();render();toast('ยกเลิก '+label(o)+' แล้ว')},
+  ocancel(id){const o=findO(id);if(!o||o.paid)return;if(!confirm('ยกเลิกบิล '+label(o)+' ('+baht(o.total)+') ?\nรายการนี้จะหายจากหน้าออเดอร์ (ยังไม่ได้รับเงิน)'))return;o.void=true;o.closed=true;o.closedAt=Date.now();wOrdPay(o,'❌ ยกเลิก');if(DB.autoPrint)try{printChg(o,'void',[],(o.items||[]).map(i=>({n:i.n,q:i.q})).concat((o.free||[]).map(f=>({n:f.n+' (แถม)',q:f.q}))))}catch(e){}saveDB();render();toast('ยกเลิก '+label(o)+' แล้ว')},
   binc(id){P.box=P.box||{};P.box[id]=Math.min(P.cart[id]||0,(P.box[id]||0)+1);render()},
   bdec(id){P.box=P.box||{};P.box[id]=Math.max(0,(P.box[id]||0)-1);render()},
   payTable(t){openPay(active().filter(o=>o.mode==='dine'&&o.table===+t&&!o.paid).map(o=>o.id));render()},
