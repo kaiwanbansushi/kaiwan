@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.79</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.80</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.79';
+const VER='5.80';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -924,10 +924,10 @@ function printSlip(o,kitchenOnly){
   /* v5.79 ใบครัว: ชิ้นที่ฟรี (ถูกสุด) ขึ้นใต้รายการนั้น "– แถม X = 1" · จำนวนข้างบนรวมแถมแล้ว */const FN=((o.fdisc||cheapOn())&&(oPrices(o).length>=PROMO.buy||o.fdisc))?freeNames(o.items,o.fps):[];
   const add=ADDONS.filter(a=>o.addon[a.id]).map(a=>`<div class="r"><span>${a.name} ${o.addon[a.id]*2} ซอง</span><span>${o.addon[a.id]*ADDON_PRICE}</span></div>`).join('');
   const _d=document.createElement('div');_d.innerHTML=`<div class="slip"><h4>ใบครัว · ${o.mode==='dine'?'ทานที่ร้าน':'กลับบ้าน'}${o.ch==='lineman'?' · LINE MAN':''}</h4><div class="no">${label(o)}</div>${o.cname?`<div class="no" style="font-size:22px">${esc(o.cname)}</div>`:''}<div class="c">${tm(o.at)}</div><hr>
-    ${o.items.map(i=>{const f=FN.find(x=>x.n===i.n);return `<div class="r bg"><span>${esc(i.n)}</span><span>×${i.q}</span></div>${f?`<div class="r" style="padding-left:16px"><span>– แถม ${esc(i.n)}</span><span>= ${f.q}</span></div>`:''}`}).join('')}
+    ${o.items.map(i=>{const f=FN.find(x=>x.n===i.n);const bx=Math.min(+((o.box||{})[i.n])||0,i.q);return `<div class="r bg"><span>${esc(i.n)}</span><span>×${i.q}</span></div>${bx?`<div class="r" style="padding-left:16px;font-weight:600"><span>📦 ${bx>=i.q?'ใส่กล่องทั้งหมด':'ใส่กล่อง '+bx+' // ทานที่ร้าน '+(i.q-bx)}</span><span></span></div>`:''}${f?`<div class="r" style="padding-left:16px"><span>– แถม ${esc(i.n)}</span><span>= ${f.q}</span></div>`:''}`}).join('')}
     ${o.free.map(i=>`<div class="r bg"><span>${esc(i.n)} (แถม${i.s?' เซ็ต '+i.s:''})</span><span>×${i.q}</span></div>`).join('')}
     ${ADDONS.filter(a=>o.addon[a.id]).map(a=>`<div class="r"><span>${a.name}</span><span>${o.addon[a.id]*2} ซอง</span></div>`).join('')}
-    ${Object.keys(o.box||{}).length?`<hr><div class="bg">📦 ใส่กล่องกลับบ้าน</div>${Object.entries(o.box).map(([n,q])=>`<div class="r bg"><span>${esc(n)}</span><span>×${q}</span></div>`).join('')}`:''}
+
     ${o.cake?'<div class="bg">★ จัดเป็นเค้กแซลมอน</div>':''}${o.note?`<hr><div class="bg">หมายเหตุ: ${esc(o.note)}</div>`:''}</div>
    ${kitchenOnly===true?'':rcpt(o)}`;
   /* v5.53 เลือกได้ว่าปริ้นใบไหน กี่ใบ */
