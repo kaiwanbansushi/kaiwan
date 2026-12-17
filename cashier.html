@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.67</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.68</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -462,7 +462,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 /* v5.67 การ์ดคิวแบบย่อ + แก้ไขออเดอร์ */
 .oc.ocm{padding:10px 12px;gap:7px}.ocm .big{font-size:24px}.ocm .oh .ib{width:34px;height:34px}
 .osum{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:inherit;cursor:pointer;text-align:left}.osum span{font-weight:700;white-space:nowrap}
-.ocm .its{font-size:14px}.ovc{max-width:480px}/* v5.67 หน้าสั่งออเดอร์: ปุ่มเปลี่ยน + หมวด + ค้นหา ค้างด้านบนตอนเลื่อน */.ptop{position:sticky;top:var(--hh,64px);z-index:30;background:var(--bg);padding:8px 0 8px;margin-top:-8px;box-shadow:0 8px 8px -8px rgba(0,0,0,.12)}.ptop .search{margin-bottom:0}/* หน้ายอดขาย: แถบเลือกวัน/เดือน/ช่วง ค้างด้านบน */.sh.stk{position:sticky;top:var(--hh,64px);z-index:30;background:var(--bg);padding-top:10px;padding-bottom:10px;margin-top:-10px;box-shadow:0 8px 8px -8px rgba(0,0,0,.12)}.ovc .its{font-size:16px}.ovc .edf .pp{white-space:nowrap}
+.ocm .its{font-size:14px}.ovc{max-width:480px}/* v5.67 หน้าสั่งออเดอร์: ปุ่มเปลี่ยน + หมวด + ค้นหา ค้างด้านบนตอนเลื่อน */.ptop{position:sticky;top:var(--hh,64px);z-index:30;background:var(--bg);padding:8px 0 8px;margin-top:-8px;box-shadow:0 8px 8px -8px rgba(0,0,0,.12)}.ptop .search{margin-bottom:0}/* หน้ายอดขาย: แถบเลือกวัน/เดือน/ช่วง ค้างด้านบน */.sh.stk{position:sticky;top:var(--hh,64px);z-index:30;background:var(--bg);padding-top:10px;padding-bottom:10px;margin-top:-10px;box-shadow:0 8px 8px -8px rgba(0,0,0,.12)}.ovc .its{font-size:16px}.pmn{display:inline-block;background:rgba(255,255,255,.85);color:#1A1714;border-radius:6px;padding:0 6px;margin:0 2px;font-weight:800}.ovc .edf .pp{white-space:nowrap}
 .ocm .of{flex-direction:column;align-items:stretch;gap:8px;padding-top:8px}.ocm .ttr{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .pb3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pb3.one{grid-template-columns:1fr}.pb3 .pb{padding:9px 2px!important;font-size:13px!important;justify-content:center;gap:3px;min-width:0}.pb3 .pb svg{width:15px;height:15px;flex:none}
 .pb.edt{background:var(--w)!important;color:var(--ink,#222)!important}
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.67';
+const VER='5.68';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1051,7 +1051,7 @@ function vBoard(){
     <section class="col${V.bt==='take'?'':' hm'}"><h2>${esc(QT.find(x=>x[0]===V.qt)[1])} <span class="cnt">${take.length} คิว</span></h2><div class="colg">${take.map(cardTake).join('')||'<div class="empty">ยังไม่มีออเดอร์ในช่องนี้</div>'}</div></section>
     ${TABLES_ON||tk.length?'':'<!--'}<section class="col${V.bt==='dine'?'':' hm'}"><h2>ทานที่ร้าน <span class="cnt">${tk.length} โต๊ะ</span></h2><div class="colg">${tk.map(t=>cardTable(t,tables[t])).join('')||'<div class="empty">ยังไม่มีโต๊ะ</div>'}</div></section>${TABLES_ON||tk.length?'':'-->'}
    </div>
-   ${V.merge?(()=>{const os=(V.msel||[]).map(findO).filter(o=>o&&!o.paid);return `<div class="mbar2"><span>${os.length?`เลือก ${os.length} คิว · ${os.map(o=>'คิว '+o.no).join(', ')}`:'แตะ “เลือกรวมบิล” ที่คิวที่จะจ่ายรวมกัน'}</span><button class="bt pri" data-act="mergePay" ${os.length>1?'':'disabled'}>ชำระรวม ${os.length>1?baht(grpTotal(os)):''}</button></div>`})():''}
+   ${V.merge?(()=>{const os=(V.msel||[]).map(findO).filter(o=>o&&!o.paid);return `<div class="mbar2"><span>${os.length?`เลือก ${os.length} คิว · ${os.map(o=>'คิว '+qNo(o)).join(', ')}`:'แตะ “เลือกรวมบิล” ที่คิวที่จะจ่ายรวมกัน'}</span><button class="bt pri" data-act="mergePay" ${os.length>1?'':'disabled'}>ชำระรวม ${os.length>1?baht(grpTotal(os)):''}</button></div>`})():''}
    <!-- v5.11 รับอาหารแล้ว = จบ ไม่แสดงอะไร -->
    <div class="ver">แคชเชียร์ v${VER}</div></div>`;
 }
@@ -1201,10 +1201,11 @@ function vPay(){
   }else if(M.m==='card')right=`<div class="edc"><small>💳 กดยอดนี้ที่เครื่อง EDC แล้วรูด / เสียบ / แตะบัตร</small><b>${baht(T)}</b></div><div class="muted" style="text-align:center">เครื่องผ่านแล้ว กด รับเงิน ด้านล่าง</div>`;
   else right=`<div class="edc"><small>📱 กดยอดนี้ที่เครื่อง EDC แล้วเลือก QR</small><b>${baht(T)}</b></div><div class="muted" style="text-align:center">เครื่อง EDC ขึ้น QR ราคานี้ ให้ลูกค้าสแกนจากเครื่อง · เครื่องผ่านแล้ว กด รับเงิน ด้านล่าง</div>`;
   const short=M.m==='cash'&&M.recv&&recv<T?'disabled':'';
-  /* v5.8 ลูกค้ามาจ่ายที่เคาน์เตอร์ = อยู่ตรงนั้นแล้ว ไม่ต้องเรียกคิว */const btn=isTake?`<button class="bt pri" data-act="paydo" data-v="close" ${short}>รับเงิน · ส่งอาหารแล้ว</button><button class="bt" data-act="paydo" data-v="nocall" ${short}>รับเงิน · อาหารยังไม่เสร็จ (เรียกคิวทีหลัง)</button>`
-    :`<button class="bt pri" data-act="paydo" data-v="close" ${short}>รับเงิน · ปิดโต๊ะ</button>`;
+  /* v5.68 ปุ่มรับเงินบอกวิธีจ่ายที่เลือก (กันเลือกผิด เช่น ตั้งใจเงินสดแต่ปุ่ม QR โอนติดอยู่) */const mn=`<b class="pmn">${M.m==='pp'?'QR โอน':esc(METHODS[M.m]||M.m)}</b>`;
+  /* v5.8 ลูกค้ามาจ่ายที่เคาน์เตอร์ = อยู่ตรงนั้นแล้ว ไม่ต้องเรียกคิว */const btn=isTake?`<button class="bt pri" data-act="paydo" data-v="close" ${short}>รับเงิน ${mn} · ส่งอาหารแล้ว</button><button class="bt" data-act="paydo" data-v="nocall" ${short}>รับเงิน ${mn} · อาหารยังไม่เสร็จ (เรียกคิวทีหลัง)</button>`
+    :`<button class="bt pri" data-act="paydo" data-v="close" ${short}>รับเงิน ${mn} · ปิดโต๊ะ</button>`;
   return `<div class="mb"><div class="md">
-   <div class="mdl"><div class="mdh"><h3 style="font-size:22px">${os.length>1&&isTake?'รวมบิล '+os.map(o=>'คิว '+o.no).join(', '):label(o0)}</h3><span class="bd ${o0.ch}">${CHN[o0.ch]}</span></div>
+   <div class="mdl"><div class="mdh"><h3 style="font-size:22px">${os.length>1&&isTake?'รวมบิล '+[...new Set(os.map(o=>'คิว '+qNo(o)))].join(', '):label(o0)}</h3><span class="bd ${o0.ch}">${CHN[o0.ch]}</span></div>
     <div style="margin-top:10px">${Object.values(merged).map(i=>`<div class="li"><span>${esc(i.n)} ×${i.q}</span><span class="num">${baht(i.p*i.q)}</span></div>`).join('')}
     ${frees.map(i=>`<div class="li fr"><span>แถม: ${esc(i.n)} ×${i.q}</span><span>ฟรี</span></div>`).join('')}
     ${ADDONS.filter(a=>add[a.id]).map(a=>`<div class="li"><span>${a.name} ×${add[a.id]}</span><span class="num">${baht(add[a.id]*ADDON_PRICE)}</span></div>`).join('')}
