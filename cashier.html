@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.92</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.93</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.92';
+const VER='5.93';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -678,7 +678,7 @@ function spread(os){if(!cheapOn())return;if(os.some(o=>o.nofree)){os.forEach(o=>
 function freeNames(items,ps){const rem=(items||[]).filter(i=>BY[i.id]&&BY[i.id].sushi&&i.p!=null).map(i=>({n:i.n||BY[i.id].name,p:+i.p,q:+i.q}));const out={};(ps||[]).slice().sort((a,b)=>a-b).forEach(p=>{const it=rem.find(r=>r.q>0&&r.p===+p);if(it)it.q--;const k=it?it.n:'ซูชิ '+baht(p)+' (รอบก่อน)';(out[k]=out[k]||{n:k,p:+p,q:0}).q++});return Object.values(out)}
 const sumTxt=(cnt,n)=>`ซูชิจำนวน ${cnt} ชิ้น ได้รับซูชิฟรี ${n} ชิ้น`;
 const cartItems=c=>(c.items||[]).map(({m,q})=>({id:m.id,n:m.name,p:m.price,q}));
-const frLine=o=>{const cnt=oPrices(o).length,ps=o.fps||[];if((cnt<PROMO.buy&&!o.fdisc)||(!cheapOn()&&!o.fdisc))return '';return `<li class="fr"><b>🎁</b>${sumTxt(cnt,ps.length)}${o.fdisc?` <em>−${baht(o.fdisc)}</em>`:''}</li>`+freeNames(o.items,ps).map(i=>`<li class="fr"><b>${i.q}</b>ฟรี · ${esc(i.n)} <em>−${baht(i.p*i.q)}</em></li>`).join('')};
+const frLine=o=>{const cnt=oPrices(o).length,ps=o.fps||[];if((cnt<PROMO.buy&&!o.fdisc)||(!cheapOn()&&!o.fdisc))return '';/* v5.93 บรรทัดเดียวแบบใบเสร็จ: #Pro 10 free 1 · ชื่อของฟรี −฿ */const fn=freeNames(o.items,ps).map(i=>esc(i.n)+(i.q>1?' ×'+i.q:'')).join(', ');return `<li class="fr"><b>🎁</b>#Pro ${PROMO.buy} free ${PROMO.free}${fn?' · '+fn:''}${o.fdisc?` <em>−${baht(o.fdisc)}</em>`:''}</li>`};
 const boxLine=o=>{const b=Object.entries(o.box||{}).filter(([,q])=>q>0);return b.length?`<li class="bx">📦 ใส่กล่องกลับบ้าน: ${b.map(([n,q])=>esc(n)+' ×'+q).join(', ')}</li>`:''};
 /* ของแถม: เติมให้อัตโนมัติ (รายการราคาต่ำสุดที่สั่งเยอะสุด) แคชเชียร์เปลี่ยนได้ */
 function fixFree(c){const k=calcCart(c);autoFree(c,k.sets)}
@@ -1043,7 +1043,7 @@ function vHead(){
   <nav class="nav">${[['board','ออเดอร์',n],['order','สั่งออเดอร์'],['today','ยอดขายวันนี้'],...(isOwner()?[['sales','สรุปยอดขาย']]:[]),['stock','สต็อก',alertLow().length],['set','ตั้งค่า']].map(([k,l,b])=>`<button class="nv${(k==='stock'?V.view==='set'&&V.st==='stock':k==='set'?V.view==='set'&&V.st!=='stock':V.view===k)?' on':''}" data-act="view" data-v="${k}">${l}${b?`<i class="${k==='stock'?'lw':''}">${b}</i>`:''}</button>`).join('')}</nav>
   ${DB.auth?`<button class="lout" data-act="logout" title="ออกจากระบบ (${esc(DB.auth.email==='pin'?'รหัสพนักงาน':DB.auth.email)})" aria-label="ออกจากระบบ">${DB.auth.pic?`<img src="${esc(DB.auth.pic)}" alt="" referrerpolicy="no-referrer">`:''}<span>${DB.auth.email==='pin'?esc(DB.auth.name||'')+' · ':''}ออกจากระบบ</span></button>`:''}<button class="snd${DB.sound?' on':''}" data-act="sound" title="เปิด/ปิดเสียง" aria-label="เสียง">${DB.sound?IC.vol:IC.mute}</button></div></header>`;
 }
-const itemsHTML=o=>`<ul class="its">${o.items.map(i=>`<li><b>${i.q}</b>${esc(i.n)}</li>`).join('')}${o.free.map(i=>`<li class="fr"><b>${i.q}</b>${esc(i.n)} <em>แถม${i.s?' เซ็ต '+i.s:''}</em></li>`).join('')}${ADDONS.filter(a=>o.addon[a.id]).map(a=>`<li class="ex"><b>${o.addon[a.id]}</b>${a.name} (${o.addon[a.id]*2} ซอง)</li>`).join('')}${frLine(o)}${boxLine(o)}${o.cake?'<li class="ck">★ จัดเป็นเค้กแซลมอน</li>':''}${o.note?`<li class="nt">หมายเหตุ: ${esc(o.note)}</li>`:''}</ul>`;
+const itemsHTML=o=>`<ul class="its">${o.items.map(i=>`<li><b>${i.q}</b>${esc(i.n)}</li>`).join('')}${o.free.map(i=>`<li class="fr"><b>${i.q}</b>${esc(i.n)} <em>แถม${i.s?' เซ็ต '+i.s:''}</em></li>`).join('')}${ADDONS.filter(a=>o.addon[a.id]).map(a=>`<li class="ex"><b>${o.addon[a.id]}</b>${a.name} (${o.addon[a.id]*2} ซอง)</li>`).join('')}${boxLine(o)}${o.cake?'<li class="ck">★ จัดเป็นเค้กแซลมอน</li>':''}${o.note?`<li class="nt">หมายเหตุ: ${esc(o.note)}</li>`:''}${frLine(o)/* v5.93 ไว้ท้ายสุด ก่อนยอด */}</ul>`;
 function slipClose(){const d=document.getElementById('slipv');if(d)d.remove()}
 const lineInfo=o=>cnTag(o)+(o.line?`<div class="lninfo"><span class="lnn">LINE</span>คุณ${esc(o.line.name||'')}</div>`:'');/* v5.45 ไม่แสดงเวลามารับ */
 const payPill=o=>!o.paid&&o.payReq==='pp'?`<span class="pp wait">โอนแล้ว · รอตรวจ</span>${o.slip?`<button class="link" data-act="slipv" data-id="${o.id}">ดูสลิป</button>`:''}`:o.paid?`<span class="pp ok">จ่ายแล้ว · ${METHODS[o.pay.m]}</span>`:'<span class="pp no">ยังไม่จ่าย</span>';
