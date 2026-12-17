@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.65</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.66</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -464,7 +464,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.65';
+const VER='5.66';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -783,6 +783,9 @@ const wUp=(k,o)=>{if(o)qOp({type:'upsert',tab:WTAB[k],id:o.id,row:ROW[k](o)})};
 const wDel=(k,id)=>qOp({type:'delete',tab:WTAB[k],id});
 const wCfg=(label,v)=>qOp({type:'upsert',tab:'ตั้งค่า',keyCol:'หัวข้อ',id:label,row:{'ค่า':v}});
 const PTLBL={per:'แต้ม: ซื้อกี่บาทได้ 1 แต้ม',rp:'แต้ม: ใช้กี่แต้มแลก',rb:'แต้ม: แลกได้กี่บาท'};
+/* v5.66 ชีท ออเดอร์ลูกค้า: อัปเดตช่อง "จ่าย" เมื่อรับเงิน / ยกเลิก (แก้เฉพาะแถวที่มีอยู่ ไม่เพิ่มแถวใหม่) */
+function wOrdPay(o,txt){if(!o||!(o.fromSheet||o.ch==='qr'))return;qOp({type:'add',tab:'ออเดอร์ลูกค้า',keyCol:'เลขออเดอร์',id:String(o.id),inc:{},set:{'จ่าย':txt}})}
+const payTxt=o=>'✅ จ่ายแล้ว · '+(METHODS[o.pay.m]||o.pay.m)+' · '+tm(o.pay.at)+(o.pay.by?' · '+o.pay.by:'');
 function wSale(o){const mem=o.mem&&findMem(o.mem);qOp({type:'append',tab:'ยอดขาย',row:{'เลขบิล':o.id,'พนักงาน':(o.pay&&o.pay.by)||'','วันเวลา':fmtD(o.pay.at),'ช่องทาง':CHN[o.ch],'แบบ':o.mode==='dine'?'ทานที่ร้าน':'กลับบ้าน','คิว/โต๊ะ':label(o),
   'รายการ':o.items.map(i=>i.n+' x'+i.q).concat(o.free.map(i=>'แถม'+(i.s?'(เซ็ต'+i.s+')':'')+' '+i.n+' x'+i.q)).join(', '),'ส่วนลด':(o.disc||0)+(o.redeem?o.redeem.baht:0),'ยอด':o.total,'วิธีจ่าย':METHODS[o.pay.m],'สมาชิก':mem?"'"+mem.phone:''}})}
 let flushing=false;
@@ -814,7 +817,7 @@ async function pullOrders0(){
   try{const r=await fetch(`${DB.gas}?action=orders&key=${encodeURIComponent(DB.gkey||'')}&since=${DB.pullAt||0}&_=${Date.now()}`);const j=await r.json();
     if(!j||!j.ok)return;const nw=[];
     (j.orders||[]).forEach(o=>{if(!o||!o.id)return;DB.pullAt=Math.max(DB.pullAt||0,+o.at||0);if(DB.orders.some(x=>x.id===o.id))return;
-      Object.assign(o,{ch:'qr',paid:false,pay:null,closed:false,called:0});DB.orders.push(o);nw.push(o)});
+      Object.assign(o,{ch:'qr',fromSheet:1,paid:false,pay:null,closed:false,called:0});DB.orders.push(o);nw.push(o)});
     if(nw.length){saveDB();beep('new');nw.forEach(x=>autoPrint(x,false));render()}else saveDB();
   }catch(e){}finally{PULLING=false}
 }
@@ -1426,7 +1429,7 @@ const A={
   custOpen(){custPanel(true)},custLine(){custPanel(true,true)},
   slipv(id){const o=DB.orders.find(x=>x.id===id);if(!o||!o.slip)return;slipClose();const d=document.createElement('div');d.id='slipv';d.className='slipv';d.innerHTML=`<div class="slbox"><div class="slh"><b>สลิป · ${esc(label(o))} · ${baht(o.total)}</b><button class="x" data-act="slipx" aria-label="ปิด">✕</button></div><img src="${o.slip}" alt="สลิป"><div class="slt">ตรวจยอดในแอปธนาคารให้ตรง <b>${baht(o.total)}</b> ก่อนกดยืนยัน</div><div class="slb"><button class="bt" data-act="slipx">ยังไม่เข้า</button><button class="bt pri" data-act="slipok" data-id="${o.id}">✅ ยอดเข้าแล้ว</button></div></div>`;d.addEventListener('click',e=>{if(e.target===d)slipClose()});document.body.appendChild(d)},
   slipx(){slipClose()},lonline(){const L=DB.line=DB.line||{};L.online=L.online===false;cfgW('online',L.online,'ให้ลูกค้าโอนในแอป',L.online?'ใช่':'ไม่');saveDB();render();toast(L.online?'เปิดให้โอนในแอป':'ปิดการโอนในแอป')},
-  slipok(id){const o=DB.orders.find(x=>x.id===id);slipClose();if(!o||o.paid)return;o.paid=true;o.pay={m:'pp',at:Date.now(),by:(DB.auth&&DB.auth.name)||''};saveDB();try{wSale(o)}catch(e){}render();toast('ยืนยันยอดโอนแล้ว · '+label(o))},
+  slipok(id){const o=DB.orders.find(x=>x.id===id);slipClose();if(!o||o.paid)return;o.paid=true;o.pay={m:'pp',at:Date.now(),by:(DB.auth&&DB.auth.name)||''};saveDB();try{wSale(o);wOrdPay(o,payTxt(o))}catch(e){}render();toast('ยืนยันยอดโอนแล้ว · '+label(o))},
   simQR(){const dine=Math.random()<.25;const c=randCart(dine?'dine':'take');if(dine)c.table=1+Math.floor(Math.random()*DB.tables);if(Math.random()<.2)c.note='ไม่ใส่วาซาบิ';
     const o=makeOrder(c,'qr');beep('new');autoPrint(o,false);V.bt=o.mode;render();toast(`ออเดอร์ใหม่จาก QR · ${label(o)} · ส่งใบครัวไปเครื่องพิมพ์แล้ว`)},
   simLM(){const o=makeOrder(randCart('lineman'),'lineman');beep('lm');V.bt='take';render();toast(`LINE MAN ออเดอร์ใหม่ · คิว ${o.no}`)},
@@ -1434,7 +1437,7 @@ const A={
   mergeTog(){V.merge=!V.merge;V.msel=[];render()},
   msel(id){V.msel=V.msel||[];const i=V.msel.indexOf(id);if(i>=0)V.msel.splice(i,1);else V.msel.push(id);render()},
   mergePay(){const ids=(V.msel||[]).filter(id=>{const o=findO(id);return o&&!o.paid});if(ids.length<2)return;openPay(ids);V.merge=false;V.msel=[];render()},
-  ocancel(id){const o=findO(id);if(!o||o.paid)return;if(!confirm('ยกเลิกบิล '+label(o)+' ('+baht(o.total)+') ?\nรายการนี้จะหายจากหน้าออเดอร์ (ยังไม่ได้รับเงิน)'))return;o.void=true;o.closed=true;o.closedAt=Date.now();saveDB();render();toast('ยกเลิก '+label(o)+' แล้ว')},
+  ocancel(id){const o=findO(id);if(!o||o.paid)return;if(!confirm('ยกเลิกบิล '+label(o)+' ('+baht(o.total)+') ?\nรายการนี้จะหายจากหน้าออเดอร์ (ยังไม่ได้รับเงิน)'))return;o.void=true;o.closed=true;o.closedAt=Date.now();wOrdPay(o,'❌ ยกเลิก');saveDB();render();toast('ยกเลิก '+label(o)+' แล้ว')},
   binc(id){P.box=P.box||{};P.box[id]=Math.min(P.cart[id]||0,(P.box[id]||0)+1);render()},
   bdec(id){P.box=P.box||{};P.box[id]=Math.max(0,(P.box[id]||0)-1);render()},
   payTable(t){openPay(active().filter(o=>o.mode==='dine'&&o.table===+t&&!o.paid).map(o=>o.id));render()},
@@ -1519,7 +1522,7 @@ const A={
     if(mem){const rp=(M.rd||0)*DB.pt.rp,rb=(M.rd||0)*DB.pt.rb;earn=Math.floor(T/DB.pt.per);mem.pts=mem.pts-rp+earn;mem.spent=(mem.spent||0)+T;mem.visits=(mem.visits||0)+1;mem.last=now;
       if(rb){os[0].total-=rb;os[0].redeem={pts:rp,baht:rb}}os.forEach(o=>o.mem=mem.id);
       qOp({type:'add',tab:'สมาชิก',id:mem.id,inc:{'แต้ม':earn-rp,'ยอดซื้อ':T,'มากี่ครั้ง':1},set:{'ล่าสุด':fmtD(now)}});setTimeout(()=>toast(` + แต้ม · รวม  แต้ม`),900)}
-    os.forEach(wSale);saveDB();V.modal=null;V.view='board';render();if(prnCfg().rc)setTimeout(()=>printRc(os),300);
+    os.forEach(wSale);os.forEach(o=>wOrdPay(o,payTxt(o)));saveDB();V.modal=null;V.view='board';render();if(prnCfg().rc)setTimeout(()=>printRc(os),300);
     if(v==='call')callQ(os[0]);else toast(v==='close'?`ชำระแล้ว · ${label(os[0])} เรียบร้อย`:'ชำระแล้ว · กด "เรียกคิว" เมื่ออาหารเสร็จ')},
   st(v){V.st=v;render()},
   gostock(){V.view='set';V.st='stock';V.modal=null;render();scrollTo(0,0)},
