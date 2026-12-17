@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.62</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.63</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -376,6 +376,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 .gbtn svg{width:22px;height:22px}
 #gsi{display:flex;justify-content:center;min-height:44px}
 .lg .err{margin-top:14px;background:var(--redb);color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px}
+/* v5.63 ปุ่มรหัสพนักงาน */.pindots{display:flex;justify-content:center;gap:14px;margin:4px 0 14px}.pindots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);display:block}.pindots i.on{background:var(--ink)}.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:300px;margin:0 auto}.pinpad button{height:58px;border-radius:14px;border:2px solid var(--ink);background:#fff;font-size:24px;font-weight:600;font-family:inherit;color:var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer}.pinpad button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}.pinpad .ok{background:#FFCF03}.lg .or{margin:16px 0 10px;color:var(--g);font-size:13px;text-align:center}@media(max-height:860px){.lg .hero{padding:18px 20px 46px}.lg .hlogo{width:112px;height:112px}.lg .brush{height:60px}.lg .brush span{font-size:28px}.lg .sheet{padding-top:22px}.lg .sub{margin-bottom:10px}.pinpad button{height:52px}.lg .note{margin-top:14px}}
 .lg .demo{margin-top:16px;background:none;border:none;color:var(--g);text-decoration:underline;font-size:14px}
 .lg .note{margin-top:22px;font-size:12px;color:var(--g2);line-height:1.5}
 .who{display:flex;align-items:center;gap:8px}.who img{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink)}
@@ -455,7 +456,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.62';
+const VER='5.63';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -566,8 +567,9 @@ function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());con
 
 /* ===== data (เดโม: เก็บในเครื่องนี้) ===== */
 const DK='kw_pos_v1';
-let DB=Object.assign({orders:[],q:{},pp:'',sound:true,demo:true,tables:8,toff:null,autoPrint:true,hours:{open:'09:00',close:'20:00'},shut:false,line:{liff:'',pp:'',prep:30,online:true},prodEdit:{},prodNew:[],stock:[],promoMain:null,promos:[],members:[],pt:{per:25,rp:10,rb:10},gas:'https://script.google.com/macros/s/AKfycbzYkGwulG0hMeomObBS7uhJRLC3CxoPAKyQDiKKVD97Vkr2HkbdskGMz6W35eHQBNX-/exec',sheet:'https://docs.google.com/spreadsheets/d/1d6xHkH_crw2dkxFE13yLrdZGex7Di9xFXeO8WXkq7hU/edit',gkey:'',outbox:[]},JSON.parse(localStorage.getItem(DK)||'{}'));
+let DB=Object.assign({orders:[],q:{},pp:'',sound:true,demo:false,tables:8,toff:null,autoPrint:true,hours:{open:'09:00',close:'20:00'},shut:false,line:{liff:'',pp:'',prep:30,online:true},prodEdit:{},prodNew:[],stock:[],promoMain:null,promos:[],members:[],pt:{per:25,rp:10,rb:10},gas:'https://script.google.com/macros/s/AKfycbzYkGwulG0hMeomObBS7uhJRLC3CxoPAKyQDiKKVD97Vkr2HkbdskGMz6W35eHQBNX-/exec',sheet:'https://docs.google.com/spreadsheets/d/1d6xHkH_crw2dkxFE13yLrdZGex7Di9xFXeO8WXkq7hU/edit',gkey:'',outbox:[]},JSON.parse(localStorage.getItem(DK)||'{}'));
 /* v5.25 ร้านตกลงใช้โปร ครบ 11 ชิ้น ฟรีถูกสุด */if(!DB.v525){DB.promoMain={...(DB.promoMain||{buy:10,free:1,on:true}),mode:'cheap'};DB.v525=1}
+/* v5.63 ใช้งานจริง: ปิดข้อมูลตัวอย่างในรายงาน · ออกจากโหมดเก่า ให้เข้าด้วยรหัสพนักงาน */if(!DB.v563){DB.demo=false;DB.v563=1}if(DB.auth&&DB.auth.email==='demo')DB.auth=null;
 if(!Array.isArray(DB.toff)){DB.toff=[];for(let n=6;n<=DB.tables;n++)DB.toff.push(n)}
 const busyT=()=>[...new Set(DB.orders.filter(o=>!o.closed&&!o.paid&&o.mode==='dine'&&o.table).map(o=>+o.table))];
 const openTables=()=>Array.from({length:DB.tables},(_,i)=>i+1).filter(n=>!DB.toff.includes(n));
@@ -577,7 +579,7 @@ const hmin=s=>{const[a,b]=String(s||'0:0').split(':');return(+a||0)*60+(+b||0)};
 function isOpenNow(){if(DB.shut)return false;const d=new Date(),n=d.getHours()*60+d.getMinutes(),o=hmin(DB.hours.open),c=hmin(DB.hours.close);return o===c?true:o<c?(n>=o&&n<c):(n>=o||n<c)}
 window.setHours=function(){const o=document.getElementById('hopen').value,c=document.getElementById('hclose').value;if(!o||!c)return;DB.hours={open:o,close:c};cfgW('open',o,'เวลาเปิด',o);cfgW('close',c,'เวลาปิด',c);saveDB();render();toast('ตั้งเวลา '+o.replace(':','.')+' – '+c.replace(':','.')+' น.')};
 /* v5.42 หน้าตั้งค่า: แก้แล้วยังไม่มีผล จนกว่าจะกด "บันทึก" · กด "ยกเลิก" = กลับค่าเดิม · ออเดอร์ที่เข้ามาระหว่างนั้นบันทึกตามปกติ */
-var SVOL=['orders','q','outbox','auth',/* v5.57 สถานะการเชื่อมต่อ + ค่าเฉพาะเครื่อง บันทึกทันที ไม่นับเป็น ยังไม่บันทึก */'gas','gkey','sheet','sheetErr','syncErr','sheetAt','pushAt','pullAt','menuRows','accts','acctIdx','prn','sound','stockLog','demo','v525','gcid'];var SET={snap:null,ops:[]};
+var SVOL=['orders','q','outbox','auth',/* v5.57 สถานะการเชื่อมต่อ + ค่าเฉพาะเครื่อง บันทึกทันที ไม่นับเป็น ยังไม่บันทึก */'gas','gkey','sheet','sheetErr','syncErr','sheetAt','pushAt','pullAt','menuRows','accts','acctIdx','prn','sound','stockLog','demo','v525','gcid','pinH','v563'];var SET={snap:null,ops:[]};
 function setPick(){const o={};for(const k in DB)if(!SVOL.includes(k))o[k]=DB[k];return JSON.stringify(o)}
 function setDirty(){return !!SET&&SET.snap!=null&&setPick()!==SET.snap}
 function setBar(){const b=document.querySelector('.savebar');if(!b)return;const d=setDirty();b.classList.toggle('dirty',d);b.querySelector('.sbt').textContent=d?'มีการแก้ไขที่ยังไม่บันทึก':'ยังไม่มีการแก้ไข';b.querySelectorAll('button').forEach(x=>x.disabled=!d)}
@@ -676,7 +678,7 @@ function qTabs(all){const seen=new Set(qSeen());return `<div class="qtabs">${QT.
 function qMark(){if(V.view!=='board')return;const all=active();const ids=new Set(all.map(o=>o.id));const s=new Set(qSeen().filter(id=>ids.has(id)));all.filter(o=>qCat(o)===V.qt).forEach(o=>s.add(o.id));try{localStorage.setItem('kw_qseen',JSON.stringify([...s]))}catch(e){}}
 function custPanel(on,line){let p=document.getElementById('custP');const src=ORDER_URL+'?pos=1'+(line?'&line=demo':'');if(p&&on&&p.querySelector('iframe').getAttribute('src')!==src){p.remove();p=null}
   if(!on){if(p)p.remove();document.body.classList.remove('custOn');return}
-  if(!p){p=document.createElement('div');p.id='custP';p.innerHTML=`<div class="cph"><b>${line?'🟢 ลูกค้าสั่งจาก LINE (ทดลอง)':'📱 หน้าลูกค้า (ทดลอง)'}</b><button type="button" class="cpx" aria-label="ปิด">✕ ปิด</button></div><iframe src="${src}" title="แอปสั่งอาหาร"></iframe>`;
+  if(!p){p=document.createElement('div');p.id='custP';p.innerHTML=`<div class="cph"><b>${line?'🟢 ลูกค้าสั่งจาก LINE':'📱 หน้าลูกค้า'}</b><button type="button" class="cpx" aria-label="ปิด">✕ ปิด</button></div><iframe src="${src}" title="แอปสั่งอาหาร"></iframe>`;
     p.querySelector('.cpx').onclick=()=>custPanel(false);document.body.appendChild(p)}
   document.body.classList.add('custOn')}function makeOrder(c,ch){
   const k=calcCart(c);const mode=c.mode==='dine'?'dine':'take';if(c.mode==='lineman')ch='lineman';
@@ -905,7 +907,7 @@ const CATNAME=k=>(CATS.find(c=>c.k===k)||{}).label||k;
    ใส่ Authorized JavaScript origins = โดเมนที่เปิดแอปนี้ (เช่น https://xxx.netlify.app และ http://localhost:8765)
    ตั้งได้ในหน้า ตั้งค่า → ร้าน หรือใส่ค่าตรงนี้ */
 const GOOGLE_CLIENT_ID_DEFAULT='';
-const AUTH_HOURS=12;
+const AUTH_HOURS=12;/* v5.63 รหัสพนักงาน (เก็บแบบแฮชในเครื่องนี้) */const pinH=s=>{let x=2166136261;for(const c of 'kw-pin:'+s)x=Math.imul(x^c.charCodeAt(0),16777619);return (x>>>0).toString(36)};
 const GICON='<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const clientId=()=>(DB.gcid||GOOGLE_CLIENT_ID_DEFAULT||'').trim();
 const staffList=()=>(DB.staff||[]).map(e=>e.toLowerCase());
@@ -933,11 +935,12 @@ function vLogin(){
     <div class="brush"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C40 6 120 10 170 8 C220 6 270 4 296 14 C288 22 298 30 292 38 C296 46 286 54 270 56 C200 60 120 58 60 60 C30 61 10 56 4 48 C12 42 2 34 8 28 Z" fill="#141414"/><path d="M250 6 L299 2 L280 12 Z M2 52 L-2 62 L30 58 Z" fill="#141414"/></svg><span>ไข่หวานบ้านซูชิ</span></div>
     <div class="hen">KAIWANBANSUSHI</div><p class="hbr">สาขาแปดริ้ว</p><span class="role">ระบบแคชเชียร์</span></div>
    <div class="sheet"><div class="inner">
-    <h2>เข้าสู่ระบบ</h2><p class="sub">ใช้บัญชี Google ของพนักงานร้าน</p>
-    ${cid?'<div id="gsi"></div>':`<button class="gbtn" data-act="gnocid">${GICON}เข้าสู่ระบบด้วย Google</button>`}
+    <h2>เข้าสู่ระบบ</h2><p class="sub">${!DB.pinH?(V.pin1?'ใส่รหัสอีกครั้งเพื่อยืนยัน':'ตั้งรหัสพนักงาน · ตัวเลข 4–6 หลัก'):'ใส่รหัสพนักงาน'}</p>
+    <div class="pindots" aria-label="ใส่แล้ว ${(V.pin||'').length} หลัก">${Array.from({length:Math.max(4,(V.pin||'').length)},(_,i)=>`<i class="${i<(V.pin||'').length?'on':''}"></i>`).join('')}</div>
     ${V.lerr?`<div class="err">${esc(V.lerr)}</div>`:''}
-    ${!cid?'<button class="demo" data-act="ldemo">เข้าโหมดทดลอง (ยังไม่ได้ตั้งค่า Google)</button>':''}
-    <div class="note">เข้าระบบครั้งละ ${AUTH_HOURS} ชั่วโมง · เฉพาะอีเมลที่เจ้าของร้านเพิ่มไว้</div>
+    <div class="pinpad">${['1','2','3','4','5','6','7','8','9'].map(d=>`<button data-act="pk" data-v="${d}">${d}</button>`).join('')}<button data-act="pbk" aria-label="ลบ">⌫</button><button data-act="pk" data-v="0">0</button><button class="ok" data-act="pok" aria-label="ตกลง">✓</button></div>
+    ${cid?'<div class="or">หรือ</div><div id="gsi"></div>':''}
+    <div class="note">เข้าระบบครั้งละ ${AUTH_HOURS} ชั่วโมง${DB.pinH?' · ลืมรหัส ติดต่อเจ้าของร้าน':''}</div>
     <div class="ver">แคชเชียร์ v${VER}</div>
    </div></div></div>`;
 }function render(){
@@ -957,7 +960,7 @@ function vHead(){
   const n=active().length;
   return `<header class="top"><div class="hin">${MARK}<div class="wm"><b>ไข่หวานบ้านซูชิ</b><span>แคชเชียร์ · สาขาแปดริ้ว</span></div>
   <nav class="nav">${[['board','ออเดอร์',n],['order','สั่งออเดอร์'],['sales','ยอดขาย'],['set','ตั้งค่า',alertLow().length]].map(([k,l,b])=>`<button class="nv${V.view===k?' on':''}" data-act="view" data-v="${k}">${l}${b?`<i class="${k==='set'?'lw':''}">${b}</i>`:''}</button>`).join('')}</nav>
-  ${DB.auth?`<button class="lout" data-act="logout" title="ออกจากระบบ (${esc(DB.auth.email==='demo'?'โหมดทดลอง':DB.auth.email)})" aria-label="ออกจากระบบ">${DB.auth.pic?`<img src="${esc(DB.auth.pic)}" alt="" referrerpolicy="no-referrer">`:''}<span>ออกจากระบบ</span></button>`:''}<button class="snd${DB.sound?' on':''}" data-act="sound" title="เปิด/ปิดเสียง" aria-label="เสียง">${DB.sound?IC.vol:IC.mute}</button></div></header>`;
+  ${DB.auth?`<button class="lout" data-act="logout" title="ออกจากระบบ (${esc(DB.auth.email==='pin'?'รหัสพนักงาน':DB.auth.email)})" aria-label="ออกจากระบบ">${DB.auth.pic?`<img src="${esc(DB.auth.pic)}" alt="" referrerpolicy="no-referrer">`:''}<span>ออกจากระบบ</span></button>`:''}<button class="snd${DB.sound?' on':''}" data-act="sound" title="เปิด/ปิดเสียง" aria-label="เสียง">${DB.sound?IC.vol:IC.mute}</button></div></header>`;
 }
 const itemsHTML=o=>`<ul class="its">${o.items.map(i=>`<li><b>${i.q}</b>${esc(i.n)}</li>`).join('')}${o.free.map(i=>`<li class="fr"><b>${i.q}</b>${esc(i.n)} <em>แถม${i.s?' เซ็ต '+i.s:''}</em></li>`).join('')}${ADDONS.filter(a=>o.addon[a.id]).map(a=>`<li class="ex"><b>${o.addon[a.id]}</b>${a.name} (${o.addon[a.id]*2} ซอง)</li>`).join('')}${frLine(o)}${boxLine(o)}${o.cake?'<li class="ck">★ จัดเป็นเค้กแซลมอน</li>':''}${o.note?`<li class="nt">หมายเหตุ: ${esc(o.note)}</li>`:''}</ul>`;
 function slipClose(){const d=document.getElementById('slipv');if(d)d.remove()}
@@ -1155,7 +1158,7 @@ function vSales(){
   const bars=(o,names)=>{const s=Object.values(o).reduce((a,b)=>a+b,0)||1;return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="br"><div class="l"><span>${names[k]||k}</span><span>${baht(v)} · ${Math.round(v/s*100)}%</span></div><div class="t"><i style="width:${v/s*100}%"></i></div></div>`).join('')||'<div class="muted">ยังไม่มีข้อมูล</div>'};
   const lbl=V.per==='day'?f.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):V.per==='month'?f.toLocaleDateString('th-TH',{month:'long',year:'numeric'}):'ปี '+f.toLocaleDateString('th-TH',{year:'numeric'}).replace(/\D+/g,'');
   return `<div class="wrap"><div class="sh"><div class="seg">${[['day','รายวัน'],['month','รายเดือน'],['year','รายปี']].map(([k,l])=>`<button class="${V.per===k?'on':''}" data-act="per" data-v="${k}">${l}</button>`).join('')}</div>
-    <button class="demo" data-act="demo"><span class="sw${DB.demo?' on':''}"></span>รวมข้อมูลตัวอย่าง (เดโม)</button>
+    <!-- v5.63 เอาปุ่มข้อมูลตัวอย่างออก (ใช้งานจริง) -->
     <div class="dn"><button data-act="nav" data-v="-1" aria-label="ก่อนหน้า">${IC.left}</button><b>${lbl}</b><button data-act="nav" data-v="1" aria-label="ถัดไป">${IC.right}</button></div></div>
    <div class="kpis"><div class="kpi main"><small>ยอดขาย</small><b>${baht(sum)}</b></div><div class="kpi"><small>จำนวนบิล</small><b>${B.length.toLocaleString()}</b></div><div class="kpi"><small>เฉลี่ยต่อบิล</small><b>${baht(B.length?sum/B.length:0)}</b></div><div class="kpi"><small>จำนวนชิ้น</small><b>${pcs.toLocaleString()}</b></div></div>
    <div class="sg"><div class="card"><h3>ยอดขาย${V.per==='day'?'รายชั่วโมง':V.per==='month'?'รายวัน':'รายเดือน'}</h3><div class="chart">${bk.map(b=>`<div class="bc" title="${b.l}: ${baht(b.v)}"><i style="height:${b.v/mx*100}%"></i><span>${b.show===false?'':b.l}</span></div>`).join('')}</div></div>
@@ -1204,7 +1207,8 @@ function vShop(){return `
    </div>
    ${vPrn()}
    <div class="card"><h3>การเข้าระบบ</h3>
-    <div class="srow"><div class="n">เข้าระบบอยู่<small>${DB.auth?esc(DB.auth.email==='demo'?'โหมดทดลอง':DB.auth.email)+' · ถึง '+tm(DB.auth.exp):''}</small></div><button class="bt" data-act="logout">ออกจากระบบ</button></div>
+    <div class="srow"><div class="n">เข้าระบบอยู่<small>${DB.auth?esc(DB.auth.email==='pin'?'รหัสพนักงาน':DB.auth.email)+' · ถึง '+tm(DB.auth.exp):''}</small></div><button class="bt" data-act="logout">ออกจากระบบ</button></div>
+    <div class="srow"><div class="n">รหัสพนักงาน<small>${DB.pinH?'ตัวเลข 4–6 หลัก · ใช้เข้าระบบในเครื่องนี้':'ยังไม่ได้ตั้ง'}</small></div>${DB.pinH?'<input id="pinold" type="password" inputmode="numeric" maxlength="6" placeholder="รหัสเดิม" autocomplete="off">':''}<input id="pinnew" type="password" inputmode="numeric" maxlength="6" placeholder="รหัสใหม่" autocomplete="off"><button class="bt" data-act="pinset">${DB.pinH?'เปลี่ยนรหัส':'ตั้งรหัส'}</button></div>
     <div class="srow"><div class="n">พนักงานที่เข้าระบบได้<small>${(DB.staff||[]).length?'เฉพาะอีเมลในรายการนี้':'ยังไม่มี · คนแรกที่เข้าด้วย Google จะเป็นเจ้าของร้าน'}</small></div>
      <div class="staff">${(DB.staff||[]).map((e,i)=>`<span>${esc(e)}<button data-act="sdel" data-v="${i}" aria-label="ลบ">×</button></span>`).join('')}</div></div>
     <div class="srow"><div class="n">เพิ่มพนักงาน<small>อีเมล Gmail ของพนักงาน</small></div><input id="snew" placeholder="name@gmail.com" inputmode="email"><button class="bt" data-act="sadd">เพิ่ม</button></div>
@@ -1373,8 +1377,15 @@ const A={
   fdec(id){if(!P.free[id])return;const o=calcCart(P).freeOpts.find(m=>m.id!==id);if(!o)return;P.free[id]--;if(!P.free[id])delete P.free[id];P.free[o.id]=(P.free[o.id]||0)+1;render()},
   sinc(id){P.addon[id]=Math.min(20,P.addon[id]+1);render()},
   sdec(id){P.addon[id]=Math.max(0,P.addon[id]-1);render()},
-  gnocid(){V.lerr='ยังไม่ได้ตั้ง Google Client ID · เข้าโหมดทดลองก่อน แล้วใส่ใน ตั้งค่า → ร้าน → การเข้าระบบ';render()},
-  ldemo(){DB.auth={email:'demo',name:'ทดลอง',pic:'',exp:Date.now()+AUTH_HOURS*3600e3};V.lerr='';saveDB();render()},
+  gnocid(){V.lerr='ยังไม่ได้ตั้ง Google Client ID · ใส่ใน ตั้งค่า → ร้าน → การเข้าระบบ';render()},
+  /* v5.63 รหัสพนักงาน */pk(d){if(V.plock&&Date.now()<V.plock){V.lerr='ใส่ผิดหลายครั้ง · รอ '+Math.ceil((V.plock-Date.now())/1000)+' วินาที';render();return}V.pin=((V.pin||'')+d).slice(0,6);V.lerr='';render()},
+  pbk(){V.pin=(V.pin||'').slice(0,-1);render()},
+  pok(){const p=V.pin||'';if(V.plock&&Date.now()<V.plock){A.pk('');return}
+   if(p.length<4){V.lerr='รหัสต้องมี 4–6 หลัก';render();return}
+   if(!DB.pinH){if(!V.pin1){V.pin1=p;V.pin='';V.lerr='';render();return}if(V.pin1!==p){V.pin1='';V.pin='';V.lerr='รหัส 2 ครั้งไม่ตรงกัน · ตั้งใหม่อีกครั้ง';render();return}DB.pinH=pinH(p);V.pin1='';toast('ตั้งรหัสพนักงานแล้ว')}
+   else if(pinH(p)!==DB.pinH){V.pfail=(V.pfail||0)+1;V.pin='';if(V.pfail>=5){V.plock=Date.now()+30000;V.pfail=0;V.lerr='ใส่ผิด 5 ครั้ง · รอ 30 วินาที'}else V.lerr='รหัสไม่ถูกต้อง';render();return}
+   V.pin='';V.pfail=0;V.lerr='';DB.auth={email:'pin',name:'พนักงาน',pic:'',exp:Date.now()+AUTH_HOURS*3600e3};saveDB();render()},
+  pinset(){const o=(document.getElementById('pinold')||{}).value||'',n=(document.getElementById('pinnew')||{}).value||'';if(DB.pinH&&pinH(o)!==DB.pinH){toast('รหัสเดิมไม่ถูกต้อง');return}if(!/^\d{4,6}$/.test(n)){toast('รหัสใหม่ต้องเป็นตัวเลข 4–6 หลัก');return}DB.pinH=pinH(n);saveDB();render();toast('เปลี่ยนรหัสพนักงานแล้ว')},
   pphoto(id){pickPhoto(id)},
   pphotodel(id){delete PIMG[id];savePIMG();render()},
   logout(){if(setDirty()){setNag();return}/* v4.5 กดครั้งเดียวออกเลย */try{window.google&&google.accounts&&google.accounts.id.disableAutoSelect()}catch(e){}DB.auth=null;saveDB();V.view='board';render()},
@@ -1481,7 +1492,7 @@ function setField(el){const k=el.dataset.set,id=el.dataset.id,f=el.dataset.f;let
   else if(k==='pt'){DB.pt[f]=Math.max(1,num(v));(DB.cfg=DB.cfg||{})[f]=DB.pt[f];wCfg(PTLBL[f],DB.pt[f])}
   else if(k==='mem'){const m=findMem(id);if(m){m.pts=Math.max(0,Math.round(num(v)));wUp('mem',m)}}
   saveDB();render();toast('บันทึกแล้ว')}
-document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.set)setField(e.target)});document.addEventListener('keydown',e=>{
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.set)setField(e.target)});document.addEventListener('keydown',e=>{/* v5.63 พิมพ์รหัสจากคีย์บอร์ดได้ */if(!authed()&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))){if(/^[0-9]$/.test(e.key)){A.pk(e.key);e.preventDefault();return}if(e.key==='Backspace'){A.pbk();e.preventDefault();return}if(e.key==='Enter'){A.pok();e.preventDefault();return}}
   if(!V.modal)return;if(e.key==='Escape'){V.modal=null;render();return}
   if(V.modal.m!=='cash'||(e.target.tagName==='INPUT'))return;
   if(/^[0-9]$/.test(e.key))A.key(e.key);else if(e.key==='Backspace')A.key('bk');
