@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.69</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.70</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -478,13 +478,13 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 .edfr{color:#1E7A55;font-size:14px;padding:6px 0}
 .edf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:var(--w)}.edf .tot2{flex:1;font-size:15px;white-space:nowrap;display:flex;align-items:baseline;gap:6px}.edf .tot2 b{font-size:20px}.edf .tot2 s{opacity:.5;margin-left:4px}
 .edf .bt{white-space:nowrap}@media(max-width:520px){.edf .tot2{flex-basis:100%}.edf .bt{flex:1;padding-left:8px!important;padding-right:8px!important}.edf .bt.pri{flex:2}}
-</style>
+/* v5.70 หน้าเมนูเพิ่มรายการตอนแก้ไข */.epbtn{width:100%;padding:14px!important;font-size:16px!important;margin-top:4px}.epk{padding-bottom:96px}.epkh{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#FFF3C4;border:2px solid #1A1714;border-radius:12px;padding:8px 12px;margin-bottom:8px}.epkh b{font-size:17px}.epkh small{display:block;font-size:12px;opacity:.75;font-weight:400}.epkh .bt{flex:none}.epbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:980px;margin:0 auto;background:#FFD84D;color:#1A1714;border:2px solid #1A1714;border-radius:14px;padding:14px 18px;font:inherit;font-weight:700;font-size:16px;box-shadow:0 10px 24px rgba(0,0,0,.2);cursor:pointer;text-align:left}@media(max-width:520px){.epbar{flex-direction:column;align-items:stretch;gap:2px;font-size:15px}}</style>
 </head>
 <body>
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.69';
+const VER='5.70';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1015,10 +1015,10 @@ function vLogin(){
    </div></div></div>`;
 }function render(){
   if(!authed()){if(!(DB.users||[]).length&&DB.gas&&DB.gkey&&!V.usync){V.usync=1;syncSheet(true)}$('#app').innerHTML=vLogin();mountGSI();return}
-  const v=V.view==='board'?vBoard():V.view==='order'?vOrder():V.view==='sales'?vSales():vSet();
+  const v=V.view==='board'?(V.edit&&V.edit.pick?vEditPick():vBoard()):V.view==='order'?vOrder():V.view==='sales'?vSales():vSet();
   if(V.view==='order'){const now=pcCountP(),pr=window._pcPrev;if(pr&&PROMO.on!==false&&PROMO.mode==='price')for(const p of Object.keys(now)){if(Math.floor(now[p]/PROMO.buy)>Math.floor((pr[p]||0)/PROMO.buy)){V.gpop=+p;break}}window._pcPrev=now}else window._pcPrev=null;
   if(V.view==='set'){if(SET.snap==null){SET.snap=setPick();SET.ops=[]}}else SET.snap=null;
-  $('#app').innerHTML=vHead()+v+(V.view==='set'?'<div class="savebar"><span class="sbt"></span><button type="button" class="bt" data-act="setCancel">ยกเลิก</button><button type="button" class="bt pri" data-act="setSave">💾 บันทึก</button></div>':'')+(V.modal?vPay():'')+(V.view==='board'&&V.edit?vEdit():'')+(V.view==='board'&&V.oview&&!V.edit&&!V.modal?vOview():'')+(V.view==='order'&&V.gpop?vGiftP():'');
+  $('#app').innerHTML=vHead()+v+(V.view==='set'?'<div class="savebar"><span class="sbt"></span><button type="button" class="bt" data-act="setCancel">ยกเลิก</button><button type="button" class="bt pri" data-act="setSave">💾 บันทึก</button></div>':'')+(V.modal?vPay():'')+(V.view==='board'&&V.edit&&!V.edit.pick?vEdit():'')+(V.view==='board'&&V.oview&&!V.edit&&!V.modal?vOview():'')+(V.view==='order'&&V.gpop?vGiftP():'');
   setBar();qMark();if(V.modal&&V.modal.m==='pp')drawQR();
   /* v4.7 วัดความสูงหัว เพื่อให้แถบตั้งค่าติดค้างใต้หัวพอดี */
   const hd=document.querySelector('.top'),st=document.querySelector('.stabs');
@@ -1080,18 +1080,26 @@ function vOview(){const o=findO(V.oview);if(!o){V.oview=null;return ''}
   return `<div class="edm" data-act="ovclose"><div class="oxc ovc" role="dialog" aria-label="รายการ ${esc(label(o))}"><div class="edh"><h3>${esc(label(o))} <span class="bd ${o.ch}">${CHN[o.ch]}</span></h3><button class="ib sm" data-act="ovclose" aria-label="ปิด">✕</button></div>
    <div class="edb"><div class="muted" style="margin:6px 0">${tm(o.at)} · ${ago(o.at)}</div>${lineInfo(o)}${itemsHTML(o)}</div>
    <div class="edf"><span class="tot2">ยอด <b>${baht(o.total)}</b></span>${payPill(o)}${o.paid?'':`<button class="bt" data-act="ovedit" data-id="${o.id}">✏️ แก้ไข</button><button class="bt pri" data-act="ovpay" data-id="${o.id}">ชำระเงิน</button>`}<button class="bt" data-act="ovclose">ปิด</button></div></div></div>`}
-function vEdit(){const E=V.edit,o=E&&findO(E.id);if(!o||o.paid||o.void){V.edit=null;return ''}
+/* v5.70 แก้ไขออเดอร์ → เพิ่มรายการ = เปิดหน้าเมนูเต็มจอ มีรูป (เหมือนหน้าสั่งออเดอร์) · กดแล้วเข้าบิลที่กำลังแก้ */
+function vEditPick(){const E=V.edit,o=E&&findO(E.id);if(!o||o.paid||o.void){V.edit=null;return vBoard()}
   const n=edApply(o,E);const q=(V.edq||'').trim();if(!E.tab)E.tab=(CATS[0]||{}).k;
   const list=(q?MENU.filter(m=>m.name.includes(q)):MENU.filter(m=>m.cat===E.tab)).filter(m=>m.price!=null&&!m.off);
+  const add=Object.keys(E.cart).reduce((s,id)=>s+Math.max(0,(E.cart[id]||0)-((E.pk||{})[id]||0)),0);
+  const tiles=list.map(m=>{const c=E.cart[m.id]||0;const ph=PHOTO(m);return `<div class="tile ct c-${m.cat}${c?' has':''}" data-act="eadd" data-id="${m.id}" role="button"><span class="cpic">${ph?`<img src="${ph}" alt="" loading="lazy" onerror="this.parentNode.classList.add('nop');this.remove()">`:'<img class="nplogo" src="kaiwan-img/logo.jpg" alt="">'}${!m.sushi&&isTier(m.cat)?'<span class="np">ไม่ร่วมโปร</span>':''}${c?`<i class="tq">${c}</i>`:''}</span><span class="cbody"><span class="tn">${esc(m.name)}</span><span class="crow">${c?`<span class="tstep">${step('e',m.id,c)}</span>`:`<span class="tp num">${baht(m.price)}</span><span class="cplus">+</span>`}</span></span></div>`}).join('');
+  return `<div class="wrap epk"><div class="ptop"><div class="epkh"><div><b>➕ กำลังเพิ่มรายการให้ ${esc(label(o))}</b><small>แตะเมนูเพื่อเพิ่มเข้าบิลนี้ · ตัวเลขบนรูป = จำนวนในบิล</small></div><button class="bt" data-act="epcancel">ยกเลิก</button></div>
+   <div class="ptabs">${CATS.map(k=>`<button class="pt c-${k.k}${!q&&E.tab===k.k?' on':''}" data-act="etab" data-v="${k.k}">${k.label}</button>`).join('')}</div>
+   <label class="search">${IC.search}<input id="edq" placeholder="ค้นหาเมนู" value="${esc(V.edq||'')}"></label></div>
+   <div class="tiles">${tiles||'<div class="muted">ไม่พบเมนู</div>'}</div></div>
+   <button class="epbar" data-act="epdone"><span>${add?`เพิ่ม ${add} ชิ้น`:'ยังไม่ได้เพิ่ม'}</span><span>ยอดใหม่ ${baht(n.total)} · กลับไปหน้าแก้ไข ›</span></button>`}
+function vEdit(){const E=V.edit,o=E&&findO(E.id);if(!o||o.paid||o.void){V.edit=null;return ''}
+  const n=edApply(o,E);
   const rows=Object.entries(E.cart).filter(([id])=>BY[id]).map(([id,qq])=>{const m=BY[id];const old=((o.items||[]).find(i=>i.id===id)||{}).q||0;
     return `<div class="crow${qq?'':' gone'}"><div class="n">${esc(m.name)}<small>${baht(m.price)}${old!==qq?(old?` · เดิม ${old}`:' · เพิ่มใหม่'):''}</small></div>${qq?step('e',id,qq):''}<button class="ib sm edx" data-act="${qq?'erm':'eundo'}" data-id="${id}" title="${qq?'ลบรายการนี้':'เอากลับมา'}" aria-label="${qq?'ลบ':'เอากลับมา'}">${qq?'✕':'↺'}</button></div>`}).join('');
   const fr=n.fdisc?`<div class="edfr">🎁 ${sumTxt(oPrices(n).length,(n.fps||[]).length)} · −${baht(n.fdisc)}</div>`:(n.free||[]).length?`<div class="edfr">🎁 แถม ${(n.free||[]).map(i=>esc(i.n)+' ×'+i.q).join(', ')}</div>`:'';
   return `<div class="edm"><div class="oxc" role="dialog" aria-label="แก้ไขออเดอร์"><div class="edh"><h3>แก้ไข ${esc(label(o))}</h3><button class="link cx" data-act="edvoid">ยกเลิกทั้งบิล</button></div>
    <div class="edb"><h4>รายการในบิล</h4>${rows||'<div class="muted">ไม่มีรายการ</div>'}${fr}
     ${o.mode==='dine'?'':`${ADDONS.map(a=>`<div class="crow"><div class="n">${a.name}<small>2 ซอง ${ADDON_PRICE} บาท</small></div>${step('ea',a.id,(E.addon||{})[a.id]||0)}</div>`).join('')}`}
-    <h4>เพิ่มรายการ</h4><input class="edq" id="edq" placeholder="ค้นหาเมนู" value="${esc(V.edq||'')}">
-    ${q?'':`<div class="edtabs">${CATS.map(k=>`<button class="${E.tab===k.k?'on':''}" data-act="etab" data-v="${k.k}">${k.label}</button>`).join('')}</div>`}
-    <div class="edmenu">${list.map(m=>`<button data-act="eadd" data-id="${m.id}"><span class="edn">+ ${esc(m.name)}</span><span class="oxp">${baht(m.price)}</span></button>`).join('')||'<div class="muted">ไม่พบเมนู</div>'}</div></div>
+    <h4>เพิ่มรายการ</h4><button class="bt pri epbtn" data-act="epick">+ เพิ่มรายการ · เปิดหน้าเมนู (มีรูป)</button></div>
    <div class="edf"><span class="tot2">ยอดใหม่ <b>${baht(n.total)}</b>${n.total!==o.total?`<s>${baht(o.total)}</s>`:''}</span><button class="bt" data-act="edclose">ปิด</button><button class="bt pri" data-act="edsave">บันทึก · แจ้งครัว</button></div></div></div>`}function cardTable(t,os){
   os=os.slice().sort((a,b)=>a.at-b.at);const un=os.filter(o=>!o.paid);const total=grpTotal(un);const tf=cheapOn()?grpFree(un):null,tn=cheapOn()?un.flatMap(oPrices).length:0;
   return `<article class="oc"><div class="oh"><div class="big">โต๊ะ ${esc(tName(t))}</div><div class="meta"><span class="muted">${os.length} ออเดอร์ · เริ่ม ${tm(os[0].at)}</span><span class="muted">${ago(os[0].at)}</span></div></div>
@@ -1498,7 +1506,10 @@ const A={
   edec(id){const c=V.edit.cart;if((c[id]||0)>1)c[id]--;else c[id]=0;render()},
   erm(id){V.edit.cart[id]=0;render()},
   eundo(id){const o=findO(V.edit.id);V.edit.cart[id]=((o.items||[]).find(i=>i.id===id)||{}).q||1;render()},
-  eadd(id){if(!BY[id])return;V.edit.cart[id]=(V.edit.cart[id]||0)+1;render();toast('เพิ่ม '+BY[id].name)},
+  eadd(id){if(!BY[id])return;V.edit.cart[id]=(V.edit.cart[id]||0)+1;render();if(!V.edit.pick)toast('เพิ่ม '+BY[id].name)},
+  epick(){const E=V.edit;if(!E)return;E.pk={...E.cart};E.pick=true;E.bsy=scrollY;V.edq='';render();scrollTo(0,0)},
+  epdone(){const E=V.edit;if(!E)return;E.pick=false;V.edq='';render();scrollTo(0,E.bsy||0)},
+  epcancel(){const E=V.edit;if(!E)return;if(E.pk)E.cart={...E.pk};E.pick=false;V.edq='';render();scrollTo(0,E.bsy||0)},
   etab(k){V.edit.tab=k;render()},
   eainc(id){V.edit.addon[id]=(V.edit.addon[id]||0)+1;render()},
   eadec(id){V.edit.addon[id]=Math.max(0,(V.edit.addon[id]||0)-1);render()},
