@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.72</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.73</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.72';
+const VER='5.73';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1217,8 +1217,8 @@ function vPay(){
   else right=`<div class="edc"><small>📱 กดยอดนี้ที่เครื่อง EDC แล้วเลือก QR</small><b>${baht(T)}</b></div><div class="muted" style="text-align:center">เครื่อง EDC ขึ้น QR ราคานี้ ให้ลูกค้าสแกนจากเครื่อง · เครื่องผ่านแล้ว กด รับเงิน ด้านล่าง</div>`;
   const short=M.m==='cash'&&M.recv&&recv<T?'disabled':'';
   /* v5.68 ปุ่มรับเงินบอกวิธีจ่ายที่เลือก (กันเลือกผิด เช่น ตั้งใจเงินสดแต่ปุ่ม QR โอนติดอยู่) */const mn=`<b class="pmn">${M.m==='pp'?'QR โอน':esc(METHODS[M.m]||M.m)}</b>`;
-  /* v5.8 ลูกค้ามาจ่ายที่เคาน์เตอร์ = อยู่ตรงนั้นแล้ว ไม่ต้องเรียกคิว */const btn=isTake?`<button class="bt pri" data-act="paydo" data-v="close" ${short}>รับเงิน ${mn} · ส่งอาหารแล้ว</button><button class="bt" data-act="paydo" data-v="nocall" ${short}>รับเงิน ${mn} · อาหารยังไม่เสร็จ (เรียกคิวทีหลัง)</button>`
-    :`<button class="bt pri" data-act="paydo" data-v="close" ${short}>รับเงิน ${mn} · ปิดโต๊ะ</button>`;
+  /* v5.8 ลูกค้ามาจ่ายที่เคาน์เตอร์ = อยู่ตรงนั้นแล้ว ไม่ต้องเรียกคิว */const btn=isTake?`<button class="bt pri" data-act="paydo" data-v="close" ${short}>รับเงิน · ส่งอาหารแล้ว</button><button class="bt" data-act="paydo" data-v="nocall" ${short}>รับเงิน · อาหารยังไม่เสร็จ (เรียกคิวทีหลัง)</button>`
+    :`<button class="bt pri" data-act="paydo" data-v="close" ${short}>รับเงิน · ปิดโต๊ะ</button>`;
   return `<div class="mb"><div class="md">
    <div class="mdl"><div class="mdh"><h3 style="font-size:22px">${os.length>1&&isTake?'รวมบิล '+[...new Set(os.map(o=>'คิว '+qNo(o)))].join(', '):label(o0)}</h3><span class="bd ${o0.ch}">${CHN[o0.ch]}</span></div>
     <div style="margin-top:10px">${Object.values(merged).map(i=>`<div class="li"><span>${esc(i.n)} ×${i.q}</span><span class="num">${baht(i.p*i.q)}</span></div>`).join('')}
