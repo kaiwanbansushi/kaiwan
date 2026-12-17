@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.13</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.14</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='6.13';
+const VER='6.14';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1393,6 +1393,7 @@ function vStaff(){const U=DB.users||[];const me=DB.auth&&DB.auth.email==='pin'?D
    </div>`}
 function vShop(){return `
    <div class="card"><h3>ร้าน</h3>
+    <div class="srow"><div class="n">แจ้งเตือนของใกล้หมด (สต็อก)<small>${DB.stockAlert?'เปิดอยู่ · ขึ้นเตือนที่หน้าออเดอร์และแท็บสต็อก':'ปิดอยู่ · ไม่ขึ้นเตือน ดูได้ในแท็บสต็อก'} · เตือนเฉพาะรายการที่ตั้ง "เตือนเมื่อเหลือ" ไว้</small></div><button class="sw${DB.stockAlert?' on':''}" data-act="salert" aria-label="แจ้งเตือนของใกล้หมด"></button></div>
     <div class="srow"><div class="n">ใช้ระบบโต๊ะ<small>เปิด = ลูกค้าทานที่ร้านเลือกโต๊ะได้ · ปิด = ใส่ชื่อลูกค้าแทน</small></div><button class="sw${TABLES_ON?' on':''}" data-act="tbon" aria-label="ใช้ระบบโต๊ะ"></button></div>
     ${TABLES_ON?`<div class="srow"><div class="n">โต๊ะ<small>กดเพื่อเปิด/ปิด · เปิดอยู่ ${openTables().length} โต๊ะ</small></div><div class="tgl">${Array.from({length:DB.tables},(_,i)=>`<button class="tc${DB.toff.includes(i+1)?' offt':' on'}" data-act="ttog" data-v="${i+1}">${i+1}</button>`).join('')}<button class="bt" data-act="tinc">+ เพิ่มโต๊ะ</button>${DB.tables>1?'<button class="bt" data-act="tdec">− ลบโต๊ะสุดท้าย</button>':''}</div></div>
     <div class="srow"><div class="n">ชื่อโต๊ะ<small>พิมพ์ชื่อเองได้ เช่น A1, ริมหน้าต่าง · เว้นว่าง = ใช้เลขโต๊ะ</small></div><div class="tnm">${Array.from({length:DB.tables},(_,i)=>`<label class="tnl"><span>${i+1}</span><input data-tn="${i+1}" maxlength="20" value="${esc(((DB.tnames||{})[i+1])||'')}" placeholder="โต๊ะ ${i+1}"></label>`).join('')}</div></div>
@@ -1468,7 +1469,7 @@ function vStock(){
      <input id="sq" placeholder="คงเหลือ" inputmode="decimal" style="width:90px"><input id="sm" placeholder="เตือนเมื่อเหลือ" inputmode="decimal" style="width:120px">
      <button class="bt pri" data-act="addstock">เพิ่ม</button></div>
      <div class="unm"><span class="muted">หน่วยที่เลือกได้:</span>${units().map((u,i)=>`<span class="unc">${esc(u)}<button type="button" aria-label="ลบหน่วย ${esc(u)}" data-act="undel" data-v="${i}">×</button></span>`).join('')}<input id="unew" placeholder="หน่วยใหม่" maxlength="12" style="width:110px"><button class="bt" data-act="unadd">+ เพิ่มหน่วย</button></div></div>
-   <div class="card"><div class="srow" style="border:0;padding:0"><div class="n">แจ้งเตือนของใกล้หมด<small>${DB.stockAlert?'เปิดอยู่ · ขึ้นเตือนที่หน้าออเดอร์และเมนูตั้งค่า':'ปิดอยู่ · ไม่ขึ้นเตือนที่หน้าอื่น ดูได้ในหน้านี้'}</small></div><button class="sw${DB.stockAlert?' on':''}" data-act="salert" aria-label="แจ้งเตือนของใกล้หมด"></button></div></div>
+   
    <div class="card"><h3>สต็อกคงเหลือ <span class="muted">${S.length} รายการ</span></h3>
     ${S.length?`<div class="ptbl"><div class="ph sk"><span>รายการ</span><span>คงเหลือ</span><span>เตือนเมื่อ ≤</span><span></span></div>
     ${S.map(s=>{const lw=isLow(s),u=esc(s.unit||''),ud=skUsed(s.id,1);return `<div class="prow sk${lw?' low':''}"><div><b>${esc(s.name)}</b>${lw?'<span class="pp no" style="margin-left:6px">ใกล้หมด</span>':''}<small class="muted" style="display:block">${ud?`วันนี้ใช้ไป <b style="color:#1E1A14">${fq(ud)} ${u}</b> · `:''}${s.upd?'อัปเดต '+tm(s.upd):''} · <button class="link" data-act="skhist" data-id="${s.id}">${SKH===s.id?'ซ่อนประวัติ':'ดูประวัติ'}</button></small></div>
