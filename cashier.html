@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.94</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.95</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.94';
+const VER='5.95';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1142,8 +1142,8 @@ function giftHint(c){if(PROMO.on===false||!c.sushi)return '';
 /* v5.27 ขาดอีก 1 ชิ้นจะครบรอบ → ปุ่มเพิ่มฟรี 1 ชิ้น จากเมนูราคาเท่าชิ้นที่ถูกที่สุดในตะกร้า */
 /* v5.32 หน้าชำระเงิน: ซูชิรวมทุกบิลขาดอีก 1 ชิ้นจะได้ฟรี → เตือนแคชเชียร์ + ปุ่มเพิ่มชิ้นราคาต่ำสุด (เพิ่มเข้าบิลล่าสุด + ปริ้นใบครัวเฉพาะชิ้นที่เพิ่ม) */
 function payOm(os){if(!cheapOn())return '';const ps=os.flatMap(oPrices);const n=ps.length;if(!n||n%BLK()!==BLK()-1)return '';const p=Math.min(...ps);return `<div class="omx"><div class="omh">🎁 ${os.length>1?`รวม ${os.length} บิล · `:''}ซูชิ ${n} ชิ้น · เพิ่มอีก 1 ชิ้นได้ฟรี 1 ชิ้น (${baht(p)}) · ถามลูกค้าก่อน</div><button class="omb omore" data-act="paymore">+ สั่งเพิ่ม</button></div>`}
-function omPanel(c){if(c.toNext!==1||!c.sushi)return '';const ids=Object.keys(P.cart).filter(id=>P.cart[id]>0&&BY[id]&&BY[id].sushi&&BY[id].price!=null);if(!ids.length)return '';const p=Math.min(...ids.map(id=>+BY[id].price));const mine=ids.filter(id=>+BY[id].price===p);const opts=mine.concat(MENU.filter(m=>m.sushi&&!m.off&&+m.price===p&&!mine.includes(m.id)).map(m=>m.id));return `<div class="omx"><div class="omh">🎁 ขาดอีก 1 ชิ้น · เลือกเพิ่มฟรี 1 ชิ้น (${baht(p)})</div>${opts.map(id=>`<button class="omb" data-act="padd" data-v="${id}">+ ${esc(BY[id].name)}</button>`).join('')}</div>`}
-function giftPanel(c){if(PROMO.on===false||c.sushi<PROMO.buy)return '';if(cheapOn())return `<div class="gift"><div class="gh"><span>🎁 ${sumTxt(c.sushi,c.fN)}</span><span>${c.fdisc?'−'+baht(c.fdisc):''}</span></div>${c.fN?`<div class="ghn">${freeNames(cartItems(c),c.fps).map(i=>`ฟรี · ${esc(i.n)} ×${i.q} (−${baht(i.p*i.q)})`).join('<br>')}</div>`:''}<div class="ghn">${c.prevN?`โต๊ะนี้สั่งไปแล้ว ${c.prevN} ชิ้น · `:''}อีก <b>${c.toNext}</b> ชิ้น ฟรีอีก 1 ชิ้น</div>${omPanel(c)}</div>`;if(!c.freeN)return `<div class="gift">${giftHint(c)||''}</div>`;const gs=giftGroupsP(c);
+function omPanel(c){if(c.toNext!==1||!c.sushi)return '';const ids=Object.keys(P.cart).filter(id=>P.cart[id]>0&&BY[id]&&BY[id].sushi&&BY[id].price!=null);if(!ids.length)return '';const p=Math.min(...ids.map(id=>+BY[id].price));const mine=ids.filter(id=>+BY[id].price===p);const opts=mine.concat(MENU.filter(m=>m.sushi&&!m.off&&+m.price===p&&!mine.includes(m.id)).map(m=>m.id));/* v5.95 ข้อความอย่างเดียว ไม่มีปุ่มเลือก (เลือกจากเมนูซ้ายได้เลย) */return `<div class="omx"><div class="omh">🎁 ครบโปรแล้ว · เลือกอีก 1 ชิ้น ได้ฟรี 1 ชิ้น</div></div>`}
+function giftPanel(c){if(PROMO.on===false||c.sushi<PROMO.buy)return '';if(cheapOn())return `<div class="gift"><div class="gh"><span>🎁 ${sumTxt(c.sushi,c.fN)}</span><span>${c.fdisc?'−'+baht(c.fdisc):''}</span></div>${c.fN?`<div class="ghn">${freeNames(cartItems(c),c.fps).map(i=>`ฟรี · ${esc(i.n)} ×${i.q} (−${baht(i.p*i.q)})`).join('<br>')}</div>`:''}${omPanel(c)||`<div class="ghn">${c.prevN?`โต๊ะนี้สั่งไปแล้ว ${c.prevN} ชิ้น · `:''}อีก <b>${c.toNext}</b> ชิ้น ฟรีอีก 1 ชิ้น</div>`}</div>`;if(!c.freeN)return `<div class="gift">${giftHint(c)||''}</div>`;const gs=giftGroupsP(c);
   return `<div class="gift"><div class="gh"><span>🎁 ของแถม ${c.freeN} ชิ้น</span><span>${c.freePicked}/${c.freeN}</span></div>
    ${gs.map(g=>{const picked=g.idx.map(i=>P.fset[i]).filter(Boolean);const agg={};picked.forEach(id=>agg[id]=(agg[id]||0)+1);
      return `<div class="gfs"><div class="gfh">ของแถมราคา <b>${baht(g.p)}</b> · ${g.idx.length} ชิ้น <span class="gpc${picked.length===g.idx.length?' ok':''}">${picked.length}/${g.idx.length}</span><button class="link" data-act="gopen" data-v="${g.p}">เปลี่ยน</button></div>
