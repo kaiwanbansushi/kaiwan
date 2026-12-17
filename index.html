@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFE27A">
-<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.48</title>
+<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.49</title>
 <link rel="icon" id="fav">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -492,7 +492,7 @@ body .tabs .tab{min-width:0!important;padding:6px 2px!important;white-space:nowr
 <body>
 <div id="app"></div>
 <script>/* v9.6 ที่เก็บข้อมูลปลอดภัย: ถ้าเบราว์เซอร์บล็อก storage ให้ใช้หน่วยความจำแทน */window.KWStore=function(n){const C=window.__kwS||(window.__kwS={});if(C[n])return C[n];return C[n]=(function(){try{const s=window[n];s.setItem('__kw','1');s.removeItem('__kw');return s}catch(e){const m={};return{getItem:k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})()};</script><script>
-const VER='12.48';
+const VER='12.49';
 /* v11.21 เวลาเปิด–ปิดร้าน: ค่าเริ่มต้น · ร้านตั้งเองได้ที่แคชเชียร์ > ตั้งค่า > ร้าน */
 const HOURS={open:'09:00',close:'20:00',shut:false};
 const hmm=s=>{const[a,b]=String(s||'0:0').split(':');return(+a||0)*60+(+b||0)};
@@ -904,7 +904,7 @@ function vStart(){  return `<div class="start">
       <div class="hours">เปิดบริการ ${hdot(HOURS.open)} น. – ${hdot(HOURS.close)} น.</div>${shopOpen()?'':`<div class="shutbn">⏰ ${closedMsg()}<small>ดูเมนูได้ แต่ส่งออเดอร์ไม่ได้</small></div>`}
     </div>
     <div class="sheet"><div class="inner">
-      ${lineHi()}${myQStart()}${repBox()}<h2>เลือกรูปแบบการสั่ง</h2>
+      ${lineHi()}<!-- v12.49 ไม่ขึ้นกล่อง "คุณมีคิวอยู่วันนี้" · กดสั่งใหม่ = คิวใหม่ -->${repBox()}<h2>เลือกรูปแบบการสั่ง</h2>
       <div class="modes">
         <button class="mode" data-act="mode" data-v="take"><span class="ic">${IC.bag}</span><span class="tx"><b>กลับบ้าน</b><small>สั่งแล้วรอรับที่หน้าร้าน</small></span><span class="arr">${IC.arr}</span></button>
         ${TABLES_ON||DINE_NAME?`<button class="mode" data-act="mode" data-v="dine"><span class="ic">${IC.dine}</span><span class="tx"><b>ทานที่ร้าน</b><small>${TABLES_ON?'พนักงานเสิร์ฟให้ที่โต๊ะ':'สั่งไว้ก่อน · ใส่ชื่อ รอเรียก'}</small></span><span class="arr">${IC.arr}</span></button>`:''}
