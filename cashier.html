@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.86</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v5.87</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -484,7 +484,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='5.86';
+const VER='5.87';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1072,7 +1072,7 @@ function cardTake(o){/* v5.67 การ์ดย่อ: คิว + ยอด ·
     <button class="ib" data-act="print" data-id="${o.id}" title="ปริ้นใบครัว + บัตรคิว">${IC.print}</button></div>
     ${lineInfo(o)}<button class="osum" data-act="oview" data-id="${o.id}">${pcs} ชิ้น${o.edited?' · แก้ไขแล้ว':''}<span>📋 รายการ</span></button>
     <div class="of"><div class="ttr"><div class="tt">${baht(o.total)}</div>${payPill(o)}</div>
-    ${o.paid?`<div class="pb3 one">${call}</div>`:`<div class="pb3">${call}<button class="pb" data-act="pay" data-id="${o.id}">ชำระเงิน</button><button class="pb edt" data-act="oedit" data-id="${o.id}">✏️ แก้ไข</button></div>`}</div></article>`;
+    ${o.paid?`<div class="pb3 one">${call}</div>`:`<div class="pb3"><button class="pb edt" data-act="oedit" data-id="${o.id}">✏️ แก้ไข</button>${call}<button class="pb" data-act="pay" data-id="${o.id}">ชำระเงิน</button></div>`}</div></article>`;
 }
 /* ===== v5.67 แก้ไขออเดอร์ (ลูกค้าเปลี่ยนใจ / ของหมด): ลบ ลด เพิ่มรายการ · คิดยอด + ของฟรีใหม่ · แจ้งครัว · อัปเดตชีท ===== */
 function edApply(o,E){const n=JSON.parse(JSON.stringify(o));
