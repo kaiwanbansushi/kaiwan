@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFE27A">
-<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.45</title>
+<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.46</title>
 <link rel="icon" id="fav">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -90,7 +90,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .pic img{width:100%;height:100%;object-fit:contain;display:block}
 .card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card .nm{font-weight:500;font-size:15px;line-height:1.35;flex:1}
-.card .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px}.foot.hq{flex-direction:column;align-items:stretch}.foot.hq>.pr{align-self:flex-start}
 .card .pr{font-size:17px;font-weight:600}
 .card .pr small{font-size:12px;color:var(--g);font-weight:400}
 .np{font-size:11px;font-weight:500;color:var(--g);border:1px solid var(--line);border-radius:6px;padding:0 6px;align-self:flex-start}
@@ -489,7 +489,7 @@ body .tabs .tab{min-width:0!important;padding:6px 2px!important;white-space:nowr
 <body>
 <div id="app"></div>
 <script>/* v9.6 ที่เก็บข้อมูลปลอดภัย: ถ้าเบราว์เซอร์บล็อก storage ให้ใช้หน่วยความจำแทน */window.KWStore=function(n){const C=window.__kwS||(window.__kwS={});if(C[n])return C[n];return C[n]=(function(){try{const s=window[n];s.setItem('__kw','1');s.removeItem('__kw');return s}catch(e){const m={};return{getItem:k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})()};</script><script>
-const VER='12.45';
+const VER='12.46';
 /* v11.21 เวลาเปิด–ปิดร้าน: ค่าเริ่มต้น · ร้านตั้งเองได้ที่แคชเชียร์ > ตั้งค่า > ร้าน */
 const HOURS={open:'09:00',close:'20:00',shut:false};
 const hmm=s=>{const[a,b]=String(s||'0:0').split(':');return(+a||0)*60+(+b||0)};
@@ -959,12 +959,12 @@ function hintHTML(cls){if(PROMO.mode==='cheap'){const c=calc();return `<div clas
     <div class="body"><div class="nm">${esc(m.name)}</div><div class="muted">ราคาตามชิ้นที่เลือก</div>
     <button class="cakebtn" data-act="cake">${S.cake?'จัดเป็นเค้กแล้ว ✓':'สั่งเป็นเค้ก'}</button></div></div>`;
   if(m.off)return `<div class="card c-${m.cls} off">${pic(m)}<div class="body"><div class="nm">${esc(m.name)}</div><div class="foot"><span class="pr num">${baht(m.price)}</span><span class="offt">งดขายชั่วคราว</span></div></div></div>`;
-  return `<div class="card c-${m.cls}${q?' has':''}">${q?`<div class="badge">×${q}</div>`:''}
+  /* v12.46 เอาแถบ ×จำนวน บนรูปออก · กดแล้วยังเห็นราคา */return `<div class="card c-${m.cls}${q?' has':''}">
     ${IMG(m)===BLANK?pic(m):`<div class="zpic" data-act="zoom" data-id="${m.id}" role="button" aria-label="ดูรูปใหญ่">${pic(m)}<span class="zi">⤢</span></div>`}
     <div class="body">
       <div class="nm">${esc(m.name)}</div>
       ${!m.sushi&&m.cat[0]==='p'?'<span class="np">ไม่ร่วมโปร</span>':''}
-      <div class="foot">${q?stepper('qty',m.id,q):`<span class="pr num">${baht(m.price)}${m.sushi?' <small>/ ชิ้น</small>':''}</span><button class="plus" aria-label="เพิ่ม ${esc(m.name)}" data-act="inc" data-id="${m.id}">${IC.plus}</button>`}</div>
+      <div class="foot${q?' hq':''}">${q?`<span class="pr num">${baht(m.price)}${m.sushi?' <small>/ ชิ้น</small>':''}</span>`+stepper('qty',m.id,q):`<span class="pr num">${baht(m.price)}${m.sushi?' <small>/ ชิ้น</small>':''}</span><button class="plus" aria-label="เพิ่ม ${esc(m.name)}" data-act="inc" data-id="${m.id}">${IC.plus}</button>`}</div>
     </div>
   </div>`;
 }
