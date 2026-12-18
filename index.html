@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFE27A">
-<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.52</title>
+<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.53</title>
 <link rel="icon" id="fav">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -492,7 +492,7 @@ body .tabs .tab{min-width:0!important;padding:6px 2px!important;white-space:nowr
 <body>
 <div id="app"></div>
 <script>/* v9.6 ที่เก็บข้อมูลปลอดภัย: ถ้าเบราว์เซอร์บล็อก storage ให้ใช้หน่วยความจำแทน */window.KWStore=function(n){const C=window.__kwS||(window.__kwS={});if(C[n])return C[n];return C[n]=(function(){try{const s=window[n];s.setItem('__kw','1');s.removeItem('__kw');return s}catch(e){const m={};return{getItem:k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})()};</script><script>
-const VER='12.52';
+const VER='12.53';
 /* v11.21 เวลาเปิด–ปิดร้าน: ค่าเริ่มต้น · ร้านตั้งเองได้ที่แคชเชียร์ > ตั้งค่า > ร้าน */
 const HOURS={open:'09:00',close:'20:00',shut:false,early:'',sheet:0};
 const hmm=s=>{const[a,b]=String(s||'0:0').split(':');return(+a||0)*60+(+b||0)};
@@ -795,8 +795,8 @@ function busyTables(){
 }
 /* v12.50 เมนูหมด: แคชเชียร์ปิดเมนู (ชีท เมนู · เปิดขาย=ไม่) → ลูกค้าเห็นภาพสีเทา "หมด" · เช็กทุก 1 นาที + ตอนกลับมาเปิดแอป */
 MENU.forEach(m=>m.off0=m.off);
-async function loadOff(){try{if(!SYNC.gas)return;const j=await(await fetch(SYNC.gas+'?action=menuoff&_='+Date.now())).json();if(!j||!j.ok||!Array.isArray(j.off))return;const O=new Set(j.off.map(String));let ch=false;/* v12.52 สถานะร้านจากชีท (เวลาเปิด–ปิด · ปิดชั่วคราว · เปิดก่อนเวลา) */if(j.shop){const s=j.shop,h0=JSON.stringify(HOURS),tm=x=>{const m=String(x||'').match(/^(\d{1,2}):(\d{2})/);return m?m[1].padStart(2,'0')+':'+m[2]:''};HOURS.sheet=1;if(tm(s.open))HOURS.open=tm(s.open);if(tm(s.close))HOURS.close=tm(s.close);HOURS.shut=!!s.shut;HOURS.early=String(s.early||'');if(JSON.stringify(HOURS)!==h0)ch=true}const gone=[];if(Array.isArray(j.ex)&&j.ex.length){const nx=j.ex.filter(x=>x&&x.id&&x.name).map(x=>({id:String(x.id),name:String(x.name),price:x.price==null||x.price===''?null:+x.price||0,off:!!x.off}));if(JSON.stringify(nx)!==JSON.stringify(ADDONS)){ADDONS.length=0;nx.forEach(x=>ADDONS.push(x));NAME_EN=null;ch=true;for(const k in (S.addon||{})){const a=ADDONS.find(x=>x.id===k);if(S.addon[k]&&(!a||a.off)){gone.push(a?a.name:k);delete S.addon[k]}}}}MENU.forEach(m=>{const v=m.off0||O.has(m.id);if(v!==m.off){m.off=v;ch=true;if(v&&S.cart[m.id]){delete S.cart[m.id];gone.push(m.name)}}});if(gone.length){syncSeq(S);toast(gone.join(', ')+' หมดแล้ว · นำออกจากตะกร้า')}if(ch)render()}catch(e){}}
-setTimeout(loadOff,0);setInterval(loadOff,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)loadOff()});
+async function loadOff(){try{if(!SYNC.gas)return;const j=await(await fetch(SYNC.gas+'?action=menuoff&_='+Date.now())).json();if(!j||!j.ok||!Array.isArray(j.off))return;const O=new Set(j.off.map(String));let ch=false;/* v12.52 สถานะร้านจากชีท (เวลาเปิด–ปิด · ปิดชั่วคราว · เปิดก่อนเวลา) */if(j.shop){const s=j.shop,h0=JSON.stringify(HOURS),tm=x=>{const m=String(x||'').match(/^(\d{1,2}):(\d{2})/);return m?m[1].padStart(2,'0')+':'+m[2]:''};HOURS.sheet=1;if(tm(s.open))HOURS.open=tm(s.open);if(tm(s.close))HOURS.close=tm(s.close);HOURS.shut=!!s.shut;HOURS.early=String(s.early||'');if(JSON.stringify(HOURS)!==h0)ch=true}const gone=[];if(Array.isArray(j.ex)&&j.ex.length){const nx=j.ex.filter(x=>x&&x.id&&x.name).map(x=>({id:String(x.id),name:String(x.name),price:x.price==null||x.price===''?null:+x.price||0,off:!!x.off}));if(JSON.stringify(nx)!==JSON.stringify(ADDONS)){ADDONS.length=0;nx.forEach(x=>ADDONS.push(x));NAME_EN=null;ch=true;for(const k in (S.addon||{})){const a=ADDONS.find(x=>x.id===k);if(S.addon[k]&&(!a||a.off)){gone.push(a?a.name:k);delete S.addon[k]}}}}MENU.forEach(m=>{const v=m.off0||O.has(m.id);if(v!==m.off){m.off=v;ch=true;if(v&&S.cart[m.id]){delete S.cart[m.id];gone.push(m.name)}}});S.fset=(S.fset||[]).map(id=>{if(id&&BY[id]&&BY[id].off){gone.push(BY[id].name);ch=true;return null}return id});/* v12.53 ของแถมที่หมดก็เอาออก */if(gone.length){syncSeq(S);toast(gone.join(', ')+' หมดแล้ว · นำออกจากตะกร้า')}if(ch)render();return gone}catch(e){}}
+setTimeout(loadOff,0);setInterval(loadOff,30000);addEventListener('visibilitychange',()=>{if(!document.hidden)loadOff()});
 loadPromo();/* v11.21 เช็กเวลาเปิดทุกนาที */let _wasOpen=shopOpen();setInterval(()=>{loadPromo();const o=shopOpen();if(o!==_wasOpen){_wasOpen=o;if(S.screen==='start'||S.screen==='review')render()}},30000);addEventListener('storage',e=>{if(e.key==='kw_pos_v1')loadPromo();if(e.key==='kw_pos_v1'&&(S.screen==='table'||S.showT))render()});
 setInterval(()=>{if(S.screen==='table'||S.showT)render()},15000);function vTable(){
   return `${mHead()}<div class="rtop"><div class="narrow"><button class="back" data-act="toStart">${IC.back}กลับ</button><h2>เลือกเลขโต๊ะ</h2><span style="width:60px"></span></div></div>
@@ -854,7 +854,7 @@ function toPOS(o){ // แอปแคชเชียร์เปิดในเ�
     /* v12.38 ทานที่ร้าน(ไม่มีโต๊ะ) ก็ได้เลขคิว ต่อจากกลับบ้าน · สั่งเพิ่ม = คิวเดิม */if(!o.table&&o.addTo){o.no=o.addTo}else if(o.mode==='take'||!o.table){const t=new Date(o.at),k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');D.q[k]=(D.q[k]||0)+1;o.no=D.q[k]}
     D.orders.push(o);st.setItem('kw_pos_v1',JSON.stringify(D));return true}catch(e){return false}}
 async function toGAS(o){ // มือถือลูกค้า → Google Sheet → แคชเชียร์ดึงทุก 8 วินาที
-  try{const r=await fetch(SYNC.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'order',order:o})});const j=await r.json();if(j&&j.ok){if(j.no)o.no=j.no;return true}}catch(e){}return false}
+  try{const r=await fetch(SYNC.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'order',order:o})});const j=await r.json();if(j&&j.ok){if(j.no)o.no=j.no;return true}if(j&&j.soldout&&Array.isArray(j.off))return {soldout:j.off.map(String)}}catch(e){}return false}
 /* ===== v12.0 LINE ===== */
 async function initLine(){
   const qs=new URLSearchParams(location.search);
@@ -1155,6 +1155,7 @@ const A={
   repeat(i){const h=histOf()[+i];if(!h)return;S.cart={};for(const[id,q]of Object.entries(h.cart))if(BY[id]&&!BY[id].off)S.cart[id]=q;S.seq=(h.seq||[]).filter(id=>S.cart[id]);syncSeq(S);S.fset=(h.fset||[]).map(id=>id&&BY[id]?id:null);S.addon={sauce:0,wasabi:0,...(h.addon||{})};S.mode='take';S.table=null;S.pick='asap';S.screen='menu';A.toReview();toast('ใส่รายการเดิมให้แล้ว ตรวจแล้วกดส่งได้เลย')},
   async send(){if(S.mode==='dine'||!LCFG.online||!SHOW_PICKPAY)S.pay='later';if(!SHOW_PICKPAY)S.pick='asap';if(S.pay==='pp'&&!S.slip){S.screen='pay';render();return}if(S.busy&&Date.now()-(S.busyAt||0)<30000)return;if(!nameOk()){toast('กรุณาใส่ชื่อก่อนส่งออเดอร์');S.screen='review';render();const i=document.getElementById('cname');if(i)i.focus();return}loadPromo();if(!shopOpen()){toast(closedMsg());render();return}
     const c=calc();if(c.freePicked!==c.freeN)return;
+    /* v12.53 เช็กเมนูหมดล่าสุดก่อนส่ง · หมดแล้วเอาออกจากตะกร้า ให้ลูกค้าดูก่อนกดส่งใหม่ */S.busy=true;S.busyAt=Date.now();render();{const g0=await loadOff();if(g0&&g0.length){S.busy=false;S.screen='review';render();return}}
     /* v12.48 กดส่งแล้วขึ้นกำลังส่ง + กันกดซ้ำ */S.busy=true;S.busyAt=Date.now();render();setTimeout(()=>{if(S.busy&&Date.now()-S.busyAt>=30000){S.busy=false;render()}},30500);
     const d=new Date();let qno;
     /* v10.2 ส่งออเดอร์เข้าแคชเชียร์: เครื่องเดียวกัน → ส่งตรง · มือถือลูกค้า → ผ่าน Google Sheet (Apps Script) */
@@ -1167,7 +1168,7 @@ const A={
     o.fdisc=c.fdisc||0;o.fps=c.fps||[];o.fitems=c.fN?freeItemsC(c.fps):[];o.total=c.total;if(S.mode==='dine'){const bx={};Object.entries(S.box||{}).forEach(([id,q])=>{q=Math.min(q,S.cart[id]||0);if(q>0&&BY[id])bx[BY[id].name]=q});if(Object.keys(bx).length)o.box=bx}
     o.pickup=pk;if(S.more&&!S.table)o.addTo=S.more.q;o.line=LINE.on?{id:LINE.id,name:LINE.name,pic:LINE.pic,demo:LINE.demo}:null;if(LINE.on)o.ch='line';o.payReq=S.pay==='pp'?'pp':'later';if(o.payReq==='pp')o.slip=S.slip;
     let sent=(await toPOSmsg(o))?'pos':(toPOS(o)?'pos':'');/* v12.39 ในกรอบแคชเชียร์ ส่งตรงด้วย postMessage ก่อน */
-    if(!sent&&SYNC.gas){sent=(await toGAS(o))?'sheet':''}
+    if(!sent&&SYNC.gas){const r=await toGAS(o);if(r&&r.soldout){/* v12.53 ชีทตอบว่ามีเมนูหมด → ไม่ส่ง เอาออกจากตะกร้า */const gn=[];r.soldout.forEach(id=>{const m=BY[id];if(m){m.off=true;if(S.cart[id]){delete S.cart[id];gn.push(m.name)}}const a=ADDONS.find(x=>x.id===id);if(a){a.off=true;if(S.addon&&S.addon[id]){S.addon[id]=0;gn.push(a.name)}}});S.fset=(S.fset||[]).map(id=>{if(id&&BY[id]&&BY[id].off){gn.push(BY[id].name);return null}return id});syncSeq(S);S.busy=false;S.screen='review';render();toast((gn.length?[...new Set(gn)].join(', '):'บางเมนู')+' หมดแล้ว · นำออกจากตะกร้า กรุณากดส่งอีกครั้ง');return}sent=r?'sheet':''}
     if(S.mode==='dine'&&S.table){qno=String(S.table)}   // ทานที่ร้าน = ใช้เลขโต๊ะ ไม่ออกเลขคิว
     else if(o.no){qno=String(o.no)}else if(o.addTo){qno=String(o.addTo)}             // เลขคิวจากแคชเชียร์/ชีต
     else{ // ส่งไม่ได้ (ทดลอง): นับในเครื่องนี้
