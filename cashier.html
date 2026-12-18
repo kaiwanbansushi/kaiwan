@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.30</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.31</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -488,7 +488,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='6.30';
+const VER='6.31';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -817,7 +817,8 @@ function cfgFromCSV(csv){const R=toR(csv);const o={};R.slice(1).forEach(r=>{cons
 /* ===== เขียนกลับ Google Sheet ผ่าน Apps Script ===== */
 const clean=s=>String(s==null?'':s).replace(/^'/,'').trim();
 const phoneN=s=>{let d=String(clean(s)).replace(/\D/g,'');if(d.length===9)d='0'+d;return d};
-const tsOf=s=>{s=clean(s);if(!s)return 0;const m=s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime():(Date.parse(s)||0)};
+const THM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];/* v6.31 วันที่ไทยจากชีท ศ. 18 ธ.ค. 69 · 14:15 */const tsTH=s=>{const m=s.match(/(\d{1,2})\s+(\S+)\s+(\d{2,4})(?:\D+(\d{1,2}):(\d{2}))?/);if(!m||THM.indexOf(m[2])<0)return 0;let y=+m[3];y=y<100?y+1957:y>2400?y-543:y;return new Date(y,THM.indexOf(m[2]),+m[1],+(m[4]||0),+(m[5]||0)).getTime()};
+const tsOf=s=>{s=clean(s);if(!s)return 0;const m=s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);if(!m&&tsTH(s))return tsTH(s);return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime():(Date.parse(s)||0)};
 const hhmm=s=>{const m=clean(s).match(/(\d{1,2}):(\d{2})/);return m?m[1].padStart(2,'0')+':'+m[2]:''};
 const numOf=s=>+String(clean(s)).replace(/[^\d.]/g,'')||0;
 function objRows(x){const R=toR(x);if(!R.length)return[];const H=R[0].map(clean);return R.slice(1).map(r=>Object.fromEntries(H.map((h,i)=>[h,clean(r[i])])))}
@@ -1821,6 +1822,7 @@ const A={
     const f=new Date();f.setHours(0,0,0,0);const B=getBills(f,new Date(+f+864e5)).filter(b=>b.o),S=ccSums(B),now=Date.now();
     const r=Object.assign({t:now,day:ccDay(f),count:+v,note:($('#ccNote').value||'').trim(),by:(DB.auth&&DB.auth.name)||''},S);
     ccLog().push(r);if(DB.closeLog.length>400)DB.closeLog=DB.closeLog.slice(-400);V.ccEd=false;saveDB();render();
+    /* v6.31 ปิดร้าน → ชีท สรุปรายวัน (นับเงินสดได้ · ผลต่าง · ปิดร้านโดย · หมายเหตุ) */qOp({type:'close',tab:'สรุปรายวัน',id:r.day,row:{'นับได้':r.count,'ผลต่าง':Math.round((r.count-r.cash)*100)/100,'โดย':r.by,'เวลา':fmtD(now),'หมายเหตุ':r.note}});
     const d=Math.round((r.count-r.cash)*100)/100;toast('ปิดร้านแล้ว · '+(d===0?'เงินสดตรง':d<0?'ขาด '+baht(-d):'เกิน '+baht(d)))},
   ccprn(){const f=new Date();f.setHours(0,0,0,0);const R=ccLog().filter(x=>x.day===ccDay(f)),r=R[R.length-1];if(r)prnOut([ccSlip(r)])},ssr(v){V.ssR=v==='y'?'y':+v;V.ssO=null;render()},sso(v){V.ssO=V.ssO===v?null:v;render()},sktab(v){V.sktab=v;render()},
   cksave(){const L=DB.stock||[],now=Date.now(),d=setDirty();let n=0;
