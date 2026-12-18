@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.35</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.36</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -215,6 +215,7 @@ table.rank tr td:first-child{color:var(--g);width:28px}
 
 /* settings */
 .sets{max-width:680px;display:grid;gap:12px;margin:0 auto}
+.prnw{margin-top:12px;padding:10px 12px;border-radius:10px;background:#FFF4DC;color:#7A4B00;font-size:14px;line-height:1.5}.prnw.ok{background:#E6F6EC;color:#1E6B3C}.prbar{position:fixed;left:50%;transform:translateX(-50%);top:70px;z-index:9998;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FFF4DC;color:#5A3700;border:2px solid #E8A93A;border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.prbar div{flex:1 1 180px}.prbar small{display:block;font-size:13px}@media(max-width:560px){.prbar{width:calc(100vw - 24px);gap:8px}.prbar div{flex:1 1 100%}.prbar .bt{flex:1}}@media print{.prbar{display:none!important}}
 .srow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .srow:last-child{border-bottom:0}
 .srow .n{flex:1;min-width:180px}.srow .n small{display:block;color:var(--g);font-size:13px}
@@ -488,7 +489,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='6.35';
+const VER='6.36';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -803,6 +804,7 @@ function menuFromCSV(csv){const R=toR(csv);if(R.length<2)return[];const H=R[0].m
   const iI=ix('รหัส'),iN=ix('ชื่อ'),iC=ix('หมวด'),iP=ix('ราคา'),iS=ix('โปร'),iO=ix('เปิด');
   return R.slice(1).map(r=>({id:(r[iI]||'').trim(),name:(r[iN]||'').trim(),catTxt:(r[iC]||'').trim(),price:(r[iP]||'').trim()===''?null:+String(r[iP]).replace(/[^\d.]/g,''),sushi:iS<0?null:YES(r[iS]),off:iO<0?false:!YES(r[iO])})).filter(m=>m.name)}
 function cfgFromCSV(csv){const R=toR(csv);const o={};R.slice(1).forEach(r=>{const k=(r[0]||'').trim(),raw=String(r[1]||'').trim(),v=+raw.replace(/[^\d.]/g,'');if(!k)return;
+  /* v6.36 */if(k.startsWith('เครื่องพิมพ์')){prnParse(o,k,raw);return}
   /* v5.65 */if(k==='ผู้ใช้ PIN'){o.users=raw==='-'?'':raw;return}
   /* v5.65 ข้อมูลร้าน / ใบเสร็จ: ว่าง = ใช้ค่าเดิม · - = ไม่แสดง */if(k.startsWith('ข้อมูลร้าน')||k.startsWith('ใบเสร็จ')){if(raw==='')return;const x=raw==='-'?'':raw;const F=[['ชื่อร้าน',k.startsWith('ใบเสร็จ')?'rfull':'rname'],['สาขา','rbranch'],['ที่อยู่','raddr'],['โทร','rtel'],['อีเมล','rmail'],['Facebook','rfb'],['Instagram','rig'],['LINE','rline'],['ท้าย','rfoot']].find(([s])=>k.includes(s));if(F)o[F[1]]=x;return}
 
@@ -958,7 +960,7 @@ function printChg(o,kind,plus,minus){const P=prnCfg();if(!P.kit||o.ch==='lineman
   const hd=kind==='void'?`<div class="no" style="font-size:34px">❌ ยกเลิก</div><div class="no">${esc(label(o))}</div><div class="c bg">ไม่ต้องทำ · หยุดทำทันที</div>`:`<div class="no" style="font-size:34px">✏️ แก้ไข</div><div class="no">${esc(label(o))}</div><div class="c bg">ทำต่อจากใบเดิม</div>`;
   const html=`<div class="slip">${slipHead()}<h4>ใบออเดอร์ · ${o.mode==='dine'?'ทานที่ร้าน':'กลับบ้าน'}</h4>${hd}${o.cname?`<div class="c bg">${esc(o.cname)}</div>`:''}<div class="c">${tm(Date.now())}</div><hr>
    ${plus.length?`<div class="bg">➕ เพิ่ม</div>${L(plus,'×')}${minus.length?'<hr>':''}`:''}${minus.length?`<div class="bg">❌ ${kind==='void'?'ยกเลิกทั้งหมด':'ไม่เอา (เอาออก)'}</div>${L(minus,kind==='void'?'×':'−')}`:''}</div>`;
-  const out=[];for(let n=0;n<P.kn;n++)out.push(html);if(out.length)prnOut(out)}
+  const out=[];for(let n=0;n<P.kn;n++)out.push(html);if(out.length)prnOut(out,'k')}
 function printSlip(o,kitchenOnly){
   /* v5.79 ใบครัว: ชิ้นที่ฟรี (ถูกสุด) ขึ้นใต้รายการนั้น "– แถม X = 1" · จำนวนข้างบนรวมแถมแล้ว */const FN=((o.fdisc||cheapOn())&&(oPrices(o).length>=PROMO.buy||o.fdisc))?freeNames(o.items,o.fps):[];
   const add=ADDONS.filter(a=>o.addon[a.id]).map(a=>`<div class="r"><span>${a.name} ×${o.addon[a.id]}</span><span>${o.addon[a.id]*ap(a)}</span></div>`).join('');
@@ -970,36 +972,73 @@ function printSlip(o,kitchenOnly){
     ${o.cake?'<div class="bg">★ จัดเป็นเค้กแซลมอน</div>':''}${o.note?`<hr><div class="bg">หมายเหตุ: ${esc(o.note)}</div>`:''}</div>
    ${kitchenOnly===true?'':rcpt(o)}`;
   /* v5.53 เลือกได้ว่าปริ้นใบไหน กี่ใบ */
-  const P=prnCfg(),sl=[..._d.children],out=[];
+  const P=prnCfg(),sl=[..._d.children],out=[],rc=[];
   if(P.kit&&sl[0]&&kitchenOnly!=='rc')for(let n=0;n<P.kn;n++)out.push(sl[0].outerHTML);
-  if((P.q||kitchenOnly==='rc')&&sl[1])out.push(sl[1].outerHTML);
+  if((P.q||kitchenOnly==='rc')&&sl[1])rc.push(sl[1].outerHTML);
   o.printed=true;saveDB();
-  if(out.length)prnOut(out);
+  /* v6.36 2 เครื่อง: ใบออเดอร์ → ครัว · บัตรคิว → แคชเชียร์ */if(prnTwo(P)){if(out.length)prnOut(out,'k');if(rc.length)prnOut(rc,'c')}else if(out.length+rc.length)prnOut(out.concat(rc));
 }
-/* v5.53 เครื่องพิมพ์ · ตั้งแยกแต่ละเครื่อง (ไม่ลงชีท) · 58/80 มม. · เบราว์เซอร์ หรือ Star PassPRNT */
-function prnCfg(){return Object.assign({w:80,via:'web',kit:true,q:true,kn:1,big:false,rc:true},DB.prn||{})}
-function prnOut(arr){const P=prnCfg();
-  if(P.via==='pass'){const f=P.big?30:24,W=P.w===58?384:576;
+/* v6.36 เครื่องพิมพ์ 2 เครื่อง (แคชเชียร์ + ครัว) · ค่าทั้งหมดอยู่ชีทแท็บ ตั้งค่า · ยกเว้น "ส่งทาง" ตั้งแยกแต่ละอุปกรณ์ */
+const PRNC=[['psplit','split','yn','เครื่องพิมพ์ครัว: แยกเครื่อง'],['pport','port','tx','เครื่องพิมพ์แคชเชียร์: ที่อยู่'],['pw','w','w','เครื่องพิมพ์แคชเชียร์: กระดาษ (มม.)'],['pbig','big','yn','เครื่องพิมพ์แคชเชียร์: ตัวหนังสือใหญ่'],['pkport','kport','tx','เครื่องพิมพ์ครัว: ที่อยู่'],['pkw','kw','w','เครื่องพิมพ์ครัว: กระดาษ (มม.)'],['pkbig','kbig','yn','เครื่องพิมพ์ครัว: ตัวหนังสือใหญ่'],['pkit','kit','yn','เครื่องพิมพ์: ปริ้นใบออเดอร์'],['pkn','kn','n','เครื่องพิมพ์: จำนวนใบออเดอร์'],['pq','q','yn','เครื่องพิมพ์: ปริ้นบัตรคิว'],['prc','rc','yn','เครื่องพิมพ์: ปริ้นใบเสร็จ']];
+/* ที่อยู่: 192.168.1.50 → TCP:192.168.1.50 · ไม่รู้จัก = null */
+function portN(s){s=String(s||'').replace(/^'/,'').trim();if(!s||s==='-')return'';if(/^\d{1,3}(\.\d{1,3}){3}$/.test(s))return'TCP:'+s;const m=s.match(/^(tcp|bt|ble|usb)\s*:\s*(.*)$/i);return m?m[1].toUpperCase()+':'+m[2]:null}
+function prnParse(o,k,raw){const d=PRNC.find(x=>x[3]===k);if(!d||raw==='')return;const t=d[2];if(t==='yn')o[d[0]]=YES(raw);else if(t==='tx'){const p=portN(raw);if(p!=null)o[d[0]]=p}else{const n=parseInt(raw,10);if(t==='w'?(n===58||n===80):(n>=1&&n<=3))o[d[0]]=n}}
+const prnSv=(d,v)=>d[2]==='yn'?(v?'ใช่':'ไม่'):d[2]==='tx'?(v||'-'):v;
+function prnCfg(){const c=DB.cfg||{},P=Object.assign({w:80,via:'web',kit:true,q:true,kn:1,big:false,rc:true,split:false,port:'',kport:'',kw:80,kbig:false},DB.prn||{});PRNC.forEach(d=>{if(c[d[0]]!=null)P[d[1]]=c[d[0]]});return P}
+const prnTwo=P=>!!(P.split&&P.kport&&P.via==='pass');
+/* ครั้งแรกที่เปิดแท็บ: สร้างแถวในชีทให้ครบ จะได้แก้ในชีทได้ (เฉพาะแถวที่ยังไม่มี) */
+function prnSeed(){try{if(!DB.gas||!DB.sheetAt||!DB.cfg||localStorage.getItem('kw_v636'))return;const P=prnCfg();PRNC.forEach(d=>{if(DB.cfg[d[0]]==null)cfgNow(d[3],prnSv(d,P[d[1]]))});localStorage.setItem('kw_v636','1')}catch(e){}}
+function prnOut(arr,dest){const P=prnCfg(),k=dest==='k'&&prnTwo(P),w=k?P.kw:P.w,big=k?P.kbig:P.big;
+  if(P.via==='pass'){const f=big?30:24,W=w===58?384:576;
     const css='body{margin:0;width:'+W+'px;font:'+f+'px/1.4 Prompt,Thonburi,sans-serif;color:#000}.slip{padding:4px 0 16px}.slip h4{margin:0;font-size:'+(f+2)+'px;text-align:center}.slip .no{font-size:'+(f*3)+'px;font-weight:700;text-align:center;line-height:1.1}.slip .c{text-align:center}.slip .r{display:flex;justify-content:space-between;gap:12px}.slip hr{border:0;border-top:2px dashed #000;margin:8px 0}.slip .bg{font-size:'+(f+6)+'px;font-weight:700}.slip .r3{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px}.slip .r3>span:last-child{text-align:right}.slip .sm{font-size:.85em}.slip.rc .no{font-size:'+(f*2.2)+'px}.cut{border-top:3px dashed #000;margin:24px 0;text-align:center}.slip .shd{text-align:center;border-bottom:3px solid #000;padding-bottom:6px;margin-bottom:6px;line-height:1.25}.slip .shd b{display:block;font-size:'+(f+6)+'px}.slip .shd span,.slip .shd small{display:block;font-size:'+(f-2)+'px}';
     const html='<html><head><meta charset="utf-8"><style>'+css+'</style></head><body>'+arr.join('<div class="cut">✂</div>')+'</body></html>';
-    location.href='starpassprnt://v1/print/nopreview?back='+encodeURIComponent(location.href)+'&size='+(P.w===58?'2':'3')+'&html='+encodeURIComponent(html);return}
+    prAdd({d:k?'k':'c',two:prnTwo(P),w,port:k?P.kport:P.port,h:html});return}
   let st=document.getElementById('prnsty');if(!st){st=document.createElement('style');st.id='prnsty';document.head.appendChild(st)}
-  st.textContent='@media print{@page{size:'+P.w+'mm auto;margin:0}#print{width:'+(P.w===58?'54mm':'76mm')+'!important;font-size:'+(P.big?15:12)+'px!important}'+(P.big?'.slip h4{font-size:16px!important}.slip .bg{font-size:18px!important}.slip .no{font-size:44px!important}':'')+'}';
+  st.textContent='@media print{@page{size:'+w+'mm auto;margin:0}#print{width:'+(w===58?'54mm':'76mm')+'!important;font-size:'+(big?15:12)+'px!important}'+(big?'.slip h4{font-size:16px!important}.slip .bg{font-size:18px!important}.slip .no{font-size:44px!important}':'')+'}';
   $('#print').innerHTML=arr.join('');window.print()}
-function vPrn(){const P=prnCfg();const seg=(k,opts)=>'<div class="pmseg">'+opts.map(([v,l])=>'<button class="'+(String(P[k])===String(v)?'on':'')+'" data-act="prn" data-v="'+k+':'+v+'">'+l+'</button>').join('')+'</div>';
-  return `<div class="card"><h3>เครื่องพิมพ์ <span class="muted">ตั้งแยกแต่ละเครื่อง</span></h3>
-    <div class="srow pmode"><div class="n">ขนาดกระดาษ<small>Star TSP100III = 80 มม.</small></div>${seg('w',[[58,'58 มม.'],[80,'80 มม.']])}</div>
-    <div class="srow pmode"><div class="n">ส่งไปเครื่องพิมพ์ทาง<small>${P.via==='pass'?'iPad / แท็บเล็ต · ต้องลงแอป Star PassPRNT (ฟรี) และจับคู่เครื่องพิมพ์ในแอปนั้นก่อน':'คอม Windows / Mac · ลงไดรเวอร์ Star แล้วตั้งเป็นเครื่องพิมพ์ค่าเริ่มต้น'}</small></div>${seg('via',[['web','เบราว์เซอร์ (คอม)'],['pass','PassPRNT (iPad/แท็บเล็ต)']])}</div>
-    <div class="srow"><div class="n">ปริ้นใบครัว</div><button class="sw${P.kit?' on':''}" data-act="prn" data-v="kit:t" aria-label="ปริ้นใบครัว"></button></div>
-    ${P.kit?`<div class="srow pmode"><div class="n">จำนวนใบครัว</div>${seg('kn',[[1,'1 ใบ'],[2,'2 ใบ'],[3,'3 ใบ']])}</div>`:''}
-    <div class="srow"><div class="n">ปริ้นบัตรคิว / ใบรายการให้ลูกค้า<small>ออเดอร์หน้าร้าน</small></div><button class="sw${P.q?' on':''}" data-act="prn" data-v="q:t" aria-label="ปริ้นบัตรคิว"></button></div>
-    <div class="srow"><div class="n">ปริ้นใบเสร็จหลังรับเงิน<small>ใบเสร็จเต็ม: ร้าน · รายการ · ส่วนลด · รับเงิน / เงินทอน</small></div><button class="sw${P.rc?' on':''}" data-act="prn" data-v="rc:t" aria-label="ปริ้นใบเสร็จหลังรับเงิน"></button></div>
-    <div class="srow"><div class="n">ตัวหนังสือใหญ่<small>อ่านง่ายในครัว</small></div><button class="sw${P.big?' on':''}" data-act="prn" data-v="big:t" aria-label="ตัวหนังสือใหญ่"></button></div>
-    <div class="srow"><div class="n">ทดสอบเครื่องพิมพ์<small>ปริ้นใบครัวตัวอย่าง</small></div><button class="bt" data-act="tprint">ทดสอบปริ้น</button></div>
-    <div class="muted">${P.via==='pass'?'กดปริ้นแล้วจะสลับไปแอป PassPRNT แล้วกลับมาเอง · ครั้งแรกเครื่องจะถามว่าให้เปิดแอปไหม กด อนุญาต':'อยากให้ออกทันทีไม่ต้องกดยืนยัน: เปิดแอปจากทางลัด Chrome ที่เพิ่ม --kiosk-printing · เปลี่ยนเครื่องพิมพ์ = เปลี่ยนเครื่องค่าเริ่มต้นใน Windows'}</div></div>`}
+/* v6.36 คิวส่ง PassPRNT: ส่งทีละใบ รอแอปกลับมาก่อนค่อยส่งใบถัดไป · เก็บในเครื่อง เผื่อหน้าโหลดใหม่ตอนกลับมา · ไม่สำเร็จ = ขึ้นแถบให้กดปริ้นอีกครั้ง */
+const PRK='kw_prq';let PRM=null,prHid=false,prT=0;
+const prGet=()=>{let q=PRM;if(!q)try{q=JSON.parse(localStorage.getItem(PRK))}catch(e){}return Object.assign({j:[],bad:[],cur:null,fl:0,err:''},q||{})};
+const prPut=q=>{try{if(q.j.length||q.bad.length||q.cur)localStorage.setItem(PRK,JSON.stringify(q));else localStorage.removeItem(PRK);PRM=null}catch(e){PRM=q}};
+function prGo(u){location.href=u}
+const prBackUrl=()=>{const u=new URL(location.href);['passprnt_code','passprnt_message'].forEach(k=>u.searchParams.delete(k));return u.href};
+const prUrl=j=>'starpassprnt://v1/print/nopreview?back='+encodeURIComponent(prBackUrl())+(j.port?'&port='+encodeURIComponent(j.port):'')+'&size='+(j.w===58?'2':'3')+'&html='+encodeURIComponent(j.h);
+function prAdd(j){const q=prGet();j.at=Date.now();q.j.push(j);prPut(q);prSoon(250)}
+function prSoon(ms){clearTimeout(prT);prT=setTimeout(prNext,ms)}
+function prNext(){const q=prGet();if(q.cur&&Date.now()-q.fl<60000){prBar();return}if(!q.j.length){q.cur=null;q.fl=0;prPut(q);prBar();return}
+  q.cur=q.j.shift();const fl=q.fl=Date.now();prPut(q);prHid=false;prBar();prGo(prUrl(q.cur));
+  setTimeout(()=>{const x=prGet();if(x.cur&&x.fl===fl&&!prHid&&!document.hidden)prBack('app')},15000)}
+function prBack(code){const q=prGet();if(!q.cur)return;if(code!=null&&String(code)!=='0'){q.bad.push(q.cur);q.err=code==='app'?'เปิดแอป PassPRNT ไม่ได้':/^[456]$/.test(code)?'ต่อเครื่องพิมพ์ไม่ได้ · เช็กว่าเปิดเครื่องอยู่ และมีกระดาษ':'รหัส '+code}q.cur=null;q.fl=0;prPut(q);prBar();if(q.j.length)prSoon(600)}
+function prBar(){const q=prGet(),n=q.bad.length;let b=document.querySelector('.prbar');if(!n){if(b)b.remove();return}if(!b){b=document.createElement('div');b.className='prbar';b.setAttribute('role','alert');document.body.appendChild(b)}
+  const w=q.bad.some(x=>x.two)?[...new Set(q.bad.map(x=>x.d==='k'?'ครัว':'แคชเชียร์'))].join(' + ')+' ':'';b.innerHTML='<div><b></b><small></small></div><button class="bt pri" data-act="prre">ปริ้นอีกครั้ง</button><button class="bt" data-act="prno">ไม่ต้อง</button>';b.querySelector('b').textContent='⚠️ '+w+'ปริ้นไม่สำเร็จ '+n+' ใบ';b.querySelector('small').textContent=q.err||''}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){prHid=true;return}if(prGet().cur)setTimeout(()=>{if(!document.hidden)prBack(null)},1500)});
+/* เปิดหน้า / กลับจาก PassPRNT: อ่านผลที่แอปส่งกลับมา */
+function prBoot(){const u=new URL(location.href),c=u.searchParams.get('passprnt_code');if(c!=null)try{history.replaceState(history.state,'',prBackUrl())}catch(e){}
+  const q=prGet();if(c==null&&Date.now()-(q.fl||0)>180000&&(q.cur||q.j.length)){const old=Date.now()-10800000;q.bad=q.bad.concat(q.j).filter(x=>x.at>old);q.j=[];q.cur=null;q.fl=0;q.err=q.bad.length?'ค้างอยู่จากก่อนหน้านี้':'';prPut(q);prBar();return}
+  if(q.cur)prBack(c);else{prBar();if(q.j.length)prSoon(600)}}
+setTimeout(prBoot,400);
+function vPrn(){prnSeed();const P=prnCfg(),two=prnTwo(P);const seg=(k,opts)=>'<div class="pmseg">'+opts.map(([v,l])=>'<button class="'+(String(P[k])===String(v)?'on':'')+'" data-act="prn" data-v="'+k+':'+v+'">'+l+'</button>').join('')+'</div>';
+  const sw=(k,l,s)=>`<div class="srow"><div class="n">${l}${s?`<small>${s}</small>`:''}</div><button class="sw${P[k]?' on':''}" data-act="prn" data-v="${k}:t" aria-label="${l}"></button></div>`;
+  const pt=(k,ph,s)=>`<div class="srow"><div class="n">ที่อยู่เครื่องพิมพ์<small>${s}</small></div><input data-prnp="${k}" value="${esc(P[k].replace(/^TCP:/,''))}" placeholder="${ph}" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ที่อยู่เครื่องพิมพ์"></div>`;
+  const wb=(w,b)=>`<div class="srow pmode"><div class="n">ขนาดกระดาษ</div>${seg(w,[[58,'58 มม.'],[80,'80 มม.']])}</div>`+sw(b,'ตัวหนังสือใหญ่','');
+  const ts=d=>`<div class="srow"><div class="n">ทดสอบ<small>ปริ้นใบตัวอย่าง</small></div><button class="bt" data-act="tprint" data-v="${d}">ทดสอบปริ้น</button></div>`;
+  const warn=!P.split?'':P.via!=='pass'?'อุปกรณ์นี้ปริ้นผ่านเบราว์เซอร์ แยก 2 เครื่องไม่ได้ · ทุกใบออกเครื่องเดียว · ใช้แท็บเล็ตแล้วเลือก PassPRNT':!P.kport?'ยังไม่ได้ใส่ที่อยู่เครื่องพิมพ์ครัว · ตอนนี้ทุกใบออกเครื่องแคชเชียร์':'';
+  return `<div class="card"><h3>เครื่องพิมพ์ <span class="muted">แก้ในชีทได้ · แท็บ ตั้งค่า</span></h3>
+    <div class="srow pmode"><div class="n">อุปกรณ์นี้ส่งไปเครื่องพิมพ์ทาง<small>${P.via==='pass'?'ต้องลงแอป Star PassPRNT (ฟรี) และจับคู่เครื่องพิมพ์ในแอปนั้นก่อน':'คอม Windows / Mac · ลงไดรเวอร์ Star แล้วตั้งเป็นเครื่องพิมพ์ค่าเริ่มต้น'} · ตั้งแยกแต่ละอุปกรณ์</small></div>${seg('via',[['web','เบราว์เซอร์ (คอม)'],['pass','PassPRNT (iPad/แท็บเล็ต)']])}</div>
+    <div class="srow"><div class="n">ปริ้นอัตโนมัติเมื่อออเดอร์เข้า<small>ออเดอร์ QR → ใบออเดอร์ · ออเดอร์หน้าร้าน → ใบออเดอร์ + บัตรคิว</small></div><button class="sw${DB.autoPrint?' on':''}" data-act="autop" aria-label="ปริ้นอัตโนมัติ"></button></div>
+    ${sw('split','มีเครื่องพิมพ์ครัวแยก','เปิด = ใบออเดอร์ออกที่ครัว · ใบเสร็จออกที่แคชเชียร์ · ปิด = ทุกใบออกเครื่องเดียว')}
+    ${warn?`<div class="prnw">⚠️ ${warn}</div>`:two?'<div class="prnw ok">✅ แยก 2 เครื่องแล้ว</div>':''}</div>
+  <div class="card"><h3>🧾 ${P.split?'เครื่องแคชเชียร์ <span class="muted">ใบเสร็จ · บัตรคิว</span>':'เครื่องที่ใช้อยู่ <span class="muted">ทุกใบ</span>'}</h3>
+    ${P.via==='pass'?pt('port','เว้นว่างได้','เว้นว่าง = เครื่องที่เลือกไว้ในแอป PassPRNT'):''}${wb('w','big')}
+    ${sw('q','ปริ้นบัตรคิว / ใบรายการให้ลูกค้า','ออเดอร์หน้าร้าน')}${sw('rc','ปริ้นใบเสร็จหลังรับเงิน','')}${ts('c')}</div>
+  <div class="card"><h3>👨‍🍳 ${P.split?'เครื่องครัว':'ใบออเดอร์ (ครัว)'} <span class="muted">ใบออเดอร์ · แก้ไข · ยกเลิก</span></h3>
+    ${P.split?pt('kport','192.168.1.50','เลข IP ของเครื่องพิมพ์ครัว · ดูได้จากใบทดสอบของเครื่อง'):''}${sw('kit','ปริ้นใบออเดอร์','')}${P.kit?`<div class="srow pmode"><div class="n">จำนวนใบ</div>${seg('kn',[[1,'1 ใบ'],[2,'2 ใบ'],[3,'3 ใบ']])}</div>`:''}
+    ${P.split?wb('kw','kbig')+ts('k'):''}</div>
+  <div class="muted">${P.via==='pass'?'กดปริ้นแล้วจะสลับไปแอป PassPRNT แล้วกลับมาเอง · ถ้าออก 2 เครื่อง จะสลับ 2 รอบ · ครั้งแรกเครื่องจะถามว่าให้เปิดแอปไหม กด อนุญาต':'อยากให้ออกทันทีไม่ต้องกดยืนยัน: เปิดแอปจากทางลัด Chrome ที่เพิ่ม --kiosk-printing · เปลี่ยนเครื่องพิมพ์ = เปลี่ยนเครื่องค่าเริ่มต้นใน Windows'}</div>`}
+document.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.prnp;if(!k)return;const d=PRNC.find(x=>x[1]===k);if(!d)return;const v=portN(e.target.value);if(v==null)toast('ใส่เลข IP เช่น 192.168.1.50');else{cfgW(d[0],v,d[3],prnSv(d,v));saveDB()}render()});
 /* ปริ้นอัตโนมัติ: ออเดอร์ใหม่เข้า → ส่งใบครัวไปเครื่องพิมพ์ทันที (ทีละใบ ตามลำดับ) */
 const PQ=[];let printing=false;
-function autoPrint(o,withCustomer){if(!DB.autoPrint||o.ch==='lineman')return;PQ.push([o.id,!withCustomer]);runPQ()}
+function autoPrint(o,withCustomer){if(!DB.autoPrint||o.ch==='lineman')return;if(prnCfg().via==='pass'){printSlip(findO(o.id)||o,!withCustomer);return}PQ.push([o.id,!withCustomer]);runPQ()}
 function runPQ(){if(printing||!PQ.length)return;printing=true;const[id,k]=PQ.shift();setTimeout(()=>{const o=findO(id);if(o)printSlip(o,k);printing=false;runPQ()},300)}
 
 /* ===== render ===== */
@@ -1048,7 +1087,7 @@ const STAFF_ST=['stock','mem','qr','prod','promo','shop','info'];/* v6.03 สต
 const GICON='<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const clientId=()=>(DB.gcid||GOOGLE_CLIENT_ID_DEFAULT||'').trim();
 const staffList=()=>(DB.staff||[]).map(e=>e.toLowerCase());
-/* v6.02 การ์ดยาว = ดรอปดาวน์ (ปิดไว้ก่อน · เปิดค้างตามที่กด) */const COLC=['เครื่องพิมพ์','บิล','วิธีชำระเงิน','ขายดี 10 อันดับ','ข้อมูลร้าน','ช่องทางติดต่อ','เวลาเปิด–ปิด (หน้าร้าน)','ใบเสร็จ','พนักงาน','เข้าด้วย Google','ร้าน','ข้อมูลในเครื่องนี้','LINE OA · สั่งล่วงหน้า','เพิ่มเมนูใหม่','โปรหลัก','เพิ่มส่วนลดท้ายบิล','ส่วนลดท้ายบิล','กติกาแต้ม','สมัครสมาชิก'];
+/* v6.02 การ์ดยาว = ดรอปดาวน์ (ปิดไว้ก่อน · เปิดค้างตามที่กด) */const COLC=['บิล','วิธีชำระเงิน','ขายดี 10 อันดับ','ข้อมูลร้าน','ช่องทางติดต่อ','เวลาเปิด–ปิด (หน้าร้าน)','ใบเสร็จ','พนักงาน','เข้าด้วย Google','ร้าน','ข้อมูลในเครื่องนี้','LINE OA · สั่งล่วงหน้า','เพิ่มเมนูใหม่','โปรหลัก','เพิ่มส่วนลดท้ายบิล','ส่วนลดท้ายบิล','กติกาแต้ม','สมัครสมาชิก'];
 function colCards(){const O=V.cOpen=V.cOpen||{};document.querySelectorAll('.card').forEach(c=>{const h=c.firstElementChild;if(!h||h.tagName!=='H3'||c.classList.contains('col'))return;const k=((h.firstChild&&h.firstChild.nodeType===3)?h.firstChild.nodeValue:'').trim();if(!COLC.includes(k))return;c.classList.add('col');c.dataset.ck=k;if(!O[k])c.classList.add('shut');h.insertAdjacentHTML('beforeend','<span class="tdar"><span class="cpc">ดูรายการ ▾</span><span class="cpo">ซ่อน ▴</span></span>')})}
 document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.card.col>h3:first-child');if(!h)return;const c=h.parentNode,O=V.cOpen=V.cOpen||{};O[c.dataset.ck]=c.classList.toggle('shut')?0:1});
 function authed(){return DB.auth&&DB.auth.exp>Date.now()}
@@ -1433,9 +1472,9 @@ function vSales(){
 }
 function vSet(){
   const low=alertLow().length;
-  /* v5.65 เจ้าของเห็นทุกแท็บ · พนักงานเห็นแค่ สต็อก สมาชิก ป้าย QR */const own=isOwner(),all=[['shop','ร้าน'],['info','ข้อมูลร้าน'],['staff','พนักงาน'],['prod','สินค้า'],['stock','สต็อก'+(low?` · ${low} ใกล้หมด`:'')],['promo','โปรโมชัน'],['mem','สมาชิก'],['qr','ป้าย QR']];
-  /* v5.89 สต็อกย้ายไปเมนูบน */const tabs=(own?all:all.filter(([k])=>STAFF_ST.includes(k)&&can(k))).filter(([k])=>!OUTST.includes(k));if(!OUTST.includes(V.st)&&!tabs.some(([k])=>k===V.st))V.st=(tabs[0]||['stock'])[0];
-  const body=V.st==='info'?vInfo():V.st==='staff'?vStaff():V.st==='prod'?vProd():V.st==='stock'?vStock():V.st==='promo'?vPromo():V.st==='mem'?vMem():V.st==='qr'?vQR():vShop();
+  /* v5.65 เจ้าของเห็นทุกแท็บ · พนักงานเห็นแค่ สต็อก สมาชิก ป้าย QR */const own=isOwner(),all=[['shop','ร้าน'],['prn','เครื่องพิมพ์'],['info','ข้อมูลร้าน'],['staff','พนักงาน'],['prod','สินค้า'],['stock','สต็อก'+(low?` · ${low} ใกล้หมด`:'')],['promo','โปรโมชัน'],['mem','สมาชิก'],['qr','ป้าย QR']];
+  /* v5.89 สต็อกย้ายไปเมนูบน */const tabs=(own?all:all.filter(([k])=>k==='prn'?can('shop'):STAFF_ST.includes(k)&&can(k))).filter(([k])=>!OUTST.includes(k));if(!OUTST.includes(V.st)&&!tabs.some(([k])=>k===V.st))V.st=(tabs[0]||['stock'])[0];
+  const body=V.st==='info'?vInfo():V.st==='prn'?vPrn():V.st==='staff'?vStaff():V.st==='prod'?vProd():V.st==='stock'?vStock():V.st==='promo'?vPromo():V.st==='mem'?vMem():V.st==='qr'?vQR():vShop();
   return `<div class="wrap"><div class="sets">${OUTST.includes(V.st)?`<h2 class="sth">${V.st==='qr'?'📱 ป้าย QR':'📦 สต็อก'}</h2><!--`:''}<div class="seg stabs">${tabs.map(([k,l])=>`<button class="${V.st===k?'on':''}${k==='stock'&&low?' warn':''}" data-act="st" data-v="${k}">${l}</button>`).join('')}</div>${OUTST.includes(V.st)?'-->':''}
    ${body}<div class="ver">แคชเชียร์ v${VER}</div></div></div>`;
 }
@@ -1499,11 +1538,9 @@ function vShop(){return `
     <div class="srow"><div class="n">บันทึกกลับ Google Sheet (Apps Script)<small>${DB.gas?(DB.syncErr?'⚠ '+esc(DB.syncErr):DB.outbox.length?`รอส่ง ${DB.outbox.length} รายการ`:'บันทึกครบแล้ว'+(DB.pushAt?' · ล่าสุด '+tm(DB.pushAt):'')):'วาง URL เว็บแอปที่ลงท้าย /exec · ถ้าต่อแล้ว ชีตไม่ต้องแชร์สาธารณะ'}</small></div><input id="gasset" value="${esc(DB.gas||'')}" placeholder="https://script.google.com/…/exec"></div>
     <div class="srow"><div class="n">รหัสลับ (SECRET)<small>ต้องตรงกับในโค้ด Apps Script</small></div><input id="gkeyset" type="password" value="${esc(DB.gkey||'')}" placeholder="รหัสของร้าน"><button class="bt" data-act="gsync">ซิงก์ตอนนี้</button></div>
     <!-- v5.16 เอาเลขพร้อมเพย์ออก (รับเงิน: เงินสด / บัตร / QR ที่เครื่อง EDC) -->
-    <div class="srow"><div class="n">ปริ้นอัตโนมัติเมื่อออเดอร์เข้า<small>ออเดอร์ QR → ใบครัว · ออเดอร์หน้าร้าน → ใบครัว + บัตรคิว</small></div><button class="sw${DB.autoPrint?' on':''}" data-act="autop" aria-label="ปริ้นอัตโนมัติ"></button></div>
     <div class="srow"><div class="n">เสียง<small>ออเดอร์ใหม่ · LINE MAN · เรียกคิว</small></div><button class="sw${DB.sound?' on':''}" data-act="sound" aria-label="เสียง"></button></div>
     <div class="srow"><div class="n">ทดสอบเสียง</div><button class="bt" data-act="tsnd" data-v="new">ออเดอร์ใหม่</button><button class="bt" data-act="tsnd" data-v="lm">LINE MAN</button><button class="bt" data-act="tsnd" data-v="call">เรียกคิว</button></div>
    </div>
-   ${vPrn()}
 <div class="card"><h3>ข้อมูลในเครื่องนี้</h3><div class="srow"><div class="n">ล้างออเดอร์ทั้งหมด<small>ลบออเดอร์ ยอดขาย และเลขคิวในเครื่องนี้ ให้เริ่มที่ 0 · ข้อมูลในชีทไม่ถูกลบ</small></div><button class="bt" data-act="wipe">ล้าง</button></div></div>
    ${vLine()}`}
 /* v5.24 LINE OA · สั่งล่วงหน้า · โอนพร้อมเพย์ */
@@ -1665,7 +1702,8 @@ const A={
   bt(v){V.bt=v;render()},
   sound(){DB.sound=!DB.sound;saveDB();render();if(DB.sound)beep('new')},
   tbon(){const v=!TABLES_ON;cfgW('tablesOn',v,'ใช้ระบบโต๊ะ',v?'ใช่':'ไม่');saveDB();render()},
-  prn(v){const[k,x]=v.split(':');const P=DB.prn=prnCfg();if(k==='w'||k==='kn')P[k]=+x;else if(k==='via')P.via=x==='pass'?'pass':'web';else P[k]=!P[k];saveDB();render()},
+  prn(v){const[k,x]=v.split(':');if(k==='via'){DB.prn=Object.assign({},DB.prn,{via:x==='pass'?'pass':'web'});saveDB();render();return}const d=PRNC.find(t=>t[1]===k);if(!d)return;const nv=d[2]==='yn'?!prnCfg()[k]:+x;cfgW(d[0],nv,d[3],prnSv(d,nv));saveDB();render()},
+  prre(){const q=prGet();q.j=q.bad.concat(q.j);q.bad=[];q.err='';prPut(q);prBar();prNext()},prno(){const q=prGet();q.bad=[];q.err='';prPut(q);prBar()},
   qrn(v){V.qrn=+v||1;render()},
   qrprint(){const c=qrCard();let st=document.getElementById('prnsty');if(!st){st=document.createElement('style');st.id='prnsty';document.head.appendChild(st)}
     st.textContent=qrPrintCss(V.qrn||1);
@@ -1870,7 +1908,7 @@ const A={
   nav(v){if(!can('sales'))return;const a=new Date(V.anchor),n=+v;if(V.per==='day')a.setDate(a.getDate()+n);else if(V.per==='month'){a.setDate(1);a.setMonth(a.getMonth()+n)}else a.setFullYear(a.getFullYear()+n);V.anchor=a.getTime();render()},
   demo(){DB.demo=!DB.demo;saveDB();render()},
   autop(){DB.autoPrint=!DB.autoPrint;cfgW('autop',DB.autoPrint,'ปริ้นอัตโนมัติ',DB.autoPrint?'ใช่':'ไม่');saveDB();render()},
-  tprint(){printSlip({mode:'take',ch:'pos',no:0,at:Date.now(),items:[{n:'ทดสอบเครื่องพิมพ์',p:0,q:1}],free:[],addon:{sauce:0,wasabi:0},note:'',total:0,paid:false},true)},
+  tprint(v){if(prnCfg().via==='pass'&&setDirty()){toast('กดบันทึกก่อน แล้วค่อยทดสอบปริ้น');return}const k=v==='k';prnOut([`<div class="slip">${slipHead()}<h4>ทดสอบเครื่องพิมพ์</h4><div class="no">${k?'ครัว':'แคชเชียร์'}</div><div class="c">${tm(Date.now())}</div><hr><div class="r bg"><span>แซลมอน</span><span>×1</span></div><div class="c">ถ้าใบนี้ออกถูกเครื่อง = ใช้ได้</div></div>`],k?'k':'c')},
   tsnd(v){if(v==='call'){const s=DB.sound;DB.sound=true;callQ({ch:'pos',no:7});DB.sound=s}else{const s=DB.sound;DB.sound=true;beep(v);DB.sound=s}},
   wipe(v,b){/* v5.54 กด 2 ครั้งยืนยัน (confirm ใช้ไม่ได้ในบางที่) */if(!b||b.dataset.ok!=='1'){if(b){b.dataset.ok='1';b.textContent='กดอีกครั้ง ยืนยันล้าง';b.classList.add('shut');setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='ล้าง';b.classList.remove('shut')}},4000)}return}
     DB.orders=[];DB.q={};DB.outbox=(DB.outbox||[]).filter(x=>!(x.tab==='ยอดขาย'||x.tab==='ออเดอร์ลูกค้า'));['kw_qseen','kw_myq'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});saveDB();render();toast('ล้างออเดอร์และเลขคิวแล้ว · เริ่มคิว 1 ใหม่')}
