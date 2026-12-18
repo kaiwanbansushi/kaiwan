@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.31</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.32</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -488,7 +488,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='6.31';
+const VER='6.32';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -1023,11 +1023,11 @@ const AUTH_HOURS=12;/* v5.63 รหัสพนักงาน (เก็บแ�
 const usersStr=()=>(DB.users||[]).map(u=>[String(u.n).replace(/[:;,]/g,' ').trim(),u.r==='owner'?'o':'s',u.h].join(':')).join(';');
 const usersParse=s=>String(s||'').split(';').map(x=>x.trim().split(':')).filter(a=>a.length===3&&a[0]&&a[2]).map(([n,r,h])=>({n:n.trim(),r:r==='o'?'owner':'staff',h:h.trim()}));
 /* v6.28 แท็บ พนักงาน ในชีท: ชื่อ · ตำแหน่ง · PIN · ติ๊กหน้าที่ให้เห็น · แก้ในชีทหรือในแอปก็ได้ */
-const PERMS=[['board','ออเดอร์'],['order','สั่งออเดอร์'],['today','ยอดขายวันนี้'],['stock','สต็อก'],['qr','ป้าย QR'],['mem','สมาชิก'],['sales','สรุปยอดขาย']];
+const PERMS=[['board','ออเดอร์'],['order','สั่งออเดอร์'],['today','ยอดขายวันนี้'],['stock','สต็อก'],['qr','ป้าย QR'],['mem','สมาชิก'],['sales','สรุปยอดขาย'],['prod','สินค้า'],['promo','โปรโมชัน'],['shop','ร้าน'],['info','ข้อมูลร้าน']];/* v6.32 เลือกหน้าในตั้งค่าได้ด้วย (ยกเว้น พนักงาน = เจ้าของเท่านั้น) */const SETP=['mem','prod','promo','shop','info'];
 const PDEF=['board','order','today','stock','qr','mem'];
 const uPerm=u=>u.r==='owner'?PERMS.map(p=>p[0]):(u.p||PDEF);
 let STAFFT=null;
-const staffFrom=x=>objRows(x).filter(o=>String(o['ชื่อ']||'').trim()).map(o=>{const pin=String(o['PIN']||'').replace(/\D/g,'');const h=/^\d{4,6}$/.test(pin)?pinH(pin):String(o['รหัสระบบ']||'').trim();return{n:String(o['ชื่อ']).replace(/[:;,]/g,' ').trim(),r:/เจ้าของ|owner/i.test(o['ตำแหน่ง']||'')?'owner':'staff',h,p:PERMS.filter(p=>YES(o[p[1]])).map(p=>p[0])}}).filter(u=>u.h);
+const staffFrom=x=>objRows(x).filter(o=>String(o['ชื่อ']||'').trim()).map(o=>{const pin=String(o['PIN']||'').replace(/\D/g,'');const h=/^\d{4,6}$/.test(pin)?pinH(pin):String(o['รหัสระบบ']||'').trim();return{n:String(o['ชื่อ']).replace(/[:;,]/g,' ').trim(),r:/เจ้าของ|owner/i.test(o['ตำแหน่ง']||'')?'owner':'staff',h,p:PERMS.filter(p=>p[1] in o?YES(o[p[1]]):((DB.users||[]).find(u=>u.n===String(o['ชื่อ']).replace(/[:;,]/g,' ').trim())||{p:[]}).p.includes(p[0])).map(p=>p[0])}}).filter(u=>u.h);
 function pushUsers(x){x=x||{};saveDB();if(!DB.gas)return;const old={};DB.outbox.forEach(o=>{if(o.tab==='พนักงาน'&&o.type==='upsert'&&o.row&&o.row['PIN'])old[o.id]=o.row['PIN']});
   DB.outbox=DB.outbox.filter(o=>o.id!=='ผู้ใช้ PIN'&&!(o.tab==='พนักงาน'&&o.type==='upsert'));DB.outbox.push({type:'upsert',tab:'ตั้งค่า',keyCol:'หัวข้อ',id:'ผู้ใช้ PIN',row:{'ค่า':usersStr()||'-'}});
   if(x.del)DB.outbox.push({type:'delete',tab:'พนักงาน',keyCol:'ชื่อ',id:x.del});
@@ -1041,9 +1041,9 @@ const meU=()=>DB.auth&&DB.auth.email==='pin'?(DB.users||[]).find(u=>u.n===DB.aut
 const isOwner=()=>{if(!DB.auth)return false;const u=meU();if(u)return u.r==='owner';return (DB.auth.role||'owner')==='owner'};
 const myPerms=()=>{if(isOwner())return PERMS.map(p=>p[0]);const u=meU();const p=u?uPerm(u):PDEF;return p.length?p:['board']};
 const can=k=>myPerms().includes(k);
-const navOk=k=>k==='set'?(isOwner()||can('mem')):can(k);
-function viewGuard(){if(!DB.auth||isOwner())return;const ok=V.view==='set'?(OUTST.includes(V.st)?can(V.st):can('mem')):can(V.view);if(ok)return;const f=['board','order','today','stock','qr','mem','sales'].find(can)||'board';if(f==='stock'||f==='qr'||f==='mem'){V.view='set';V.st=f}else V.view=f}
-const STAFF_ST=['stock','mem','qr'];/* v6.03 สต็อก + ป้าย QR อยู่เมนูบน */const OUTST=['stock','qr'];
+const navOk=k=>k==='set'?(isOwner()||SETP.some(can)):can(k);
+function viewGuard(){if(!DB.auth||isOwner())return;const ok=V.view==='set'?(OUTST.includes(V.st)||SETP.includes(V.st)?can(V.st):SETP.some(can)):can(V.view);if(ok)return;const f=PERMS.map(p=>p[0]).find(can)||'board';if(OUTST.includes(f)||SETP.includes(f)){V.view='set';V.st=f}else V.view=f}
+const STAFF_ST=['stock','mem','qr','prod','promo','shop','info'];/* v6.03 สต็อก + ป้าย QR อยู่เมนูบน */const OUTST=['stock','qr'];
 const GICON='<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const clientId=()=>(DB.gcid||GOOGLE_CLIENT_ID_DEFAULT||'').trim();
 const staffList=()=>(DB.staff||[]).map(e=>e.toLowerCase());
@@ -1462,7 +1462,7 @@ function vInfo(){const fld=([k,l])=>k==='raddr'?`<div class="srow info"><div cla
 <div class="srow"><div class="n">เวลาเปิด–ปิดร้าน<small>${DB.shut?'<b style="color:#C0392B">ปิดร้านอยู่ · ลูกค้าส่งออเดอร์ไม่ได้</b>':isOpenNow()?'ตอนนี้เปิดอยู่ · ลูกค้าสั่งได้':'นอกเวลาเปิด · ลูกค้าส่งออเดอร์ไม่ได้'}</small></div><div class="hrs"><label>เปิด <input type="time" id="hopen" value="${DB.hours.open}" onchange="setHours()"></label><label>ปิด <input type="time" id="hclose" value="${DB.hours.close}" onchange="setHours()"></label><button class="bt${DB.shut?' shut':''}" data-act="shutTog">${DB.shut?'▶ เปิดร้านกลับ':'⏸ ปิดร้านชั่วคราว'}</button></div></div>
    </div>
    <div class="card"><h3>ใบเสร็จ</h3>${fld(INFO[8])}<div class="muted">ช่องไหนเว้นว่าง = ไม่แสดงบรรทัดนั้นบนใบเสร็จ</div></div>`}
-document.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.info;if(!k||!isOwner())return;const d=INFO.find(x=>x[0]===k);if(!d)return;const v=e.target.value.replace(/\s+/g,' ').trim();cfgW(k,v,d[2],v||'-');saveDB()});
+document.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.info;if(!k||!(isOwner()||can('info')))return;const d=INFO.find(x=>x[0]===k);if(!d)return;const v=e.target.value.replace(/\s+/g,' ').trim();cfgW(k,v,d[2],v||'-');saveDB()});
 /* v5.65 หน้า พนักงาน (เจ้าของ) */
 function vStaff(){const U=DB.users||[];const me=DB.auth&&DB.auth.email==='pin'?DB.auth.name:'';
   return `<div class="card"><h3>พนักงาน <span class="muted">${U.length} คน · แต่ละคนเข้าด้วย PIN ของตัวเอง</span></h3>
