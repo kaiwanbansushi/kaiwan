@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFE27A">
-<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.51</title>
+<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.52</title>
 <link rel="icon" id="fav">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -492,12 +492,12 @@ body .tabs .tab{min-width:0!important;padding:6px 2px!important;white-space:nowr
 <body>
 <div id="app"></div>
 <script>/* v9.6 ที่เก็บข้อมูลปลอดภัย: ถ้าเบราว์เซอร์บล็อก storage ให้ใช้หน่วยความจำแทน */window.KWStore=function(n){const C=window.__kwS||(window.__kwS={});if(C[n])return C[n];return C[n]=(function(){try{const s=window[n];s.setItem('__kw','1');s.removeItem('__kw');return s}catch(e){const m={};return{getItem:k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})()};</script><script>
-const VER='12.51';
+const VER='12.52';
 /* v11.21 เวลาเปิด–ปิดร้าน: ค่าเริ่มต้น · ร้านตั้งเองได้ที่แคชเชียร์ > ตั้งค่า > ร้าน */
-const HOURS={open:'09:00',close:'20:00',shut:false};
+const HOURS={open:'09:00',close:'20:00',shut:false,early:'',sheet:0};
 const hmm=s=>{const[a,b]=String(s||'0:0').split(':');return(+a||0)*60+(+b||0)};
 const hdot=s=>String(s).replace(':','.');
-function shopOpen(){if(HOURS.shut)return false;const d=new Date(),n=d.getHours()*60+d.getMinutes(),o=hmm(HOURS.open),c=hmm(HOURS.close);return o===c?true:o<c?(n>=o&&n<c):(n>=o||n<c)}
+function shopOpen(){if(HOURS.shut)return false;const d=new Date(),n=d.getHours()*60+d.getMinutes(),o=hmm(HOURS.open),c=hmm(HOURS.close);if(o===c?true:o<c?(n>=o&&n<c):(n>=o||n<c))return true;/* v12.52 ร้านกด เปิดร้านเลย (ก่อนเวลา) */const m=String(HOURS.early||'').match(/^(\d{4}-\d{2}-\d{2})(?:\s+(\d{1,2}):(\d{2}))?/);if(!m)return false;const t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(m[1]!==t)return false;const at=m[2]?(+m[2])*60+(+m[3]):0;return n<c||at>=c}
 const closedMsg=()=>HOURS.shut?'ร้านปิดชั่วคราว ยังรับออเดอร์ไม่ได้':`ร้านปิดแล้ว · เปิดอีกครั้ง ${hdot(HOURS.open)} น.`;
 const SHOP={pp:'' /* เลขพร้อมเพย์ร้าน (เบอร์โทร 10 หลัก หรือเลขผู้เสียภาษี 13 หลัก) ใส่แล้ว QR จะขึ้นพร้อมยอดเงิน */,th:'ไข่หวานบ้านซูชิ',wm:'ไข่หวานบ้านซูชิ',en:'KAIWANBANSUSHI',branchTh:'สาขาแปดริ้ว',branchEn:'Padriew'};
 /* v12.0 LINE OA (LIFF) · สั่งเหมือนเดิม · เลือกเวลารับ · โอนพร้อมเพย์+สลิป
@@ -509,7 +509,7 @@ const LINE={on:false,demo:false,id:'',name:'',pic:''};
 const ADDON_PRICE=5;const ap=a=>a&&a.price!=null?Math.max(0,+a.price||0):ADDON_PRICE,addOn=()=>ADDONS.filter(a=>!a.off);            // ซอส / วาซาบิ แยกกัน อย่างละ 2 ซอง 5 บาท
 const PROMO={buy:10,free:1,mode:'cheap'};/* v12.1 ร้านตกลง: ครบ 11 ชิ้น (ซื้อ 10 ฟรี 1) ฟรีชิ้นถูกสุด ไม่ต้องเลือกของแถม *//* v11.5 ค่าเริ่มต้น = จัดเซ็ต (ให้ร้านทดลอง) · เปลี่ยนได้ที่แคชเชียร์ ตั้งค่า → โปรโมชัน */
 /* v11.0 วิธีคิดของแถม ตั้งในแอปแคชเชียร์ (ตั้งค่า → โปรโมชัน) · price = ราคาไหนครบ 10 แถมราคานั้น ที่เหลือรวมกันแถมราคาต่ำสุด · set = จัดเซ็ตแบบเดิม */
-function loadPromo(){try{const D=JSON.parse(KWStore('localStorage').getItem('kw_pos_v1')||'{}');const c=D.cfg||{},p=D.promoMain||{};PROMO.buy=p.buy>0?p.buy:(c.buy>0?c.buy:10);PROMO.free=p.free>0?p.free:(c.free>0?c.free:1);{const md=p.mode||c.mode;PROMO.mode=md==='price'?'price':md==='set'?'set':'cheap'}{const L=D.line||{};if(L.liff)LCFG.liff=L.liff;if(L.pp)SHOP.pp=L.pp;if(+L.prep>0)LCFG.prep=+L.prep;LCFG.online=L.online!==false}if(D.hours&&D.hours.open&&D.hours.close){HOURS.open=D.hours.open;HOURS.close=D.hours.close}HOURS.shut=!!D.shut}catch(e){}}    // ซื้อ 10 ฟรี 1 (เฉพาะซูชิ คละราคาได้)
+function loadPromo(){try{const D=JSON.parse(KWStore('localStorage').getItem('kw_pos_v1')||'{}');const c=D.cfg||{},p=D.promoMain||{};PROMO.buy=p.buy>0?p.buy:(c.buy>0?c.buy:10);PROMO.free=p.free>0?p.free:(c.free>0?c.free:1);{const md=p.mode||c.mode;PROMO.mode=md==='price'?'price':md==='set'?'set':'cheap'}{const L=D.line||{};if(L.liff)LCFG.liff=L.liff;if(L.pp)SHOP.pp=L.pp;if(+L.prep>0)LCFG.prep=+L.prep;LCFG.online=L.online!==false}if(!HOURS.sheet){if(D.hours&&D.hours.open&&D.hours.close){HOURS.open=D.hours.open;HOURS.close=D.hours.close}HOURS.shut=!!D.shut;HOURS.early=D.early||''}}catch(e){}}    // ซื้อ 10 ฟรี 1 (เฉพาะซูชิ คละราคาได้)
 
 /* ===== โลโก้: ซูชิไข่หวาน แบบมินิมอล ===== */
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="${SHOP.th}">`;
@@ -795,7 +795,7 @@ function busyTables(){
 }
 /* v12.50 เมนูหมด: แคชเชียร์ปิดเมนู (ชีท เมนู · เปิดขาย=ไม่) → ลูกค้าเห็นภาพสีเทา "หมด" · เช็กทุก 1 นาที + ตอนกลับมาเปิดแอป */
 MENU.forEach(m=>m.off0=m.off);
-async function loadOff(){try{if(!SYNC.gas)return;const j=await(await fetch(SYNC.gas+'?action=menuoff&_='+Date.now())).json();if(!j||!j.ok||!Array.isArray(j.off))return;const O=new Set(j.off.map(String));let ch=false;const gone=[];if(Array.isArray(j.ex)&&j.ex.length){const nx=j.ex.filter(x=>x&&x.id&&x.name).map(x=>({id:String(x.id),name:String(x.name),price:x.price==null||x.price===''?null:+x.price||0,off:!!x.off}));if(JSON.stringify(nx)!==JSON.stringify(ADDONS)){ADDONS.length=0;nx.forEach(x=>ADDONS.push(x));NAME_EN=null;ch=true;for(const k in (S.addon||{})){const a=ADDONS.find(x=>x.id===k);if(S.addon[k]&&(!a||a.off)){gone.push(a?a.name:k);delete S.addon[k]}}}}MENU.forEach(m=>{const v=m.off0||O.has(m.id);if(v!==m.off){m.off=v;ch=true;if(v&&S.cart[m.id]){delete S.cart[m.id];gone.push(m.name)}}});if(gone.length){syncSeq(S);toast(gone.join(', ')+' หมดแล้ว · นำออกจากตะกร้า')}if(ch)render()}catch(e){}}
+async function loadOff(){try{if(!SYNC.gas)return;const j=await(await fetch(SYNC.gas+'?action=menuoff&_='+Date.now())).json();if(!j||!j.ok||!Array.isArray(j.off))return;const O=new Set(j.off.map(String));let ch=false;/* v12.52 สถานะร้านจากชีท (เวลาเปิด–ปิด · ปิดชั่วคราว · เปิดก่อนเวลา) */if(j.shop){const s=j.shop,h0=JSON.stringify(HOURS),tm=x=>{const m=String(x||'').match(/^(\d{1,2}):(\d{2})/);return m?m[1].padStart(2,'0')+':'+m[2]:''};HOURS.sheet=1;if(tm(s.open))HOURS.open=tm(s.open);if(tm(s.close))HOURS.close=tm(s.close);HOURS.shut=!!s.shut;HOURS.early=String(s.early||'');if(JSON.stringify(HOURS)!==h0)ch=true}const gone=[];if(Array.isArray(j.ex)&&j.ex.length){const nx=j.ex.filter(x=>x&&x.id&&x.name).map(x=>({id:String(x.id),name:String(x.name),price:x.price==null||x.price===''?null:+x.price||0,off:!!x.off}));if(JSON.stringify(nx)!==JSON.stringify(ADDONS)){ADDONS.length=0;nx.forEach(x=>ADDONS.push(x));NAME_EN=null;ch=true;for(const k in (S.addon||{})){const a=ADDONS.find(x=>x.id===k);if(S.addon[k]&&(!a||a.off)){gone.push(a?a.name:k);delete S.addon[k]}}}}MENU.forEach(m=>{const v=m.off0||O.has(m.id);if(v!==m.off){m.off=v;ch=true;if(v&&S.cart[m.id]){delete S.cart[m.id];gone.push(m.name)}}});if(gone.length){syncSeq(S);toast(gone.join(', ')+' หมดแล้ว · นำออกจากตะกร้า')}if(ch)render()}catch(e){}}
 setTimeout(loadOff,0);setInterval(loadOff,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)loadOff()});
 loadPromo();/* v11.21 เช็กเวลาเปิดทุกนาที */let _wasOpen=shopOpen();setInterval(()=>{loadPromo();const o=shopOpen();if(o!==_wasOpen){_wasOpen=o;if(S.screen==='start'||S.screen==='review')render()}},30000);addEventListener('storage',e=>{if(e.key==='kw_pos_v1')loadPromo();if(e.key==='kw_pos_v1'&&(S.screen==='table'||S.showT))render()});
 setInterval(()=>{if(S.screen==='table'||S.showT)render()},15000);function vTable(){

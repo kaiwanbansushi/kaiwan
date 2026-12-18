@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFAF2">
-<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.28</title>
+<title>ไข่หวานบ้านซูชิ — แคชเชียร์ v6.29</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -408,6 +408,9 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 .pmodes{gap:10px}.pmo{padding:10px 14px;gap:12px}.pmo .ic{width:40px;height:40px;border-radius:10px}.pmo .ic .i{width:20px;height:20px}.pmo b{font-size:17px}.pmo small{font-size:13px}
 .tc.free{background:#DDF3E4;color:#14663A}.tc.busy{background:#FBD9D9;color:#A12626}
 /* v4.3 ปุ่มออกจากระบบมุมขวาบน เห็นตลอด */
+.sbadge{display:flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:17px;border:2px solid #2E7D32;background:#E8F5E9;color:#1B5E20;font:600 13px 'Prompt',sans-serif;white-space:nowrap;cursor:pointer;flex:none}.sbadge b{font-size:11px;font-weight:400}.sbadge.s-shut{border-color:#C0392B;background:#FDECEA;color:#A93226}.sbadge.s-wait{border-color:#9A8F82;background:#F4EFE8;color:#5B5247}
+.spb{display:grid;gap:8px;margin:14px 0 4px}.spb .pbn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}.spb .pbn small{font-size:12px;font-weight:400;opacity:.85}.gpop .pbn.go{background:#2E7D32;border-color:#2E7D32;color:#fff}.gpop .pbn.st{background:#fff;border:2px solid #C0392B;color:#A93226}.gpop .pbn.au{background:#fff;border:2px solid #2E2A25;color:#2E2A25}
+@media(max-width:560px){.sbadge{padding:0 7px;font-size:11.5px;gap:2px}.hin{column-gap:8px}}
 .lout{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:500 13px 'Prompt',sans-serif;white-space:nowrap;cursor:pointer;flex:none}
 .lout:hover{background:#FFE9E6;border-color:#C0362C;color:#C0362C}
 .lout img{width:24px;height:24px;border-radius:50%;margin-left:-8px}
@@ -485,7 +488,7 @@ body,button,input,textarea,select{font-family:'Prompt',sans-serif}
 <div id="app"></div>
 <div id="print"></div>
 <script>
-const VER='6.28';
+const VER='6.29';
 const MARK=`<img class="mark" src="kaiwan-img/logo.jpg" alt="ไข่หวานบ้านซูชิ">`;
 document.getElementById('fav').href='kaiwan-img/logo.jpg';
 const IC={
@@ -624,10 +627,17 @@ const openTables=()=>Array.from({length:DB.tables},(_,i)=>i+1).filter(n=>!DB.tof
 /* v5.21 เวลาเปิด–ปิดร้าน (แอปลูกค้าอ่านค่าเดียวกัน) */
 if(!DB.hours||!DB.hours.open)DB.hours={open:'09:00',close:'20:00'};
 const hmin=s=>{const[a,b]=String(s||'0:0').split(':');return(+a||0)*60+(+b||0)};
-function isOpenNow(){if(DB.shut)return false;const d=new Date(),n=d.getHours()*60+d.getMinutes(),o=hmin(DB.hours.open),c=hmin(DB.hours.close);return o===c?true:o<c?(n>=o&&n<c):(n>=o||n<c)}
+/* v6.29 สถานะร้าน: ปิดชั่วคราว > ตามเวลา > เปิดก่อนเวลา (กด เปิดร้านเลย · ใช้ได้ถึงเวลาปิด · ถ้ากดหลังเวลาปิด ใช้ได้ถึงเที่ยงคืน) */
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const ymdNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function inHours(){const n=nowM(),o=hmin(DB.hours.open),c=hmin(DB.hours.close);return o===c?true:o<c?(n>=o&&n<c):(n>=o||n<c)}
+function earlyOn(){const m=String(DB.early||'').match(/^(\d{4}-\d{2}-\d{2})(?:\s+(\d{1,2}):(\d{2}))?/);if(!m||m[1]!==ymdNow())return false;const c=hmin(DB.hours.close),at=m[2]?(+m[2])*60+(+m[3]):0;return nowM()<c||at>=c}
+function isOpenNow(){if(DB.shut)return false;return inHours()||earlyOn()}
+function shopSt(){if(DB.shut)return{k:'shut',i:'🔴',l:'ปิดอยู่',t:'ปิดร้านชั่วคราว'};if(inHours())return{k:'open',i:'🟢',l:'เปิดอยู่',t:'ร้านเปิดอยู่'};if(earlyOn())return{k:'open',i:'🟢',l:'เปิดแล้ว',t:'เปิดก่อนเวลา'};return nowM()<hmin(DB.hours.open)?{k:'wait',i:'⏰',l:'ยังไม่เปิด'}:{k:'wait',i:'🌙',l:'ปิดแล้ว'}}
+function cfgNow(label,sv){if(!DB.gas)return;DB.outbox=DB.outbox.filter(o=>!(o.tab==='ตั้งค่า'&&o.id===label));DB.outbox.push({type:'upsert',tab:'ตั้งค่า',keyCol:'หัวข้อ',id:label,row:{'ค่า':sv}});saveDB();clearTimeout(qOp.t);qOp.t=setTimeout(flushOut,500)}
 window.setHours=function(){const o=document.getElementById('hopen').value,c=document.getElementById('hclose').value;if(!o||!c)return;DB.hours={open:o,close:c};cfgW('open',o,'เวลาเปิด',o);cfgW('close',c,'เวลาปิด',c);saveDB();render();toast('ตั้งเวลา '+o.replace(':','.')+' – '+c.replace(':','.')+' น.')};
 /* v5.42 หน้าตั้งค่า: แก้แล้วยังไม่มีผล จนกว่าจะกด "บันทึก" · กด "ยกเลิก" = กลับค่าเดิม · ออเดอร์ที่เข้ามาระหว่างนั้นบันทึกตามปกติ */
-var SVOL=['orders','q','outbox','auth',/* v5.57 สถานะการเชื่อมต่อ + ค่าเฉพาะเครื่อง บันทึกทันที ไม่นับเป็น ยังไม่บันทึก */'gas','gkey','sheet','sheetErr','syncErr','sheetAt','pushAt','pullAt','menuRows','accts','acctIdx','prn','sound','stockLog','demo','v525','gcid','pinH','v563','users','ckLog'];var SET={snap:null,ops:[]};
+var SVOL=['orders','q','outbox','auth',/* v5.57 สถานะการเชื่อมต่อ + ค่าเฉพาะเครื่อง บันทึกทันที ไม่นับเป็น ยังไม่บันทึก */'gas','gkey','sheet','sheetErr','syncErr','sheetAt','pushAt','pullAt','menuRows','accts','acctIdx','prn','sound','stockLog','demo','v525','gcid','pinH','v563','users','ckLog','shut','early'];var SET={snap:null,ops:[]};
 function setPick(){const o={};for(const k in DB)if(!SVOL.includes(k))o[k]=DB[k];return JSON.stringify(o)}
 function setDirty(){return !!SET&&SET.snap!=null&&setPick()!==SET.snap}
 function setBar(){const b=document.querySelector('.savebar');if(!b)return;const d=setDirty();b.classList.toggle('dirty',d);b.querySelector('.sbt').textContent=d?'⚠️ มีการแก้ไข ยังไม่ได้บันทึก':'ยังไม่มีการแก้ไข';b.querySelectorAll('button').forEach(x=>x.disabled=!d)}
@@ -799,7 +809,7 @@ function cfgFromCSV(csv){const R=toR(csv);const o={};R.slice(1).forEach(r=>{cons
   /* v5.52 */if(k.includes('ระบบโต๊ะ')){if(raw!=='')o.tablesOn=YES(raw);return}if(k.includes('โปรหลัก ชื่อ')){o.pname=raw==='-'?'':raw;return}
   if(k.includes('โปรหลัก')){o.on=YES(raw);return}/* v5.41 ค่าที่เป็นข้อความ แก้ในชีทได้ */if(k.includes('ชื่อโต๊ะ')){o.tnames=raw;return}if(k.includes('หน่วยสต็อก')){o.units=raw;return}
   /* v5.46 แก้ในชีทได้ทั้งหมด · พร้อมเพย์ = แก้ได้ในชีทเท่านั้น */if(k.includes('พร้อมเพย์')){o.pp=normPP(raw);return}if(k.includes('LIFF')){o.liff=raw==='-'?'':raw;return}
-  if(k.includes('เวลาเปิด')){const h=hhmm(raw);if(h)o.open=h;return}if(k.includes('เวลาปิด')){const h=hhmm(raw);if(h)o.close=h;return}
+  if(k.includes('เปิดก่อนเวลา')){o.early=raw==='-'?'':String(raw).replace(/^'/,'').trim();return}if(k.includes('เวลาเปิด')){const h=hhmm(raw);if(h)o.open=h;return}if(k.includes('เวลาปิด')){const h=hhmm(raw);if(h)o.close=h;return}
   if(k.includes('ปิดร้านชั่วคราว')){if(raw!=='')o.shut=YES(raw);return}if(k.includes('โอนในแอป')){if(raw!=='')o.online=YES(raw);return}if(k.includes('ปริ้นอัตโนมัติ')){if(raw!=='')o.autop=YES(raw);return}
   if(k.includes('เวลาทำ')){if(v>0)o.prep=v;return}if(raw===''||!(v>=0))return;
   if(k.includes('แต้ม')){if(k.includes('ซื้อ'))o.per=v;else if(k.includes('ใช้'))o.rp=v;else if(k.includes('แลก'))o.rb=v}
@@ -884,7 +894,7 @@ function applySheet(){
   for(const k in BY)delete BY[k];MENU.forEach(m=>BY[m.id]=m);
   const c=DB.cfg||{};ADDON_PRICE=c.addon>=0?c.addon:5;ADDONS.length=0;MENU.filter(m=>m.cat==='ex').forEach(m=>{if(m.price==null)m.price=ADDON_PRICE;ADDONS.push(m)});addMig();PROMO.buy=c.buy>0?c.buy:10;PROMO.free=c.free>0?c.free:1;PROMO.on=c.on!==undefined?c.on:true;PROMO.mode=c.mode==='set'?'set':c.mode==='price'?'price':'cheap';PROMO.name=c.pname||'';if(c.per>0)DB.pt.per=c.per;if(c.rp>0)DB.pt.rp=c.rp;if(c.rb>0)DB.pt.rb=c.rb;if(c.tables>0)DB.tables=Math.min(40,c.tables);if(c.staff)DB.staff=String(c.staff).split(/[\s,]+/).filter(x=>x.includes('@')).map(x=>x.toLowerCase());if(c.toff!=null)DB.toff=String(c.toff).split(/[^\d]+/).filter(Boolean).map(Number);if(c.tnames!=null)DB.tnames=tnParse(c.tnames);if(c.units)DB.units=unParse(c.units);/* v5.65 รายชื่อพนักงาน: ชีทเป็นหลัก · ยังไม่มีแถวในชีท = ส่งของเครื่องนี้ขึ้นไป */usersApply(c.users);
   {const L=DB.line=DB.line||{liff:'',pp:'',prep:30,online:true};if(c.pp!=null){L.pp=c.pp;DB.pp=c.pp}if(c.liff!=null)L.liff=c.liff;if(c.online!=null)L.online=c.online;if(c.prep>0)L.prep=Math.max(5,Math.min(180,c.prep));
-   if(c.open||c.close)DB.hours={open:c.open||DB.hours.open,close:c.close||DB.hours.close};if(c.shut!=null)DB.shut=c.shut;if(c.autop!=null)DB.autoPrint=c.autop}
+   if(c.open||c.close)DB.hours={open:c.open||DB.hours.open,close:c.close||DB.hours.close};if(c.shut!=null)DB.shut=c.shut;if(c.early!=null)DB.early=c.early;if(c.autop!=null)DB.autoPrint=c.autop}
   if(DB.promoMain)Object.assign(PROMO,DB.promoMain)}
 async function fetchTab(id,name){const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}&_=${Date.now()}`);const txt=await r.text();
   if(!r.ok||/^\s*</.test(txt))throw new Error('ชีตยังไม่ได้แชร์แบบ "ทุกคนที่มีลิงก์"');
@@ -1076,7 +1086,7 @@ function vLogin(){
   viewGuard();const v=V.view==='today'?vToday():V.view==='board'?(V.edit&&V.edit.pick?vEditPick():vBoard()):V.view==='order'?vOrder():V.view==='sales'?vSales():vSet();
   if(V.view==='order'){const now=pcCountP(),pr=window._pcPrev;if(pr&&PROMO.on!==false&&PROMO.mode==='price')for(const p of Object.keys(now)){if(Math.floor(now[p]/PROMO.buy)>Math.floor((pr[p]||0)/PROMO.buy)){V.gpop=+p;break}}window._pcPrev=now}else window._pcPrev=null;
   if(V.view==='set'){if(SET.snap==null){SET.snap=setPick();SET.ops=[]}}else SET.snap=null;
-  $('#app').innerHTML=vHead()+v+(V.view==='set'&&V.st!=='qr'?'<div class="savebar"><span class="sbt"></span><button type="button" class="bt" data-act="setCancel">ยกเลิก</button><button type="button" class="bt pri" data-act="setSave">💾 บันทึก</button></div>':'')+(V.modal?vPay():'')+(V.view==='board'&&V.edit&&!V.edit.pick?vEdit():'')+((V.view==='board'||V.view==='today')&&V.oview&&!V.edit&&!V.modal?vOview():'')+(V.view==='order'&&V.gpop?vGiftP():'');
+  $('#app').innerHTML=vHead()+v+(V.view==='set'&&V.st!=='qr'?'<div class="savebar"><span class="sbt"></span><button type="button" class="bt" data-act="setCancel">ยกเลิก</button><button type="button" class="bt pri" data-act="setSave">💾 บันทึก</button></div>':'')+(V.modal?vPay():'')+(V.view==='board'&&V.edit&&!V.edit.pick?vEdit():'')+((V.view==='board'||V.view==='today')&&V.oview&&!V.edit&&!V.modal?vOview():'')+(V.view==='order'&&V.gpop?vGiftP():'')+(V.spop&&DB.auth?vShopPop():'');
   setBar();qMark();if(V.modal&&V.modal.m==='pp')drawQR();
   /* v4.7 วัดความสูงหัว เพื่อให้แถบตั้งค่าติดค้างใต้หัวพอดี */
   const hd=document.querySelector('.top'),st=document.querySelector('.stabs');
@@ -1088,7 +1098,7 @@ function vHead(){
   const n=active().length;
   return `<header class="top"><div class="hin">${MARK}<div class="wm"><b>ไข่หวานบ้านซูชิ</b><span>แคชเชียร์ · สาขาแปดริ้ว</span></div>
   <nav class="nav">${[['board','ออเดอร์',n],['order','สั่งออเดอร์'],['today','ยอดขายวันนี้'],['stock','สต็อก',alertLow().length],['qr','ป้าย QR'],['sales','สรุปยอดขาย'],['set','ตั้งค่า']].filter(([k])=>navOk(k)).map(([k,l,b])=>`<button class="nv${((k==='stock'||k==='qr')?V.view==='set'&&V.st===k:k==='set'?V.view==='set'&&!OUTST.includes(V.st):V.view===k)?' on':''}" data-act="view" data-v="${k}">${l}${b?`<i class="${k==='stock'?'lw':''}">${b}</i>`:''}</button>`).join('')}</nav>
-  ${DB.auth?`<button class="lout" data-act="logout" title="ออกจากระบบ (${esc(DB.auth.email==='pin'?'รหัสพนักงาน':DB.auth.email)})" aria-label="ออกจากระบบ">${DB.auth.pic?`<img src="${esc(DB.auth.pic)}" alt="" referrerpolicy="no-referrer">`:''}<span>${DB.auth.email==='pin'?esc(DB.auth.name||'')+' · ':''}ออกจากระบบ</span></button>`:''}<button class="snd${DB.sound?' on':''}" data-act="sound" title="เปิด/ปิดเสียง" aria-label="เสียง">${DB.sound?IC.vol:IC.mute}</button></div></header>`;
+  ${DB.auth?(()=>{const s=shopSt();return `<button class="sbadge s-${s.k}" data-act="spop" title="สถานะร้าน · กดเพื่อเปิด/ปิดร้าน"><b>${s.i}</b><span>${s.l}</span></button>`})():''}${DB.auth?`<button class="lout" data-act="logout" title="ออกจากระบบ (${esc(DB.auth.email==='pin'?'รหัสพนักงาน':DB.auth.email)})" aria-label="ออกจากระบบ">${DB.auth.pic?`<img src="${esc(DB.auth.pic)}" alt="" referrerpolicy="no-referrer">`:''}<span>${DB.auth.email==='pin'?esc(DB.auth.name||'')+' · ':''}ออกจากระบบ</span></button>`:''}<button class="snd${DB.sound?' on':''}" data-act="sound" title="เปิด/ปิดเสียง" aria-label="เสียง">${DB.sound?IC.vol:IC.mute}</button></div></header>`;
 }
 const itemsHTML=o=>`<ul class="its">${o.items.map(i=>`<li><b>${i.q}</b>${esc(i.n)}</li>`).join('')}${o.free.map(i=>`<li class="fr"><b>${i.q}</b>${esc(i.n)} <em>แถม${i.s?' เซ็ต '+i.s:''}</em></li>`).join('')}${ADDONS.filter(a=>o.addon[a.id]).map(a=>`<li class="ex"><b>${o.addon[a.id]}</b>${a.name}</li>`).join('')}${boxLine(o)}${o.cake?'<li class="ck">★ จัดเป็นเค้กแซลมอน</li>':''}${o.note?`<li class="nt">หมายเหตุ: ${esc(o.note)}</li>`:''}${frLine(o)/* v5.93 ไว้ท้ายสุด ก่อนยอด */}</ul>`;
 function slipClose(){const d=document.getElementById('slipv');if(d)d.remove()}
@@ -1202,6 +1212,11 @@ function gpkHTMLP(g){const picked=g.idx.map(i=>P.fset[i]).filter(Boolean);const 
 function vGiftP(){const p=V.gpop;const c=calcCart(P);const g=giftGroupsP(c).find(x=>x.p===p);if(!g){V.gpop=null;return ''}const ok=g.idx.every(i=>P.fset[i]);
   return `<div class="gpop"><div class="pc"><div class="pt1">🎁 ของแถม ${baht(p)}</div><div class="pt2">แตะเลือกของแถม · เลือกเมนูเดิมซ้ำได้</div>${gpkHTMLP(g)}
    <div class="pbtns"><button class="pbn pri" data-act="gpopClose" ${ok?'':'disabled'}>เรียบร้อย</button></div></div></div>`}
+/* v6.29 ป้ายสถานะร้าน: เปิดร้านเลย / ปิดชั่วคราว / ใช้ตามเวลา */
+function vShopPop(){const s=shopSt(),h=DB.hours,hd=x=>String(x).replace(':','.');
+  return `<div class="gpop"><div class="pc"><div class="pt1">${s.i} ${s.t||s.l}</div><div class="pt2">เวลาปกติ ${hd(h.open)}–${hd(h.close)} น. · ลูกค้าสั่งผ่านมือถือได้เฉพาะตอนร้านเปิด${DB.early&&earlyOn()?' · วันนี้กดเปิดก่อนเวลาแล้ว':''}</div>
+   <div class="spb">${s.k!=='open'?`<button class="pbn go" data-act="sopen">🟢 เปิดร้านเลย<small>ลูกค้าสั่งได้ทันที ${inHours()?'':'ถึง '+(nowM()<hmin(h.close)?hd(h.close)+' น.':'เที่ยงคืน')}</small></button>`:''}${!DB.shut?`<button class="pbn st" data-act="sshut">🔴 ปิดร้านชั่วคราว<small>ลูกค้าส่งออเดอร์ไม่ได้ จนกว่าจะกดเปิด</small></button>`:''}${DB.shut||DB.early?`<button class="pbn au" data-act="sauto">⏰ ใช้ตามเวลาปกติ<small>เปิด ${hd(h.open)} · ปิด ${hd(h.close)} น.</small></button>`:''}</div>
+   <div class="pbtns"><button class="pbn au" data-act="spopX">ปิดหน้าต่าง</button></div></div></div>`}
 function vOrder(){  if(!P.picked)return vPick();
   const c=calcCart(P);const q=(P.q||'').trim();
   const list=(q?MENU.filter(m=>m.name.includes(q)):MENU.filter(m=>m.cat===P.tab)).filter(m=>m.price!=null&&!m.off&&m.cat!=='ex');
@@ -1741,7 +1756,11 @@ const A={
   logout(){if(setDirty()){setNag(()=>A.logout());return}/* v4.5 กดครั้งเดียวออกเลย */try{window.google&&google.accounts&&google.accounts.id.disableAutoSelect()}catch(e){}DB.auth=null;saveDB();V.view='board';render()},
   sadd(){const e=($('#snew').value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast('ใส่อีเมลให้ถูกต้อง');return}DB.staff=[...new Set([...(DB.staff||[]),e])];DB.gas&&wCfg('พนักงาน',DB.staff.join(','));saveDB();render();toast('เพิ่ม '+e+' แล้ว')},
   sdel(v){const e=DB.staff[+v];if(DB.auth&&e===DB.auth.email&&!confirm('ลบอีเมลของตัวเอง? ครั้งหน้าจะเข้าระบบด้วยบัญชีนี้ไม่ได้'))return;DB.staff.splice(+v,1);DB.gas&&wCfg('พนักงาน',DB.staff.join(',')||'-');saveDB();render()},  salert(){DB.stockAlert=!DB.stockAlert;saveDB();render();toast(DB.stockAlert?'เปิดแจ้งเตือนของใกล้หมด':'ปิดแจ้งเตือนของใกล้หมด')},
-  shutTog(){DB.shut=!DB.shut;cfgW('shut',DB.shut,'ปิดร้านชั่วคราว',DB.shut?'ใช่':'ไม่');saveDB();render();toast(DB.shut?'ปิดร้านแล้ว · ลูกค้าส่งออเดอร์ไม่ได้':'เปิดร้านแล้ว')},
+  shutTog(){if(DB.shut)A.sauto();else A.sshut()},
+  /* v6.29 ป้ายสถานะร้าน · มีผลทันที (ไม่ต้องกดบันทึก) */spop(){V.spop=true;render()},spopX(){V.spop=false;render()},
+  sopen(){DB.shut=false;cfgNow('ปิดร้านชั่วคราว','ไม่');if(!inHours()){const d=new Date();DB.early=ymdNow()+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());cfgNow('เปิดก่อนเวลา',String.fromCharCode(39)+DB.early)}V.spop=false;saveDB();render();toast('เปิดร้านแล้ว · ลูกค้าสั่งผ่านมือถือได้เลย')},
+  sshut(){DB.shut=true;DB.early='';cfgNow('ปิดร้านชั่วคราว','ใช่');cfgNow('เปิดก่อนเวลา','-');V.spop=false;saveDB();render();toast('ปิดร้านชั่วคราวแล้ว · ลูกค้าส่งออเดอร์ไม่ได้')},
+  sauto(){DB.shut=false;DB.early='';cfgNow('ปิดร้านชั่วคราว','ไม่');cfgNow('เปิดก่อนเวลา','-');V.spop=false;saveDB();render();toast('ใช้เวลาเปิด–ปิดตามปกติ')},
   ttog(v){const n=+v;DB.toff=DB.toff.includes(n)?DB.toff.filter(x=>x!==n):[...DB.toff,n].sort((a,b)=>a-b);if(!openTables().length){DB.toff=DB.toff.filter(x=>x!==n);toast('ต้องเปิดอย่างน้อย 1 โต๊ะ');return}(DB.cfg=DB.cfg||{}).toff=DB.toff.join(',');wCfg('โต๊ะที่ปิด',DB.toff.join(',')||'-');saveDB();render()},
   unadd(){const i=$('#unew');const v=(i&&i.value||'').trim().slice(0,12);if(!v){toast('พิมพ์ชื่อหน่วยก่อน');return}const u=units().slice();if(u.includes(v)){toast('มีหน่วยนี้แล้ว');return}u.push(v);DB.units=u;unSave();render();toast('เพิ่มหน่วย '+v+' แล้ว')},
   undel(v){const u=units().slice();if(u.length<=1){toast('ต้องมีอย่างน้อย 1 หน่วย');return}const x=u.splice(+v,1)[0];DB.units=u;unSave();render();toast('ลบหน่วย '+x+' แล้ว')},
