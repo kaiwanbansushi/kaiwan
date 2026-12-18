@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFE27A">
-<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.53</title>
+<title>ไข่หวานบ้านซูชิ สาขาแปดริ้ว — สั่งอาหาร v12.54</title>
 <link rel="icon" id="fav">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* v-fast: เก็บไฟล์ไว้ในเครื่อง เปิดครั้งต่อไปเร็วขึ้น */if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -187,7 +187,7 @@ textarea:focus{border-color:var(--k)}
 .btn{width:100%;max-width:380px;margin-top:16px;border-radius:12px;padding:13px;font-size:16px;font-weight:600;background:var(--k);color:var(--w)}
 .hintline{margin-top:14px;text-align:center;font-size:13px;color:var(--g)}
 .ver{text-align:center;color:var(--g2);font-size:12px;padding:16px 0 4px}
-.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--k);color:var(--w);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--k);color:var(--w);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap}/* v12.54 ข้อความยาวตัดบรรทัด ไม่ล้นจอ */.toast{max-width:calc(100vw - 32px);white-space:normal;text-align:center;line-height:1.4;width:max-content}
 .empty{text-align:center;padding:48px 20px;color:var(--g)}
 
 /* ================= ธีมพาสเทล (v3.0) ================= */
@@ -492,7 +492,7 @@ body .tabs .tab{min-width:0!important;padding:6px 2px!important;white-space:nowr
 <body>
 <div id="app"></div>
 <script>/* v9.6 ที่เก็บข้อมูลปลอดภัย: ถ้าเบราว์เซอร์บล็อก storage ให้ใช้หน่วยความจำแทน */window.KWStore=function(n){const C=window.__kwS||(window.__kwS={});if(C[n])return C[n];return C[n]=(function(){try{const s=window[n];s.setItem('__kw','1');s.removeItem('__kw');return s}catch(e){const m={};return{getItem:k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})()};</script><script>
-const VER='12.53';
+const VER='12.54';
 /* v11.21 เวลาเปิด–ปิดร้าน: ค่าเริ่มต้น · ร้านตั้งเองได้ที่แคชเชียร์ > ตั้งค่า > ร้าน */
 const HOURS={open:'09:00',close:'20:00',shut:false,early:'',sheet:0};
 const hmm=s=>{const[a,b]=String(s||'0:0').split(':');return(+a||0)*60+(+b||0)};
@@ -642,7 +642,7 @@ function msDiff(a,b){const r=a.slice();b.forEach(x=>{const i=r.indexOf(x);if(i>=
 /* v12.40 คิวของฉันวันนี้ (ทานที่ร้าน) · เก็บในเครื่องลูกค้าจนหมดวัน · เผลอออกแล้วเข้าใหม่สั่งต่อคิวเดิมได้ · ใช้จริง: ดึงรายการจาก Google Sheet ตามเลขคิว */
 const MYQ='kw_myq';
 function dayK(t){const d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function myQ(){try{const m=JSON.parse(KWStore('localStorage').getItem(MYQ)||'null');return m&&m.day===dayK()&&m.q&&Array.isArray(m.rounds)?m:null}catch(e){return null}}
+function myQ(){try{const m=JSON.parse(KWStore('localStorage').getItem(MYQ)||'null');/* v12.54 จำคิวไว้ กลับบ้าน 30 นาที · ทานที่ร้าน 1 ชม. นับจากรอบล่าสุด · เกินแล้วสแกนเข้ามาเริ่มใหม่ */return m&&m.day===dayK()&&m.q&&Array.isArray(m.rounds)&&m.at&&Date.now()-m.at<(m.mode==='dine'?60:30)*60000?m:null}catch(e){return null}}
 function myQSave(m){try{KWStore('localStorage').setItem(MYQ,JSON.stringify(m))}catch(e){}}
 function curMyQ(){const m=myQ();return m&&S.more&&m.q===String(S.more.q)?m:null}
 function myQSum(m,x){const ps=(m.ps||[]).concat((x&&x.ps)||[]);const n=ps.length,B=BLK();return{n,fr:Math.floor(n/B)*PROMO.free,toNext:B-(n%B),tot:m.rounds.reduce((s,r)=>s+r.total,0)+((x&&x.tot)||0),rounds:m.rounds.length}}
@@ -653,7 +653,7 @@ function myQBox(m,x,open){const s=myQSum(m,x);const op=open||S.myqOpen;return `<
   <div class="myqn2">🎁 ${myQNext(s)}</div>
   <div class="myqt">ยอดรวม${x?'ทุกรอบ (รวมรอบนี้)':'ทุกรอบ'} <b>${baht(s.tot)}</b><small>จ่ายที่เคาน์เตอร์</small></div>
   ${open?'':`<button class="myqv" data-act="myqList">${op?'ซ่อนรายการ ▴':'ดูรายการที่สั่งไปแล้ว ▾'}</button>`}${op?myQRounds(m):''}</div>`}
-function myQStart(){const m=myQ();if(!m||URL_TABLE)return '';const s=myQSum(m);return `<div class="myqs"><b>คุณมีคิว ${esc(m.q)} อยู่วันนี้</b><small>${m.cname?'ชื่อ '+esc(m.cname)+' · ':''}สั่งไปแล้ว ${s.rounds} รอบ · ซูชิ ${s.n} ชิ้น · ${baht(s.tot)}</small><div class="myqsb"><button class="btn more" data-act="resume">➕ สั่งเพิ่ม</button><button class="btn" data-act="myqSheet">📋 ดูที่สั่งไปแล้ว</button></div><button class="myqx" data-act="myqForget">ไม่ใช่คิวของฉัน</button></div>`}
+function myQStart(){const m=myQ();if(!m||URL_TABLE)return '';const s=myQSum(m);return `<div class="myqs"><b>คุณมีคิว ${esc(m.q)} อยู่วันนี้</b><small>${m.cname?'ชื่อ '+esc(m.cname)+' · ':''}สั่งไปแล้ว ${s.rounds} รอบ · ซูชิ ${s.n} ชิ้น · ${baht(s.tot)}</small><div class="myqsb"><button class="btn more" data-act="resume">➕ สั่งเพิ่ม</button><button class="btn" data-act="myqSheet">📋 ดูที่สั่งไปแล้ว</button></div></div>`}
 function vMyQ(){const m=myQ();if(!m){S.myqSheet=false;return ''}return `<div class="myqov"><div class="myqbg" data-act="myqClose"></div><div class="myqsh">${myQBox(m,null,true)}<button class="btn" data-act="myqClose">ปิด</button></div></div>`}
 /* v12.35 สั่งเพิ่ม (ทานที่ร้าน ไม่มีโต๊ะ): นับซูชิต่อจากรอบก่อนของคิวเดิม */function tablePrev(){if(!S.table&&S.more)return (S.more.ps||[]).slice();if(S.mode!=='dine'||!S.table)return [];try{const D=JSON.parse(KWStore('localStorage').getItem('kw_pos_v1')||'{}');return (D.orders||[]).filter(o=>o.mode==='dine'&&+o.table===+S.table&&!o.paid&&!o.closed&&!o.void).flatMap(o=>(o.items||[]).flatMap(i=>BY[i.id]&&BY[i.id].sushi&&i.p!=null?Array(i.q).fill(+i.p):[]))}catch(e){return []}}
 const frTxtC=ps=>ps.map(p=>baht(p)).join(' + ');
@@ -796,7 +796,7 @@ function busyTables(){
 /* v12.50 เมนูหมด: แคชเชียร์ปิดเมนู (ชีท เมนู · เปิดขาย=ไม่) → ลูกค้าเห็นภาพสีเทา "หมด" · เช็กทุก 1 นาที + ตอนกลับมาเปิดแอป */
 MENU.forEach(m=>m.off0=m.off);
 async function loadOff(){try{if(!SYNC.gas)return;const j=await(await fetch(SYNC.gas+'?action=menuoff&_='+Date.now())).json();if(!j||!j.ok||!Array.isArray(j.off))return;const O=new Set(j.off.map(String));let ch=false;/* v12.52 สถานะร้านจากชีท (เวลาเปิด–ปิด · ปิดชั่วคราว · เปิดก่อนเวลา) */if(j.shop){const s=j.shop,h0=JSON.stringify(HOURS),tm=x=>{const m=String(x||'').match(/^(\d{1,2}):(\d{2})/);return m?m[1].padStart(2,'0')+':'+m[2]:''};HOURS.sheet=1;if(tm(s.open))HOURS.open=tm(s.open);if(tm(s.close))HOURS.close=tm(s.close);HOURS.shut=!!s.shut;HOURS.early=String(s.early||'');if(JSON.stringify(HOURS)!==h0)ch=true}const gone=[];if(Array.isArray(j.ex)&&j.ex.length){const nx=j.ex.filter(x=>x&&x.id&&x.name).map(x=>({id:String(x.id),name:String(x.name),price:x.price==null||x.price===''?null:+x.price||0,off:!!x.off}));if(JSON.stringify(nx)!==JSON.stringify(ADDONS)){ADDONS.length=0;nx.forEach(x=>ADDONS.push(x));NAME_EN=null;ch=true;for(const k in (S.addon||{})){const a=ADDONS.find(x=>x.id===k);if(S.addon[k]&&(!a||a.off)){gone.push(a?a.name:k);delete S.addon[k]}}}}MENU.forEach(m=>{const v=m.off0||O.has(m.id);if(v!==m.off){m.off=v;ch=true;if(v&&S.cart[m.id]){delete S.cart[m.id];gone.push(m.name)}}});S.fset=(S.fset||[]).map(id=>{if(id&&BY[id]&&BY[id].off){gone.push(BY[id].name);ch=true;return null}return id});/* v12.53 ของแถมที่หมดก็เอาออก */if(gone.length){syncSeq(S);toast(gone.join(', ')+' หมดแล้ว · นำออกจากตะกร้า')}if(ch)render();return gone}catch(e){}}
-setTimeout(loadOff,0);setInterval(loadOff,30000);addEventListener('visibilitychange',()=>{if(!document.hidden)loadOff()});
+setTimeout(loadOff,0);setInterval(loadOff,30000);/* v12.54 สแกนซ้ำ/กลับมาที่แท็บเดิมหลังออกไป 2 นาทีขึ้นไป ขณะค้างหน้าส่งออเดอร์แล้ว → กลับหน้าสั่งอาหาร */{let hidAt=0;const back=()=>{if(S.screen!=='done')return;S.more=null;S.myqSheet=false;S.screen=URL_TABLE?'menu':'start';if(!URL_TABLE)S.table=null;render();scrollTo(0,0)};document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}if(hidAt&&Date.now()-hidAt>=120000)back();hidAt=0});addEventListener('pageshow',e=>{if(e.persisted)back()})}addEventListener('visibilitychange',()=>{if(!document.hidden)loadOff()});
 loadPromo();/* v11.21 เช็กเวลาเปิดทุกนาที */let _wasOpen=shopOpen();setInterval(()=>{loadPromo();const o=shopOpen();if(o!==_wasOpen){_wasOpen=o;if(S.screen==='start'||S.screen==='review')render()}},30000);addEventListener('storage',e=>{if(e.key==='kw_pos_v1')loadPromo();if(e.key==='kw_pos_v1'&&(S.screen==='table'||S.showT))render()});
 setInterval(()=>{if(S.screen==='table'||S.showT)render()},15000);function vTable(){
   return `${mHead()}<div class="rtop"><div class="narrow"><button class="back" data-act="toStart">${IC.back}กลับ</button><h2>เลือกเลขโต๊ะ</h2><span style="width:60px"></span></div></div>
@@ -908,7 +908,7 @@ function vStart(){  return `<div class="start">
       <div class="hours">เปิดบริการ ${hdot(HOURS.open)} น. – ${hdot(HOURS.close)} น.</div>${shopOpen()?'':`<div class="shutbn">⏰ ${closedMsg()}<small>ดูเมนูได้ แต่ส่งออเดอร์ไม่ได้</small></div>`}
     </div>
     <div class="sheet"><div class="inner">
-      ${lineHi()}<!-- v12.49 ไม่ขึ้นกล่อง "คุณมีคิวอยู่วันนี้" · กดสั่งใหม่ = คิวใหม่ -->${repBox()}<h2>เลือกรูปแบบการสั่ง</h2>
+      ${lineHi()}${myQStart()}<!-- v12.54 กล่องคิวเดิมขึ้นเฉพาะในเวลา (กลับบ้าน 30 นาที · ทานที่ร้าน 1 ชม.) · สั่งใหม่ได้ตามปกติ -->${repBox()}<h2>เลือกรูปแบบการสั่ง</h2>
       <div class="modes">
         <button class="mode" data-act="mode" data-v="take"><span class="ic">${IC.bag}</span><span class="tx"><b>กลับบ้าน</b><small>สั่งแล้วรอรับที่หน้าร้าน</small></span><span class="arr">${IC.arr}</span></button>
         ${TABLES_ON||DINE_NAME?`<button class="mode" data-act="mode" data-v="dine"><span class="ic">${IC.dine}</span><span class="tx"><b>ทานที่ร้าน</b><small>${TABLES_ON?'พนักงานเสิร์ฟให้ที่โต๊ะ':'สั่งไว้ก่อน · ใส่ชื่อ รอเรียก'}</small></span><span class="arr">${IC.arr}</span></button>`:''}
@@ -1097,7 +1097,7 @@ async function ticketImg(o){if(!o)return;try{await document.fonts.ready}catch(e)
   try{const blob=await (await fetch(url)).blob();const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
   const d=document.createElement('div');d.id='zoomv';d.className='zoomv';d.innerHTML=`<div class="zbox tk"><button class="zx" aria-label="ปิด" data-act="zClose">✕</button><img src="${url}" alt=""><div class="zhint">กดค้างที่รูป แล้วเลือก "บันทึกรูป"<small>คอมพิวเตอร์: คลิกขวาที่รูป แล้วเลือก "บันทึกรูปภาพ"</small></div></div>`;
   d.addEventListener('click',e=>{if(e.target===d)zClose()});zClose();document.body.appendChild(d);trDom(d)}
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=tr(t);document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}
+function toast(t,ms){const d=document.createElement('div');d.className='toast';d.textContent=tr(t);document.body.appendChild(d);setTimeout(()=>d.remove(),ms||1600)}
 const A={
   // ทานที่ร้าน: ถ้าสแกน QR โต๊ะมา (?t=เลขโต๊ะ) รู้เลขโต๊ะแล้ว ไม่ต้องเลือก · ถ้าไม่ใช่ ให้เลือกโต๊ะก่อน
   mode(v){if(v==='dine'&&!TABLES_ON){if(!DINE_NAME)v='take';else{S.showT=false;S.mode='dine';S.table=null;S.screen='menu';render();scrollTo(0,0);return}}if(v==='dine'&&!S.table&&S.screen==='start'){S.showT=!S.showT;render();return}S.showT=false;S.mode=v;if(v==='take')S.table=URL_TABLE?S.table:null;S.screen=(v==='dine'&&!S.table)?'table':'menu';render();scrollTo(0,0)},
@@ -1174,7 +1174,7 @@ const A={
     else{ // ส่งไม่ได้ (ทดลอง): นับในเครื่องนี้
       const k='kw_q_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); /* v12.34 วันตามเวลาไทย · กลับบ้าน+ทานที่ร้านนับต่อกัน · ขึ้นวันใหม่เริ่ม 1 */const cnt=JSON.parse(KWStore("localStorage").getItem(k)||'{}');cnt.A=(cnt.A||0)+1;KWStore("localStorage").setItem(k,JSON.stringify(cnt));
       qno='A'+String(cnt.A).padStart(3,'0')}
-    /* v12.40 · v12.47 กลับบ้านก็สั่งเพิ่มได้ */if(!S.table){const rd={time:d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),items:c.items.map(({m,q})=>({n:m.name,p:m.price,q})),total:c.total,fdisc:c.fdisc||0};const sp=c.items.flatMap(({m,q})=>m.sushi&&m.price!=null?Array(q).fill(+m.price):[]);const pv=myQ();let mq;if(o.addTo&&pv&&pv.q===String(o.addTo)){mq=pv;mq.rounds.push(rd);mq.ps=(mq.ps||[]).concat(sp)}else{mq={day:dayK(),q:String(qno),mode:S.mode,cname:o.cname,rounds:[rd],ps:(o.addTo&&S.more?(S.more.ps||[]).slice():[]).concat(sp)}}myQSave(mq);S.myqOpen=false}
+    /* v12.40 · v12.47 กลับบ้านก็สั่งเพิ่มได้ */if(!S.table){const rd={time:d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),items:c.items.map(({m,q})=>({n:m.name,p:m.price,q})),total:c.total,fdisc:c.fdisc||0};const sp=c.items.flatMap(({m,q})=>m.sushi&&m.price!=null?Array(q).fill(+m.price):[]);const pv=myQ();let mq;if(o.addTo&&pv&&pv.q===String(o.addTo)){mq=pv;mq.rounds.push(rd);mq.ps=(mq.ps||[]).concat(sp)}else{mq={day:dayK(),q:String(qno),mode:S.mode,cname:o.cname,rounds:[rd],ps:(o.addTo&&S.more?(S.more.ps||[]).slice():[]).concat(sp)}}mq.at=d.getTime();myQSave(mq);S.myqOpen=false}
     const pcs=c.pieces+c.freeN;    S.last={more:!!o.addTo,allPs:(!S.table?tablePrev().concat(c.items.flatMap(({m,q})=>m.sushi&&m.price!=null?Array(q).fill(+m.price):[])):[]),sent,q:qno,table:S.mode==='dine'?S.table:null,cname:o.cname,mode:S.mode,cake:!!(S.cake&&c.sushi),note:S.note.trim(),pay:S.pay,addon:{...S.addon},total:c.total,
       items:c.items.map(({m,q})=>({n:m.name,p:m.price,q})),
       free:S.fset.map((id,i)=>id?{n:BY[id].name,q:PROMO.free,s:i+1}:null).filter(Boolean),
@@ -1189,7 +1189,7 @@ const A={
   myqSheet(){S.myqSheet=true;render()},myqClose(){S.myqSheet=false;render()},myqList(){S.myqOpen=!S.myqOpen;render()},
   myqForget(){try{KWStore('localStorage').removeItem(MYQ)}catch(e){}S.myqSheet=false;render()},
   more(){const L=S.last;if(!L)return;const mq=myQ();if(mq&&mq.q===String(L.q))return A.resume();nextQuote();S.more={q:L.q,cname:L.cname||'',ps:(L.allPs||[]).slice()};S.mode=L.mode||'dine';S.table=null;S.cname=S.more.cname;S.pay='later';S.screen='menu';render();scrollTo(0,0)},
-  again(){S.more=null;nextQuote();S.screen=URL_TABLE?'menu':'start';S.pay='later';if(!URL_TABLE)S.table=null;render();scrollTo(0,0)},
+  again(){const fromDone=S.screen==='done';S.more=null;nextQuote();S.screen=URL_TABLE?'menu':'start';S.pay='later';if(!URL_TABLE)S.table=null;render();scrollTo(0,0);/* v12.54 */if(fromDone)toast('หากยังไม่ได้รับอาหาร แนะนำบันทึกรูปคิวตัวเองเก็บไว้ด้วยนะคะ',5000)},
   pickTable(v){S.showT=false;if(busyTables().includes(+v)&&!confirm(tr('โต๊ะ '+v+' มีลูกค้านั่งอยู่ · นั่งโต๊ะนี้ด้วยกันใช่ไหม?')))return;S.table=+v;S.mode='dine';S.screen='menu';render();scrollTo(0,0)},
   cake(){S.cake=!S.cake;render();if(S.cake)toast('เลือกซูชิที่จะใส่ในเค้กได้เลย')},
   cakeSet(v){S.cake=v==='1';render()}
